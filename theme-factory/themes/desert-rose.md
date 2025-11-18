@@ -1,19 +1,19 @@
-# Desert Rose
+# 沙漠玫瑰
 
-A soft and sophisticated theme with dusty, muted tones perfect for elegant presentations.
+柔和而精緻的佈景主題，採用淡雅的柔和色調，完美呈現典雅簡報。
 
-## Color Palette
+## 色彩調色盤
 
-- **Dusty Rose**: `#d4a5a5` - Soft primary color
-- **Clay**: `#b87d6d` - Earthy accent
-- **Sand**: `#e8d5c4` - Warm neutral backgrounds
-- **Deep Burgundy**: `#5d2e46` - Rich dark contrast
+- **淡玫瑰色**: `#d4a5a5` - 柔和主色
+- **陶土色**: `#b87d6d` - 大地色調
+- **沙色**: `#e8d5c4` - 溫暖的中性背景
+- **深勃艮第紅**: `#5d2e46` - 豐富的深色對比
 
-## Typography
+## 字型排版
 
-- **Headers**: FreeSans Bold
-- **Body Text**: FreeSans
+- **標題**: FreeSans Bold
+- **正文**: FreeSans
 
-## Best Used For
+## 最適用於
 
-Fashion presentations, beauty brands, wedding planning, interior design, boutique businesses.
+時尚簡報、美妝品牌、婚禮規劃、室內設計、精品業務。

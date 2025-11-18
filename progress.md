@@ -1,14 +1,10 @@
 # 翻譯進度
 
-## 待翻譯檔案 (5 個)
+## 待翻譯檔案 (0 個)
 
-- [ ] theme-factory/themes/desert-rose.md
-- [ ] web-artifacts-builder/SKILL.md
-- [ ] theme-factory/themes/tech-innovation.md
-- [ ] theme-factory/themes/sunset-boulevard.md
-- [ ] webapp-testing/SKILL.md
+無
 
-## 已完成 (40 個)
+## 已完成 (45 個)
 
 - [x] README.md
 - [x] agent_skills_spec.md
@@ -50,3 +46,8 @@
 - [x] theme-factory/themes/midnight-galaxy.md
 - [x] theme-factory/themes/golden-hour.md
 - [x] theme-factory/themes/forest-canopy.md
+- [x] theme-factory/themes/desert-rose.md
+- [x] web-artifacts-builder/SKILL.md
+- [x] theme-factory/themes/tech-innovation.md
+- [x] theme-factory/themes/sunset-boulevard.md
+- [x] webapp-testing/SKILL.md
