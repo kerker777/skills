@@ -1,55 +1,55 @@
-# Agent Skills Spec
+# Agent Skills Spec（代理技能規格說明）
 
-A skill is a folder of instructions, scripts, and resources that agents can discover and load dynamically to perform better at specific tasks. In order for the folder to be recognized as a skill, it must contain a `SKILL.md` file. 
+技能是一個包含說明、腳本和資源的資料夾，代理程式可以動態發現並載入它，以更好地執行特定工作。為了讓資料夾被識別為技能，它必須包含一個 `SKILL.md` 檔案。
 
-# Skill Folder Layout
+# 技能資料夾結構
 
-A minimal skill folder looks like this: 
+最小化的技能資料夾結構如下所示：
 
 ```
 my-skill/
   - SKILL.md
 ```
 
-More complex skills can add additional directories and files as needed.
+更複雜的技能可以根據需要新增額外的目錄和檔案。
 
 
-# The SKILL.md file
+# SKILL.md 檔案
 
-The skill's "entrypoint" is the `SKILL.md` file. It is the only file required to exist. The file must start with a YAML frontmatter followed by regular Markdown. 
+技能的「進入點」是 `SKILL.md` 檔案。這是唯一必須存在的檔案。該檔案必須以 YAML 前置資料開始，然後是常規 Markdown。
 
-## YAML Frontmatter
+## YAML 前置資料
 
-The YAML frontmatter has 2 required properties:
+YAML 前置資料有 2 個必需的屬性：
 
 - `name`
-    - The name of the skill in hyphen-case
-    - Restricted to lowercase Unicode alphanumeric + hyphen
-    - Must match the name of the directory containing the SKILL.md
-- `description` 
-    - Description of what the skill does and when Claude should use it
+    - 技能的名稱，採用連字號大小寫格式
+    - 限制為小寫 Unicode 英數字加上連字號
+    - 必須與包含 SKILL.md 的目錄名稱相符
+- `description`
+    - 說明技能的功能以及何時 Claude 應該使用它
 
-There are 3 optional properties:
+有 3 個可選屬性：
 
 - `license`
-    - The license applied to the skill
-    - We recommend keeping it short (either the name of a license or the name of a bundled license file)
-- `allowed-tools` 
-    - A list of tools that are pre-approved to run
-    - Currently only supported in Claude Code
+    - 應用於技能的授權條款
+    - 我們建議保持簡短（授權名稱或附帶授權檔案的名稱）
+- `allowed-tools`
+    - 預先核准執行的工具清單
+    - 目前僅在 Claude Code 中支援
 - `metadata`
-    - A map from string keys to string values
-    - Clients can use this to store additional properties not defined by the Agent Skills Spec
-    - We recommend making your key names reasonably unique to avoid accidental conflicts
+    - 從字串鍵到字串值的對應表
+    - 用戶端可以使用此功能儲存 Agent Skills Spec 中未定義的其他屬性
+    - 我們建議讓您的鍵名合理地唯一，以避免意外衝突
 
-## Markdown Body
+## Markdown 正文
 
-The Markdown body has no restrictions on it.
+Markdown 正文沒有任何限制。
 
-# Additional Information
+# 額外資訊
 
-For a minimal example, see the `template-skill` example.
+有關最小化範例，請參閱 `template-skill` 範例。
 
-# Version History
+# 版本歷史
 
-- 1.0 (2025-10-16) Public Launch
+- 1.0 (2025-10-16) 公開發佈

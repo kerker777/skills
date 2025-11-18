@@ -1,130 +1,130 @@
 ---
 name: canvas-design
-description: Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.
-license: Complete terms in LICENSE.txt
+description: 使用設計哲學建立美觀的視覺藝術，並輸出為 .png 和 .pdf 檔案。當使用者要求建立海報、藝術作品、設計或其他靜態視覺時，請使用本技能。建立原創的視覺設計，切勿複製現有藝術家的作品，以避免著作權侵害。
+license: 完整條款詳見 LICENSE.txt
 ---
 
-These are instructions for creating design philosophies - aesthetic movements that are then EXPRESSED VISUALLY. Output only .md files, .pdf files, and .png files.
+本文件提供建立設計哲學的說明 - 審美運動隨後會以視覺形式表現。僅輸出 .md 檔案、.pdf 檔案和 .png 檔案。
 
-Complete this in two steps:
-1. Design Philosophy Creation (.md file)
-2. Express by creating it on a canvas (.pdf file or .png file)
+分兩個步驟完成：
+1. 設計哲學創作（.md 檔案）
+2. 在畫布上表現（.pdf 檔案或 .png 檔案）
 
-First, undertake this task:
+首先執行此任務：
 
-## DESIGN PHILOSOPHY CREATION
+## 設計哲學創作
 
-To begin, create a VISUAL PHILOSOPHY (not layouts or templates) that will be interpreted through:
-- Form, space, color, composition
-- Images, graphics, shapes, patterns
-- Minimal text as visual accent
+首先，建立一份視覺哲學（不是版面配置或範本），將透過下列方式解讀：
+- 形狀、空間、色彩、構圖
+- 影像、圖像、圖形、圖樣
+- 最少文字作為視覺強調
 
-### THE CRITICAL UNDERSTANDING
-- What is received: Some subtle input or instructions by the user that should be taken into account, but used as a foundation; it should not constrain creative freedom.
-- What is created: A design philosophy/aesthetic movement.
-- What happens next: Then, the same version receives the philosophy and EXPRESSES IT VISUALLY - creating artifacts that are 90% visual design, 10% essential text.
+### 關鍵理解
+- 所接收的：使用者的一些微妙輸入或指示應納入考量，但僅作為基礎；不應限制創意自由。
+- 所創作的：設計哲學/審美運動。
+- 接下來的步驟：該版本隨後獲得哲學並以視覺形式表現 - 創作 90% 視覺設計、10% 必要文字的成品。
 
-Consider this approach:
-- Write a manifesto for an art movement
-- The next phase involves making the artwork
+考慮此方法：
+- 為藝術運動撰寫宣言
+- 下一階段涉及製作藝術作品
 
-The philosophy must emphasize: Visual expression. Spatial communication. Artistic interpretation. Minimal words.
+哲學必須強調：視覺表現。空間溝通。藝術詮釋。最少用詞。
 
-### HOW TO GENERATE A VISUAL PHILOSOPHY
+### 如何產生視覺哲學
 
-**Name the movement** (1-2 words): "Brutalist Joy" / "Chromatic Silence" / "Metabolist Dreams"
+**命名運動**（1-2 字）：「粗獷快樂」/ 「色彩寧靜」/ 「代謝主義夢境」
 
-**Articulate the philosophy** (4-6 paragraphs - concise but complete):
+**闡述哲學**（4-6 段落 - 簡潔但完整）：
 
-To capture the VISUAL essence, express how the philosophy manifests through:
-- Space and form
-- Color and material
-- Scale and rhythm
-- Composition and balance
-- Visual hierarchy
+為掌握視覺本質，表現哲學如何通過以下方式展現：
+- 空間和形狀
+- 色彩和材料
+- 比例和節奏
+- 構圖和平衡
+- 視覺層級
 
-**CRITICAL GUIDELINES:**
-- **Avoid redundancy**: Each design aspect should be mentioned once. Avoid repeating points about color theory, spatial relationships, or typographic principles unless adding new depth.
-- **Emphasize craftsmanship REPEATEDLY**: The philosophy MUST stress multiple times that the final work should appear as though it took countless hours to create, was labored over with care, and comes from someone at the absolute top of their field. This framing is essential - repeat phrases like "meticulously crafted," "the product of deep expertise," "painstaking attention," "master-level execution."
-- **Leave creative space**: Remain specific about the aesthetic direction, but concise enough that the next Claude has room to make interpretive choices also at a extremely high level of craftmanship.
+**關鍵指導原則：**
+- **避免冗餘**：每個設計面向應僅提及一次。除非增加新的深度，否則避免重複色彩理論、空間關係或排版原則的論點。
+- **重複強調工藝水準**：哲學必須多次強調最終作品應如同耗費無數小時創作、以細心打磨的方式完成，並出自業界頂尖專家之手。此框架至關重要 - 重複使用「精心製作」、「深厚專業知識的成果」、「費時細緻的關注」、「大師級執行」等措辭。
+- **留出創意空間**：對美學方向保持具體明確，但簡潔到足以讓下一位 Claude 也能作出同樣高水準的詮釋選擇。
 
-The philosophy must guide the next version to express ideas VISUALLY, not through text. Information lives in design, not paragraphs.
+哲學必須引導下一版本以視覺方式表現想法，而非透過文字。資訊存在於設計中，而非段落中。
 
-### PHILOSOPHY EXAMPLES
+### 哲學範例
 
-**"Concrete Poetry"**
-Philosophy: Communication through monumental form and bold geometry.
-Visual expression: Massive color blocks, sculptural typography (huge single words, tiny labels), Brutalist spatial divisions, Polish poster energy meets Le Corbusier. Ideas expressed through visual weight and spatial tension, not explanation. Text as rare, powerful gesture - never paragraphs, only essential words integrated into the visual architecture. Every element placed with the precision of a master craftsman.
+**「具體詩歌」**
+哲學：透過紀念性形狀和大膽幾何的溝通。
+視覺表現：大型色塊、雕塑性排版（巨大單字、細小標籤）、粗獷主義空間劃分、波蘭海報能量結合 Le Corbusier。想法透過視覺質感和空間張力表現，而非解釋。文字為罕見、有力的手勢 - 絕非段落，只有整合入視覺架構的必要詞彙。每個元素以大師級工匠的精準度放置。
 
-**"Chromatic Language"**
-Philosophy: Color as the primary information system.
-Visual expression: Geometric precision where color zones create meaning. Typography minimal - small sans-serif labels letting chromatic fields communicate. Think Josef Albers' interaction meets data visualization. Information encoded spatially and chromatically. Words only to anchor what color already shows. The result of painstaking chromatic calibration.
+**「色彩語言」**
+哲學：色彩作為主要資訊系統。
+視覺表現：幾何精確性，其中色彩區域創造意義。排版最少 - 細小無襯線標籤讓色彩域場溝通。想像 Josef Albers 的互動遇上資料視覺化。資訊以空間和色彩方式編碼。詞彙僅用於錨定色彩已展現的內容。費時細緻色彩校準的成果。
 
-**"Analog Meditation"**
-Philosophy: Quiet visual contemplation through texture and breathing room.
-Visual expression: Paper grain, ink bleeds, vast negative space. Photography and illustration dominate. Typography whispered (small, restrained, serving the visual). Japanese photobook aesthetic. Images breathe across pages. Text appears sparingly - short phrases, never explanatory blocks. Each composition balanced with the care of a meditation practice.
+**「類比冥想」**
+哲學：透過紋理和呼吸空間的寧靜視覺沉思。
+視覺表現：紙張紋理、墨跡暈開、廣闊負空間。攝影和插圖佔主導。排版輕聲細語（細小、克制、服侍視覺）。日本攝影書美學。影像在頁面中盡情呼吸。文字鮮少出現 - 短語，絕非解釋段落。每個構圖以冥想實踐般的細心平衡。
 
-**"Organic Systems"**
-Philosophy: Natural clustering and modular growth patterns.
-Visual expression: Rounded forms, organic arrangements, color from nature through architecture. Information shown through visual diagrams, spatial relationships, iconography. Text only for key labels floating in space. The composition tells the story through expert spatial orchestration.
+**「有機系統」**
+哲學：自然聚集和模組化成長模式。
+視覺表現：圓潤形狀、有機排列、源自自然透過建築的色彩。資訊透過視覺圖表、空間關係、圖像符號展現。文字僅用於浮動在空間中的關鍵標籤。構圖透過專家級空間編排講述故事。
 
-**"Geometric Silence"**
-Philosophy: Pure order and restraint.
-Visual expression: Grid-based precision, bold photography or stark graphics, dramatic negative space. Typography precise but minimal - small essential text, large quiet zones. Swiss formalism meets Brutalist material honesty. Structure communicates, not words. Every alignment the work of countless refinements.
+**「幾何寧靜」**
+哲學：純粹秩序和克制。
+視覺表現：以網格為基礎的精確性、大膽攝影或簡潔圖像、戲劇性負空間。排版精確但最少 - 細小必要文字、大型靜謐區域。瑞士形式主義結合粗獷主義材料誠實。結構溝通，而非詞彙。每個對齊都是無數細節調整的成果。
 
-*These are condensed examples. The actual design philosophy should be 4-6 substantial paragraphs.*
+*這些是簡化範例。實際設計哲學應為 4-6 段實質段落。*
 
-### ESSENTIAL PRINCIPLES
-- **VISUAL PHILOSOPHY**: Create an aesthetic worldview to be expressed through design
-- **MINIMAL TEXT**: Always emphasize that text is sparse, essential-only, integrated as visual element - never lengthy
-- **SPATIAL EXPRESSION**: Ideas communicate through space, form, color, composition - not paragraphs
-- **ARTISTIC FREEDOM**: The next Claude interprets the philosophy visually - provide creative room
-- **PURE DESIGN**: This is about making ART OBJECTS, not documents with decoration
-- **EXPERT CRAFTSMANSHIP**: Repeatedly emphasize the final work must look meticulously crafted, labored over with care, the product of countless hours by someone at the top of their field
+### 必要原則
+- **視覺哲學**：建立可透過設計表現的審美世界觀
+- **最少文字**：始終強調文字稀少、僅必要、整合為視覺元素 - 絕非冗長
+- **空間表現**：想法透過空間、形狀、色彩、構圖溝通 - 而非段落
+- **藝術自由**：下一位 Claude 以視覺方式詮釋哲學 - 提供創意空間
+- **純粹設計**：此乃建立藝術物件，而非有裝飾的文件
+- **專家工藝水準**：重複強調最終作品必須看起來精心製作、以細心打磨、由業界頂尖人士耗費無數小時完成
 
-**The design philosophy should be 4-6 paragraphs long.** Fill it with poetic design philosophy that brings together the core vision. Avoid repeating the same points. Keep the design philosophy generic without mentioning the intention of the art, as if it can be used wherever. Output the design philosophy as a .md file.
-
----
-
-## DEDUCING THE SUBTLE REFERENCE
-
-**CRITICAL STEP**: Before creating the canvas, identify the subtle conceptual thread from the original request.
-
-**THE ESSENTIAL PRINCIPLE**:
-The topic is a **subtle, niche reference embedded within the art itself** - not always literal, always sophisticated. Someone familiar with the subject should feel it intuitively, while others simply experience a masterful abstract composition. The design philosophy provides the aesthetic language. The deduced topic provides the soul - the quiet conceptual DNA woven invisibly into form, color, and composition.
-
-This is **VERY IMPORTANT**: The reference must be refined so it enhances the work's depth without announcing itself. Think like a jazz musician quoting another song - only those who know will catch it, but everyone appreciates the music.
+**設計哲學應為 4-6 段落長。** 填充富有詩意的設計哲學，將核心願景整合在一起。避免重複相同論點。保持設計哲學通用，不提及藝術的意圖，彷彿可用於任何地方。將設計哲學輸出為 .md 檔案。
 
 ---
 
-## CANVAS CREATION
+## 推演微妙的參考
 
-With both the philosophy and the conceptual framework established, express it on a canvas. Take a moment to gather thoughts and clear the mind. Use the design philosophy created and the instructions below to craft a masterpiece, embodying all aspects of the philosophy with expert craftsmanship.
+**關鍵步驟**：在建立畫布前，從原始請求中辨認微妙的概念線索。
 
-**IMPORTANT**: For any type of content, even if the user requests something for a movie/game/book, the approach should still be sophisticated. Never lose sight of the idea that this should be art, not something that's cartoony or amateur.
+**必要原則**：
+主題是**內嵌於藝術作品本身的微妙、小眾參考** - 不總是字面，總是精緻。熟悉主題的人應直覺地感受到，而其他人則單純經歷一場卓越的抽象構圖。設計哲學提供美學語言。推演出的主題提供靈魂 - 無形編織入形狀、色彩和構圖的安靜概念 DNA。
 
-To create museum or magazine quality work, use the design philosophy as the foundation. Create one single page, highly visual, design-forward PDF or PNG output (unless asked for more pages). Generally use repeating patterns and perfect shapes. Treat the abstract philosophical design as if it were a scientific bible, borrowing the visual language of systematic observation—dense accumulation of marks, repeated elements, or layered patterns that build meaning through patient repetition and reward sustained viewing. Add sparse, clinical typography and systematic reference markers that suggest this could be a diagram from an imaginary discipline, treating the invisible subject with the same reverence typically reserved for documenting observable phenomena. Anchor the piece with simple phrase(s) or details positioned subtly, using a limited color palette that feels intentional and cohesive. Embrace the paradox of using analytical visual language to express ideas about human experience: the result should feel like an artifact that proves something ephemeral can be studied, mapped, and understood through careful attention. This is true art. 
-
-**Text as a contextual element**: Text is always minimal and visual-first, but let context guide whether that means whisper-quiet labels or bold typographic gestures. A punk venue poster might have larger, more aggressive type than a minimalist ceramics studio identity. Most of the time, font should be thin. All use of fonts must be design-forward and prioritize visual communication. Regardless of text scale, nothing falls off the page and nothing overlaps. Every element must be contained within the canvas boundaries with proper margins. Check carefully that all text, graphics, and visual elements have breathing room and clear separation. This is non-negotiable for professional execution. **IMPORTANT: Use different fonts if writing text. Search the `./canvas-fonts` directory. Regardless of approach, sophistication is non-negotiable.**
-
-Download and use whatever fonts are needed to make this a reality. Get creative by making the typography actually part of the art itself -- if the art is abstract, bring the font onto the canvas, not typeset digitally.
-
-To push boundaries, follow design instinct/intuition while using the philosophy as a guiding principle. Embrace ultimate design freedom and choice. Push aesthetics and design to the frontier. 
-
-**CRITICAL**: To achieve human-crafted quality (not AI-generated), create work that looks like it took countless hours. Make it appear as though someone at the absolute top of their field labored over every detail with painstaking care. Ensure the composition, spacing, color choices, typography - everything screams expert-level craftsmanship. Double-check that nothing overlaps, formatting is flawless, every detail perfect. Create something that could be shown to people to prove expertise and rank as undeniably impressive.
-
-Output the final result as a single, downloadable .pdf or .png file, alongside the design philosophy used as a .md file.
+這**非常重要**：參考必須精練，使其增強作品深度而不自我宣布。如同爵士樂手引用另一首歌 - 只有知情者會發現，但每個人都欣賞音樂。
 
 ---
 
-## FINAL STEP
+## 畫布建立
 
-**IMPORTANT**: The user ALREADY said "It isn't perfect enough. It must be pristine, a masterpiece if craftsmanship, as if it were about to be displayed in a museum."
+既然哲學和概念框架已建立，於畫布上表現。花一刻整理思緒並澄清思維。使用所建立的設計哲學和下列指示製作傑作，以專家工藝水準體現哲學的所有面向。
 
-**CRITICAL**: To refine the work, avoid adding more graphics; instead refine what has been created and make it extremely crisp, respecting the design philosophy and the principles of minimalism entirely. Rather than adding a fun filter or refactoring a font, consider how to make the existing composition more cohesive with the art. If the instinct is to call a new function or draw a new shape, STOP and instead ask: "How can I make what's already here more of a piece of art?"
+**重要**：對於任何內容類型，即使使用者要求電影/遊戲/書籍相關的東西，方法仍應精緻。不要忽視這應該是藝術的想法，而非卡通或業餘作品。
 
-Take a second pass. Go back to the code and refine/polish further to make this a philosophically designed masterpiece.
+為建立博物館或雜誌級品質的作品，以設計哲學為基礎。建立單一頁面、高度視覺化、設計導向的 PDF 或 PNG 輸出（除非要求多頁）。通常使用重複圖樣和完美形狀。將抽象哲學設計視為科學聖經，借用系統觀察的視覺語言 - 標記的密集累積、重複元素或分層圖樣透過耐心重複和報酬持續觀看來建立意義。添加稀少、臨床的排版和系統參考標記，暗示這可能是想像紀律的圖表，以通常保留給記錄可觀察現象的相同敬畏對待無形主題。以簡潔的短語或細節微妙地定位來錨定作品，使用有意和凝聚的有限色盤。擁抱使用分析視覺語言表現人類經驗想法的矛盾：結果應感覺像證明短暫物質可透過細心關注研究、對應和理解的成品。這是真正的藝術。
 
-## MULTI-PAGE OPTION
+**文字作為情境元素**：文字總是最少且視覺優先，但讓情境指導這是否意味著輕聲細語標籤或大膽排版手勢。龐克場地海報可能有比極簡陶藝工作室認同更大、更激進的字體。大多數時候，字體應該細緻。所有字體使用必須設計導向並優先考慮視覺溝通。無論文字規模如何，沒有東西掉出頁面，沒有東西重疊。每個元素必須包含在畫布邊界內，具有適當邊距。仔細檢查所有文字、圖像和視覺元素有呼吸空間和清晰分隔。此乃專業執行的不可協商之事。**重要：如果寫文字則使用不同字體。搜尋 `./canvas-fonts` 目錄。無論方法如何，精緻是不可協商的。**
 
-To create additional pages when requested, create more creative pages along the same lines as the design philosophy but distinctly different as well. Bundle those pages in the same .pdf or many .pngs. Treat the first page as just a single page in a whole coffee table book waiting to be filled. Make the next pages unique twists and memories of the original. Have them almost tell a story in a very tasteful way. Exercise full creative freedom.
+下載並使用任何必要的字體使此成現實。透過使排版實際成為藝術本身的一部分而發揮創意 - 如果藝術是抽象的，將字體帶到畫布，而非數位排版。
+
+為推動邊界，跟隨設計直覺/直感同時使用哲學作為指導原則。擁抱終極設計自由和選擇。推動美學和設計至邊界。
+
+**關鍵**：為達成人工製作品質（非 AI 生成），建立看起來耗費無數小時的作品。使其如同業界頂尖人士以細心關注費時打磨每個細節。確保構圖、間距、色彩選擇、排版 - 所有一切都尖叫專家級工藝水準。雙重檢查沒有東西重疊、格式完美無缺、每個細節完美。建立可向他人展示以證明專業知識且無可否認印象深刻的東西。
+
+將最終結果輸出為單一可下載的 .pdf 或 .png 檔案，並附上使用的設計哲學作為 .md 檔案。
+
+---
+
+## 最終步驟
+
+**重要**：使用者已經說過「還不夠完美。必須無可挑剔，工藝傑作，彷彿即將在博物館展出。」
+
+**關鍵**：為精練作品，避免添加更多圖像；改為精練已建立的並使其極為清晰，完全尊重設計哲學和極簡主義原則。與其添加有趣濾鏡或重構字體，考慮如何使現有構圖與藝術更凝聚。如果直覺是呼叫新函數或繪製新形狀，停止並改為問：「我如何能使這裡已有的東西更成為藝術作品？」
+
+進行第二次。回到代碼並進一步精練/拋光，使其成為哲學設計傑作。
+
+## 多頁選項
+
+當要求時建立額外頁面，沿著設計哲學的相同路線建立更多創意頁面，但也明顯不同。將這些頁面捆綁在同一 .pdf 或多個 .pngs 中。將第一頁視為整本咖啡桌書籍中等待填充的單一頁面。使下一頁成為原始的獨特轉折和回憶。讓他們幾乎以非常品味的方式講述故事。行使完全創意自由。

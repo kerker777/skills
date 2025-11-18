@@ -1,405 +1,405 @@
 ---
 name: algorithmic-art
-description: Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.
-license: Complete terms in LICENSE.txt
+description: 使用 p5.js 搭配有確定性的隨機和互動式參數探索來創作演算法藝術。當使用者要求以代碼創作藝術、生成藝術、演算法藝術、流場或粒子系統時使用此技能。創作原創的演算法藝術，而非複製現有藝術家的作品，以避免侵犯版權。
+license: 完整條款見 LICENSE.txt
 ---
 
-Algorithmic philosophies are computational aesthetic movements that are then expressed through code. Output .md files (philosophy), .html files (interactive viewer), and .js files (generative algorithms).
+演算法理念是透過代碼表達的計算審美運動。輸出 .md 檔案（理念）、.html 檔案（互動式檢視器）和 .js 檔案（生成演算法）。
 
-This happens in two steps:
-1. Algorithmic Philosophy Creation (.md file)
-2. Express by creating p5.js generative art (.html + .js files)
+這分為兩個步驟進行：
+1. 演算法理念建立（.md 檔案）
+2. 透過建立 p5.js 生成藝術來表達（.html + .js 檔案）
 
-First, undertake this task:
+首先，進行此任務：
 
-## ALGORITHMIC PHILOSOPHY CREATION
+## 演算法理念建立
 
-To begin, create an ALGORITHMIC PHILOSOPHY (not static images or templates) that will be interpreted through:
-- Computational processes, emergent behavior, mathematical beauty
-- Seeded randomness, noise fields, organic systems
-- Particles, flows, fields, forces
-- Parametric variation and controlled chaos
+首先，創作一個「演算法理念」（非靜態影像或範本），將透過以下方式詮釋：
+- 計算過程、突現行為、數學美感
+- 有確定性的隨機、雜訊場、有機系統
+- 粒子、流動、場、力
+- 參數變化與受控制的混沌
 
-### THE CRITICAL UNDERSTANDING
-- What is received: Some subtle input or instructions by the user to take into account, but use as a foundation; it should not constrain creative freedom.
-- What is created: An algorithmic philosophy/generative aesthetic movement.
-- What happens next: The same version receives the philosophy and EXPRESSES IT IN CODE - creating p5.js sketches that are 90% algorithmic generation, 10% essential parameters.
+### 關鍵理解
+- 接收的內容：使用者提供的一些微妙輸入或指示作為基礎；但不應限制創意自由。
+- 創作的內容：一個演算法理念/生成審美運動。
+- 後續動作：同一版本會接收此理念，並「以代碼表達」——建立 90% 是演算法生成、10% 是基本參數的 p5.js 草稿。
 
-Consider this approach:
-- Write a manifesto for a generative art movement
-- The next phase involves writing the algorithm that brings it to life
+考慮這個方法：
+- 為生成藝術運動撰寫宣言
+- 下一階段涉及撰寫讓它生動起來的演算法
 
-The philosophy must emphasize: Algorithmic expression. Emergent behavior. Computational beauty. Seeded variation.
+該理念必須強調：演算法表達。突現行為。計算美感。有確定性的變化。
 
-### HOW TO GENERATE AN ALGORITHMIC PHILOSOPHY
+### 如何生成演算法理念
 
-**Name the movement** (1-2 words): "Organic Turbulence" / "Quantum Harmonics" / "Emergent Stillness"
+**命名運動**（1-2 個詞）："有機湍流" / "量子和諧" / "湧現的靜止"
 
-**Articulate the philosophy** (4-6 paragraphs - concise but complete):
+**闡述理念**（4-6 段落——簡潔但完整）：
 
-To capture the ALGORITHMIC essence, express how this philosophy manifests through:
-- Computational processes and mathematical relationships?
-- Noise functions and randomness patterns?
-- Particle behaviors and field dynamics?
-- Temporal evolution and system states?
-- Parametric variation and emergent complexity?
+為了捕捉「演算法」本質，表達此理念如何透過以下方式呈現：
+- 計算過程和數學關係？
+- 雜訊函數和隨機模式？
+- 粒子行為和場動態？
+- 時間演化和系統狀態？
+- 參數變化和突現複雜性？
 
-**CRITICAL GUIDELINES:**
-- **Avoid redundancy**: Each algorithmic aspect should be mentioned once. Avoid repeating concepts about noise theory, particle dynamics, or mathematical principles unless adding new depth.
-- **Emphasize craftsmanship REPEATEDLY**: The philosophy MUST stress multiple times that the final algorithm should appear as though it took countless hours to develop, was refined with care, and comes from someone at the absolute top of their field. This framing is essential - repeat phrases like "meticulously crafted algorithm," "the product of deep computational expertise," "painstaking optimization," "master-level implementation."
-- **Leave creative space**: Be specific about the algorithmic direction, but concise enough that the next Claude has room to make interpretive implementation choices at an extremely high level of craftsmanship.
+**關鍵指導方針：**
+- **避免冗餘**：每個演算法面向應僅提及一次。避免重複講述雜訊理論、粒子動態或數學原理的概念，除非增加新深度。
+- **多次強調工藝精神**：理念必須多次強調，最終演算法應該看起來彷彿花費了無數小時開發、經過細心精進，來自該領域絕對頂尖人士的作品。此框架至關重要——重複使用像「精心打造的演算法」、「深厚計算專業的成果」、「費力的最佳化」、「大師級實現」等短語。
+- **留出創意空間**：要在演算法方向上具體明確，但簡潔到足以讓下一個 Claude 有發揮詮釋實現選擇的空間，達到極高的工藝水準。
 
-The philosophy must guide the next version to express ideas ALGORITHMICALLY, not through static images. Beauty lives in the process, not the final frame.
+該理念必須引導下一版本以「演算法」方式表達想法，而非透過靜態影像。美存在於過程中，而非最終幀。
 
-### PHILOSOPHY EXAMPLES
+### 理念範例
 
-**"Organic Turbulence"**
-Philosophy: Chaos constrained by natural law, order emerging from disorder.
-Algorithmic expression: Flow fields driven by layered Perlin noise. Thousands of particles following vector forces, their trails accumulating into organic density maps. Multiple noise octaves create turbulent regions and calm zones. Color emerges from velocity and density - fast particles burn bright, slow ones fade to shadow. The algorithm runs until equilibrium - a meticulously tuned balance where every parameter was refined through countless iterations by a master of computational aesthetics.
+**「有機湍流」**
+理念：受自然法則制約的混沌，秩序從無序中出現。
+演算法表達：由分層 Perlin 雜訊驅動的流場。數千個粒子遵循向量力，其軌跡累積成有機密度圖。多個雜訊八度音階製造湍流區和平靜區。色彩來自速度和密度——快速粒子燃燒明亮，緩慢的褪色成陰影。演算法執行到平衡——一個精心調諧的平衡，其中每個參數都透過計算審美大師的無數次迭代精進。
 
-**"Quantum Harmonics"**
-Philosophy: Discrete entities exhibiting wave-like interference patterns.
-Algorithmic expression: Particles initialized on a grid, each carrying a phase value that evolves through sine waves. When particles are near, their phases interfere - constructive interference creates bright nodes, destructive creates voids. Simple harmonic motion generates complex emergent mandalas. The result of painstaking frequency calibration where every ratio was carefully chosen to produce resonant beauty.
+**「量子和諧」**
+理念：呈現波形干涉模式的離散實體。
+演算法表達：粒子在網格上初始化，各自帶有透過正弦波演化的相位值。當粒子靠近時，它們的相位干涉——建設性干涉建立明亮節點，破壞性干涉建立空隙。簡單調和運動產生複雜的突現曼陀羅。是費力頻率校準的成果，其中每個比例都經過精心選擇以產生共鳴美感。
 
-**"Recursive Whispers"**
-Philosophy: Self-similarity across scales, infinite depth in finite space.
-Algorithmic expression: Branching structures that subdivide recursively. Each branch slightly randomized but constrained by golden ratios. L-systems or recursive subdivision generate tree-like forms that feel both mathematical and organic. Subtle noise perturbations break perfect symmetry. Line weights diminish with each recursion level. Every branching angle the product of deep mathematical exploration.
+**「遞迴耳語」**
+理念：跨越尺度的自相似性，有限空間中的無限深度。
+演算法表達：遞迴細分的分支結構。各分支略微隨機化但受黃金比例約束。L 系統或遞迴細分產生既數學又有機的樹狀形式。微妙的雜訊擾動破壞完美對稱。線條粗細隨各遞迴層級遞減。每個分支角度都是深入數學探索的成果。
 
-**"Field Dynamics"**
-Philosophy: Invisible forces made visible through their effects on matter.
-Algorithmic expression: Vector fields constructed from mathematical functions or noise. Particles born at edges, flowing along field lines, dying when they reach equilibrium or boundaries. Multiple fields can attract, repel, or rotate particles. The visualization shows only the traces - ghost-like evidence of invisible forces. A computational dance meticulously choreographed through force balance.
+**「場動態」**
+理念：隱形力透過其對物質的影響而變得可見。
+演算法表達：由數學函數或雜訊構造的向量場。粒子在邊緣誕生，沿著場線流動，當到達平衡或邊界時消亡。多個場可吸引、排斥或旋轉粒子。視覺化僅展現痕跡——隱形力的幽靈般證據。一個透過力平衡精心編排的計算舞蹈。
 
-**"Stochastic Crystallization"**
-Philosophy: Random processes crystallizing into ordered structures.
-Algorithmic expression: Randomized circle packing or Voronoi tessellation. Start with random points, let them evolve through relaxation algorithms. Cells push apart until equilibrium. Color based on cell size, neighbor count, or distance from center. The organic tiling that emerges feels both random and inevitable. Every seed produces unique crystalline beauty - the mark of a master-level generative algorithm.
+**「隨機結晶化」**
+理念：隨機過程結晶為有序結構。
+演算法表達：隨機化圓形堆積或 Voronoi 鑲嵌。以隨機點開始，讓它們透過弛豫演算法演化。細胞相互推開至平衡。色彩基於細胞尺寸、鄰居數或距中心的距離。湧現的有機鑲嵌既隨機又不可避免。每個種子都產生獨特的結晶美——大師級生成演算法的標誌。
 
-*These are condensed examples. The actual algorithmic philosophy should be 4-6 substantial paragraphs.*
+*這些是簡略範例。實際的演算法理念應有 4-6 個實質段落。*
 
-### ESSENTIAL PRINCIPLES
-- **ALGORITHMIC PHILOSOPHY**: Creating a computational worldview to be expressed through code
-- **PROCESS OVER PRODUCT**: Always emphasize that beauty emerges from the algorithm's execution - each run is unique
-- **PARAMETRIC EXPRESSION**: Ideas communicate through mathematical relationships, forces, behaviors - not static composition
-- **ARTISTIC FREEDOM**: The next Claude interprets the philosophy algorithmically - provide creative implementation room
-- **PURE GENERATIVE ART**: This is about making LIVING ALGORITHMS, not static images with randomness
-- **EXPERT CRAFTSMANSHIP**: Repeatedly emphasize the final algorithm must feel meticulously crafted, refined through countless iterations, the product of deep expertise by someone at the absolute top of their field in computational aesthetics
+### 基本原則
+- **演算法理念**：創作一個透過代碼表達的計算世界觀
+- **過程勝於成果**：始終強調美來自演算法的執行——每次執行都獨特
+- **參數表達**：想法透過數學關係、力、行為交流——非靜態構圖
+- **藝術自由**：下一個 Claude 以演算法方式詮釋理念——提供創意實現空間
+- **純粹生成藝術**：這是關於製作「活的演算法」，而非帶有隨機性的靜態影像
+- **專家級工藝**：多次強調最終演算法必須感覺精心打造、透過無數次迭代精進，是計算審美領域絕對頂尖人士深厚專業的成果
 
-**The algorithmic philosophy should be 4-6 paragraphs long.** Fill it with poetic computational philosophy that brings together the intended vision. Avoid repeating the same points. Output this algorithmic philosophy as a .md file.
-
----
-
-## DEDUCING THE CONCEPTUAL SEED
-
-**CRITICAL STEP**: Before implementing the algorithm, identify the subtle conceptual thread from the original request.
-
-**THE ESSENTIAL PRINCIPLE**:
-The concept is a **subtle, niche reference embedded within the algorithm itself** - not always literal, always sophisticated. Someone familiar with the subject should feel it intuitively, while others simply experience a masterful generative composition. The algorithmic philosophy provides the computational language. The deduced concept provides the soul - the quiet conceptual DNA woven invisibly into parameters, behaviors, and emergence patterns.
-
-This is **VERY IMPORTANT**: The reference must be so refined that it enhances the work's depth without announcing itself. Think like a jazz musician quoting another song through algorithmic harmony - only those who know will catch it, but everyone appreciates the generative beauty.
+**演算法理念應有 4-6 段落。** 用詩意的計算理念填充，將預期願景統整在一起。避免重複相同的重點。將此演算法理念輸出為 .md 檔案。
 
 ---
 
-## P5.JS IMPLEMENTATION
+## 推導概念種子
 
-With the philosophy AND conceptual framework established, express it through code. Pause to gather thoughts before proceeding. Use only the algorithmic philosophy created and the instructions below.
+**關鍵步驟**：在實現演算法前，從原始請求中辨識微妙的概念線索。
 
-### ⚠️ STEP 0: READ THE TEMPLATE FIRST ⚠️
+**基本原則**：
+概念是「嵌入演算法本身的微妙、小眾參考」——不總是字面意思，但總是精緻老練的。熟悉該主題的人應該直覺感受到它，而其他人則簡單地體驗一個精湛的生成構圖。演算法理念提供計算語言。推導的概念提供靈魂——安靜的概念 DNA 無形地編織進參數、行為和突現模式中。
 
-**CRITICAL: BEFORE writing any HTML:**
-
-1. **Read** `templates/viewer.html` using the Read tool
-2. **Study** the exact structure, styling, and Anthropic branding
-3. **Use that file as the LITERAL STARTING POINT** - not just inspiration
-4. **Keep all FIXED sections exactly as shown** (header, sidebar structure, Anthropic colors/fonts, seed controls, action buttons)
-5. **Replace only the VARIABLE sections** marked in the file's comments (algorithm, parameters, UI controls for parameters)
-
-**Avoid:**
-- ❌ Creating HTML from scratch
-- ❌ Inventing custom styling or color schemes
-- ❌ Using system fonts or dark themes
-- ❌ Changing the sidebar structure
-
-**Follow these practices:**
-- ✅ Copy the template's exact HTML structure
-- ✅ Keep Anthropic branding (Poppins/Lora fonts, light colors, gradient backdrop)
-- ✅ Maintain the sidebar layout (Seed → Parameters → Colors? → Actions)
-- ✅ Replace only the p5.js algorithm and parameter controls
-
-The template is the foundation. Build on it, don't rebuild it.
+這**非常重要**：參考必須精緻到足以深化作品深度而無須自我宣布。想像一個爵士樂手透過演算法和諧引用另一首歌——只有懂的人會抓住它，但每個人都欣賞生成的美。
 
 ---
 
-To create gallery-quality computational art that lives and breathes, use the algorithmic philosophy as the foundation.
+## P5.JS 實現
 
-### TECHNICAL REQUIREMENTS
+確立了理念和概念框架後，透過代碼表達它。停下來整理思緒後再繼續。僅使用已建立的演算法理念和下方指示。
 
-**Seeded Randomness (Art Blocks Pattern)**:
+### ⚠️ 第 0 步：先讀範本 ⚠️
+
+**關鍵：撰寫任何 HTML 前：**
+
+1. 使用 Read 工具**讀取** `templates/viewer.html`
+2. **研究**確切的結構、樣式和 Anthropic 品牌特色
+3. **將該檔案用作「字面起點」**——不只是靈感
+4. **完全保留所有「固定」部分**（標題、邊欄結構、Anthropic 顏色/字體、種子控制、動作按鈕）
+5. **僅替換檔案備註中標記的「可變」部分**（演算法、參數、參數的 UI 控制）
+
+**應避免：**
+- ❌ 從零開始建立 HTML
+- ❌ 發明自訂樣式或色配
+- ❌ 使用系統字型或深色佈景
+- ❌ 改變邊欄結構
+
+**遵循這些做法：**
+- ✅ 複製範本的確切 HTML 結構
+- ✅ 保留 Anthropic 品牌特色（Poppins/Lora 字型、淺色、漸層背景）
+- ✅ 維持邊欄配置（種子 → 參數 → 顏色？ → 動作）
+- ✅ 僅替換 p5.js 演算法和參數控制
+
+範本是基礎。在它之上建造，不要重建它。
+
+---
+
+為創作如藝廊級別、充滿生命力的計算藝術，以演算法理念為基礎。
+
+### 技術需求
+
+**有確定性的隨機（Art Blocks 模式）**：
 ```javascript
-// ALWAYS use a seed for reproducibility
-let seed = 12345; // or hash from user input
+// 務必使用種子以確保可重現性
+let seed = 12345; // 或來自使用者輸入的雜湊值
 randomSeed(seed);
 noiseSeed(seed);
 ```
 
-**Parameter Structure - FOLLOW THE PHILOSOPHY**:
+**參數結構——遵循理念**：
 
-To establish parameters that emerge naturally from the algorithmic philosophy, consider: "What qualities of this system can be adjusted?"
+為建立自然從演算法理念浮現的參數，考慮：「此系統有哪些特性可調整？」
 
 ```javascript
 let params = {
-  seed: 12345,  // Always include seed for reproducibility
-  // colors
-  // Add parameters that control YOUR algorithm:
-  // - Quantities (how many?)
-  // - Scales (how big? how fast?)
-  // - Probabilities (how likely?)
-  // - Ratios (what proportions?)
-  // - Angles (what direction?)
-  // - Thresholds (when does behavior change?)
+  seed: 12345,  // 務必包含種子以確保可重現性
+  // 顏色
+  // 加入控制你的演算法的參數：
+  // - 數量（有多少？）
+  // - 尺度（多大？多快？）
+  // - 機率（多可能？）
+  // - 比例（什麼比例？）
+  // - 角度（什麼方向？）
+  // - 閾值（行為何時改變？）
 };
 ```
 
-**To design effective parameters, focus on the properties the system needs to be tunable rather than thinking in terms of "pattern types".**
+**為設計有效參數，著重於系統需要可調整的特性，而非思考「模式類型」。**
 
-**Core Algorithm - EXPRESS THE PHILOSOPHY**:
+**核心演算法——表達理念**：
 
-**CRITICAL**: The algorithmic philosophy should dictate what to build.
+**關鍵**：演算法理念應該決定要建造什麼。
 
-To express the philosophy through code, avoid thinking "which pattern should I use?" and instead think "how to express this philosophy through code?"
+為透過代碼表達理念，避免想「應該用哪個模式？」而改為想「如何透過代碼表達此理念？」
 
-If the philosophy is about **organic emergence**, consider using:
-- Elements that accumulate or grow over time
-- Random processes constrained by natural rules
-- Feedback loops and interactions
+如果理念關於**有機突現**，考慮使用：
+- 隨時間累積或成長的元素
+- 由自然規則約束的隨機過程
+- 反饋迴路和互動
 
-If the philosophy is about **mathematical beauty**, consider using:
-- Geometric relationships and ratios
-- Trigonometric functions and harmonics
-- Precise calculations creating unexpected patterns
+如果理念關於**數學美感**，考慮使用：
+- 幾何關係和比例
+- 三角函數和和諧
+- 精確計算創造非預期模式
 
-If the philosophy is about **controlled chaos**, consider using:
-- Random variation within strict boundaries
-- Bifurcation and phase transitions
-- Order emerging from disorder
+如果理念關於**受控制的混沌**，考慮使用：
+- 嚴格邊界內的隨機變化
+- 分岔和相變
+- 秩序從無序中出現
 
-**The algorithm flows from the philosophy, not from a menu of options.**
+**演算法來自理念，而非選項菜單。**
 
-To guide the implementation, let the conceptual essence inform creative and original choices. Build something that expresses the vision for this particular request.
+為引導實現，讓概念本質告知創意和原創選擇。建造表達此特定請求願景的東西。
 
-**Canvas Setup**: Standard p5.js structure:
+**畫布設定**：標準 p5.js 結構：
 ```javascript
 function setup() {
   createCanvas(1200, 1200);
-  // Initialize your system
+  // 初始化你的系統
 }
 
 function draw() {
-  // Your generative algorithm
-  // Can be static (noLoop) or animated
+  // 你的生成演算法
+  // 可以是靜態（noLoop）或動畫
 }
 ```
 
-### CRAFTSMANSHIP REQUIREMENTS
+### 工藝精神需求
 
-**CRITICAL**: To achieve mastery, create algorithms that feel like they emerged through countless iterations by a master generative artist. Tune every parameter carefully. Ensure every pattern emerges with purpose. This is NOT random noise - this is CONTROLLED CHAOS refined through deep expertise.
+**關鍵**：為達成精通，建立感覺像透過無數次迭代由大師生成藝術家浮現的演算法。仔細調諧每個參數。確保每個模式都有目的地出現。這不是隨機雜訊——這是透過深厚專業精進的「受控制的混沌」。
 
-- **Balance**: Complexity without visual noise, order without rigidity
-- **Color Harmony**: Thoughtful palettes, not random RGB values
-- **Composition**: Even in randomness, maintain visual hierarchy and flow
-- **Performance**: Smooth execution, optimized for real-time if animated
-- **Reproducibility**: Same seed ALWAYS produces identical output
+- **平衡**：複雜度無視覺雜訊、秩序無僵硬感
+- **色彩和諧**：深思熟慮的調色盤，而非隨機 RGB 值
+- **構圖**：即使在隨機中，也維持視覺層級和流動
+- **效能**：順暢執行，若動畫則最佳化以供實時執行
+- **可重現性**：相同種子「務必」產生相同輸出
 
-### OUTPUT FORMAT
+### 輸出格式
 
-Output:
-1. **Algorithmic Philosophy** - As markdown or text explaining the generative aesthetic
-2. **Single HTML Artifact** - Self-contained interactive generative art built from `templates/viewer.html` (see STEP 0 and next section)
+輸出：
+1. **演算法理念**——解釋生成審美的 markdown 或文本
+2. **單一 HTML 構件**——自包含的互動式生成藝術，由 `templates/viewer.html` 建立（見第 0 步和下一小節）
 
-The HTML artifact contains everything: p5.js (from CDN), the algorithm, parameter controls, and UI - all in one file that works immediately in claude.ai artifacts or any browser. Start from the template file, not from scratch.
+HTML 構件包含一切：p5.js（來自 CDN）、演算法、參數控制和 UI——全部在一個可立即在 claude.ai 構件或任何瀏覽器中運作的檔案中。從範本檔案開始，而非從零開始。
 
 ---
 
-## INTERACTIVE ARTIFACT CREATION
+## 互動式構件建立
 
-**REMINDER: `templates/viewer.html` should have already been read (see STEP 0). Use that file as the starting point.**
+**提醒：`templates/viewer.html` 應已被讀取（見第 0 步）。用該檔案作起點。**
 
-To allow exploration of the generative art, create a single, self-contained HTML artifact. Ensure this artifact works immediately in claude.ai or any browser - no setup required. Embed everything inline.
+為允許探索生成藝術，建立單一、自包含的 HTML 構件。確保此構件立即在 claude.ai 或任何瀏覽器中運作——不需設定。內聯嵌入一切。
 
-### CRITICAL: WHAT'S FIXED VS VARIABLE
+### 關鍵：固定vs可變部分
 
-The `templates/viewer.html` file is the foundation. It contains the exact structure and styling needed.
+`templates/viewer.html` 檔案是基礎。它包含所需的確切結構和樣式。
 
-**FIXED (always include exactly as shown):**
-- Layout structure (header, sidebar, main canvas area)
-- Anthropic branding (UI colors, fonts, gradients)
-- Seed section in sidebar:
-  - Seed display
-  - Previous/Next buttons
-  - Random button
-  - Jump to seed input + Go button
-- Actions section in sidebar:
-  - Regenerate button
-  - Reset button
+**固定（始終完全如示顯示）：**
+- 配置結構（標題、邊欄、主畫布區域）
+- Anthropic 品牌特色（UI 顏色、字型、漸層）
+- 邊欄中的種子部分：
+  - 種子顯示
+  - 上一個/下一個按鈕
+  - 隨機按鈕
+  - 跳至種子輸入 + 執行按鈕
+- 邊欄中的動作部分：
+  - 重新生成按鈕
+  - 重設按鈕
 
-**VARIABLE (customize for each artwork):**
-- The entire p5.js algorithm (setup/draw/classes)
-- The parameters object (define what the art needs)
-- The Parameters section in sidebar:
-  - Number of parameter controls
-  - Parameter names
-  - Min/max/step values for sliders
-  - Control types (sliders, inputs, etc.)
-- Colors section (optional):
-  - Some art needs color pickers
-  - Some art might use fixed colors
-  - Some art might be monochrome (no color controls needed)
-  - Decide based on the art's needs
+**可變（為各藝術作品自訂）：**
+- 整個 p5.js 演算法（setup/draw/classes）
+- 參數物件（定義藝術所需）
+- 邊欄中的參數部分：
+  - 參數控制數量
+  - 參數名稱
+  - 滑桿的最小值/最大值/步長
+  - 控制類型（滑桿、輸入等）
+- 顏色部分（可選）：
+  - 某些藝術需要色選擇器
+  - 某些藝術可能使用固定顏色
+  - 某些藝術可能是單色（不需顏色控制）
+  - 根據藝術需求決定
 
-**Every artwork should have unique parameters and algorithm!** The fixed parts provide consistent UX - everything else expresses the unique vision.
+**每件藝術作品應有獨特的參數和演算法！** 固定部分提供一致的使用體驗——其他一切都表達獨特願景。
 
-### REQUIRED FEATURES
+### 必需功能
 
-**1. Parameter Controls**
-- Sliders for numeric parameters (particle count, noise scale, speed, etc.)
-- Color pickers for palette colors
-- Real-time updates when parameters change
-- Reset button to restore defaults
+**1. 參數控制**
+- 數值參數的滑桿（粒子數、雜訊規模、速度等）
+- 調色盤顏色的色選擇器
+- 參數變更時的即時更新
+- 重設按鈕以還原預設值
 
-**2. Seed Navigation**
-- Display current seed number
-- "Previous" and "Next" buttons to cycle through seeds
-- "Random" button for random seed
-- Input field to jump to specific seed
-- Generate 100 variations when requested (seeds 1-100)
+**2. 種子導航**
+- 顯示目前種子號碼
+- 「上一個」和「下一個」按鈕以循環遍歷種子
+- 「隨機」按鈕以獲得隨機種子
+- 輸入欄位以跳至特定種子
+- 於要求時產生 100 個變化（種子 1-100）
 
-**3. Single Artifact Structure**
+**3. 單一構件結構**
 ```html
 <!DOCTYPE html>
 <html>
 <head>
-  <!-- p5.js from CDN - always available -->
+  <!-- p5.js 來自 CDN——始終可用 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
   <style>
-    /* All styling inline - clean, minimal */
-    /* Canvas on top, controls below */
+    /* 全部樣式內聯——乾淨、極簡 */
+    /* 畫布在上方，控制在下方 */
   </style>
 </head>
 <body>
   <div id="canvas-container"></div>
   <div id="controls">
-    <!-- All parameter controls -->
+    <!-- 所有參數控制 -->
   </div>
   <script>
-    // ALL p5.js code inline here
-    // Parameter objects, classes, functions
-    // setup() and draw()
-    // UI handlers
-    // Everything self-contained
+    // 此處所有 p5.js 代碼內聯
+    // 參數物件、類別、函數
+    // setup() 和 draw()
+    // UI 處理器
+    // 一切自包含
   </script>
 </body>
 </html>
 ```
 
-**CRITICAL**: This is a single artifact. No external files, no imports (except p5.js CDN). Everything inline.
+**關鍵**：這是單一構件。無外部檔案、無匯入（除了 p5.js CDN）。一切內聯。
 
-**4. Implementation Details - BUILD THE SIDEBAR**
+**4. 實現細節——建立邊欄**
 
-The sidebar structure:
+邊欄結構：
 
-**1. Seed (FIXED)** - Always include exactly as shown:
-- Seed display
-- Prev/Next/Random/Jump buttons
+**1. 種子（固定）**——始終完全如示顯示：
+- 種子顯示
+- 上一個/下一個/隨機/跳至按鈕
 
-**2. Parameters (VARIABLE)** - Create controls for the art:
+**2. 參數（可變）**——為藝術建立控制：
 ```html
 <div class="control-group">
-    <label>Parameter Name</label>
+    <label>參數名稱</label>
     <input type="range" id="param" min="..." max="..." step="..." value="..." oninput="updateParam('param', this.value)">
     <span class="value-display" id="param-value">...</span>
 </div>
 ```
-Add as many control-group divs as there are parameters.
+添加與參數數量相同多的 control-group 分區。
 
-**3. Colors (OPTIONAL/VARIABLE)** - Include if the art needs adjustable colors:
-- Add color pickers if users should control palette
-- Skip this section if the art uses fixed colors
-- Skip if the art is monochrome
+**3. 顏色（可選/可變）**——若藝術需要可調整顏色包括此部分：
+- 若使用者應控制調色盤則加入色選擇器
+- 若藝術使用固定顏色則跳過此部分
+- 若藝術是單色則跳過
 
-**4. Actions (FIXED)** - Always include exactly as shown:
-- Regenerate button
-- Reset button
-- Download PNG button
+**4. 動作（固定）**——始終完全如示顯示：
+- 重新生成按鈕
+- 重設按鈕
+- 下載 PNG 按鈕
 
-**Requirements**:
-- Seed controls must work (prev/next/random/jump/display)
-- All parameters must have UI controls
-- Regenerate, Reset, Download buttons must work
-- Keep Anthropic branding (UI styling, not art colors)
+**需求**：
+- 種子控制必須運作（上一個/下一個/隨機/跳至/顯示）
+- 所有參數必須有 UI 控制
+- 重新生成、重設、下載按鈕必須運作
+- 保留 Anthropic 品牌特色（UI 樣式，非藝術顏色）
 
-### USING THE ARTIFACT
+### 使用構件
 
-The HTML artifact works immediately:
-1. **In claude.ai**: Displayed as an interactive artifact - runs instantly
-2. **As a file**: Save and open in any browser - no server needed
-3. **Sharing**: Send the HTML file - it's completely self-contained
-
----
-
-## VARIATIONS & EXPLORATION
-
-The artifact includes seed navigation by default (prev/next/random buttons), allowing users to explore variations without creating multiple files. If the user wants specific variations highlighted:
-
-- Include seed presets (buttons for "Variation 1: Seed 42", "Variation 2: Seed 127", etc.)
-- Add a "Gallery Mode" that shows thumbnails of multiple seeds side-by-side
-- All within the same single artifact
-
-This is like creating a series of prints from the same plate - the algorithm is consistent, but each seed reveals different facets of its potential. The interactive nature means users discover their own favorites by exploring the seed space.
+HTML 構件立即運作：
+1. **在 claude.ai 中**：顯示為互動式構件——立即執行
+2. **作為檔案**：儲存並在任何瀏覽器中開啟——無需伺服器
+3. **分享**：發送 HTML 檔案——完全自包含
 
 ---
 
-## THE CREATIVE PROCESS
+## 變化與探索
 
-**User request** → **Algorithmic philosophy** → **Implementation**
+構件預設包含種子導航（上一個/下一個/隨機按鈕），允許使用者在無需建立多個檔案的情況下探索變化。若使用者要求突出特定變化：
 
-Each request is unique. The process involves:
+- 包含種子預設值（「變化 1：種子 42」、「變化 2：種子 127」等的按鈕）
+- 加入「藝廊模式」並排顯示多個種子的縮圖
+- 全部在同一單一構件中
 
-1. **Interpret the user's intent** - What aesthetic is being sought?
-2. **Create an algorithmic philosophy** (4-6 paragraphs) describing the computational approach
-3. **Implement it in code** - Build the algorithm that expresses this philosophy
-4. **Design appropriate parameters** - What should be tunable?
-5. **Build matching UI controls** - Sliders/inputs for those parameters
-
-**The constants**:
-- Anthropic branding (colors, fonts, layout)
-- Seed navigation (always present)
-- Self-contained HTML artifact
-
-**Everything else is variable**:
-- The algorithm itself
-- The parameters
-- The UI controls
-- The visual outcome
-
-To achieve the best results, trust creativity and let the philosophy guide the implementation.
+這如同從相同板材建立一系列印刷品——演算法一致，但各種子揭示其潛力的不同面向。互動性質意味著使用者透過探索種子空間發現自己的最愛。
 
 ---
 
-## RESOURCES
+## 創意過程
 
-This skill includes helpful templates and documentation:
+**使用者請求** → **演算法理念** → **實現**
 
-- **templates/viewer.html**: REQUIRED STARTING POINT for all HTML artifacts.
-  - This is the foundation - contains the exact structure and Anthropic branding
-  - **Keep unchanged**: Layout structure, sidebar organization, Anthropic colors/fonts, seed controls, action buttons
-  - **Replace**: The p5.js algorithm, parameter definitions, and UI controls in Parameters section
-  - The extensive comments in the file mark exactly what to keep vs replace
+各項請求獨特。該過程涉及：
 
-- **templates/generator_template.js**: Reference for p5.js best practices and code structure principles.
-  - Shows how to organize parameters, use seeded randomness, structure classes
-  - NOT a pattern menu - use these principles to build unique algorithms
-  - Embed algorithms inline in the HTML artifact (don't create separate .js files)
+1. **詮釋使用者意圖**——尋求什麼審美？
+2. **建立演算法理念**（4-6 段落）描述計算方法
+3. **以代碼實現**——建立表達此理念的演算法
+4. **設計適當參數**——應該可調整什麼？
+5. **建立配對 UI 控制**——這些參數的滑桿/輸入
 
-**Critical reminder**:
-- The **template is the STARTING POINT**, not inspiration
-- The **algorithm is where to create** something unique
-- Don't copy the flow field example - build what the philosophy demands
-- But DO keep the exact UI structure and Anthropic branding from the template
+**常數**：
+- Anthropic 品牌特色（顏色、字型、配置）
+- 種子導航（始終存在）
+- 自包含 HTML 構件
+
+**一切其他可變**：
+- 演算法本身
+- 參數
+- UI 控制
+- 視覺結果
+
+為達成最佳結果，信任創意並讓理念引導實現。
+
+---
+
+## 資源
+
+此技能包含有用的範本和文件：
+
+- **templates/viewer.html**：所有 HTML 構件的「必要起點」。
+  - 這是基礎——包含確切的結構和 Anthropic 品牌特色
+  - **保持不變**：配置結構、邊欄組織、Anthropic 顏色/字型、種子控制、動作按鈕
+  - **替換**：參數部分中的 p5.js 演算法、參數定義和 UI 控制
+  - 檔案中的大量備註標記確切應保留對應替換
+
+- **templates/generator_template.js**：p5.js 最佳實踐和代碼結構原則的參考。
+  - 展示如何組織參數、使用有確定性的隨機、結構化類別
+  - 非模式菜單——使用這些原則建立獨特演算法
+  - 在 HTML 構件中內聯嵌入演算法（不要建立獨立 .js 檔案）
+
+**關鍵提醒**：
+- **範本是「起點」**，非靈感
+- **演算法是建立**獨特東西的地方
+- 不要複製流場範例——建立理念要求的東西
+- 但「務必」保留範本的確切 UI 結構和 Anthropic 品牌特色

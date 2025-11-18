@@ -1,95 +1,96 @@
-# Skills
-Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's specific workflows, or automating personal tasks.
+# 技能
 
-For more information, check out:
-- [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)
-- [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
-- [How to create custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
-- [Equipping agents for the real world with Agent Skills](https://anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+技能是 Claude 動態加載的指令、指令稿和資源資料夾，可提升在特定任務上的執行效能。技能教導 Claude 如何以可重複的方式完成特定任務，無論是根據貴公司的品牌指南建立文件、使用您組織的特定工作流程分析資料，或是自動化個人任務。
 
-# About This Repository
+如需更多資訊，請參考以下內容：
+- [什麼是技能？](https://support.claude.com/en/articles/12512176-what-are-skills)
+- [在 Claude 中使用技能](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
+- [如何建立自訂技能](https://support.claude.com/en/articles/12512198-creating-custom-skills)
+- [為真實世界配備智能體技能](https://anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 
-This repository contains example skills that demonstrate what's possible with Claude's skills system. These examples range from creative applications (art, music, design) to technical tasks (testing web apps, MCP server generation) to enterprise workflows (communications, branding, etc.).
+# 關於本版本庫
 
-Each skill is self-contained in its own directory with a `SKILL.md` file containing the instructions and metadata that Claude uses. Browse through these examples to get inspiration for your own skills or to understand different patterns and approaches.
+本版本庫包含展示 Claude 技能系統可能性的範例技能。這些範例涵蓋從創意應用（藝術、音樂、設計）到技術任務（Web 應用測試、MCP 伺服器生成）再到企業工作流程（通訊、品牌等）的各個領域。
 
-The example skills in this repo are open source (Apache 2.0). We've also included the document creation & editing skills that power [Claude's document capabilities](https://www.anthropic.com/news/create-files) under the hood in the [`document-skills/`](./document-skills/) folder. These are source-available, not open source, but we wanted to share these with developers as a reference for more complex skills that are actively used in a production AI application.
+每個技能都獨立包含在自己的目錄中，包含一個 `SKILL.md` 檔案，其中包含 Claude 使用的指令和中繼資料。瀏覽這些範例可以為您自己的技能獲得靈感，或了解不同的模式和方法。
 
-**Note:** These are reference examples for inspiration and learning. They showcase general-purpose capabilities rather than organization-specific workflows or sensitive content.
+本版本庫中的範例技能採開源授權（Apache 2.0）。我們也在 [`document-skills/`](./document-skills/) 資料夾中包含了支援 [Claude 文件功能](https://www.anthropic.com/news/create-files)的文件建立和編輯技能。這些是原始碼可用的，而非開源，但我們希望與開發人員分享這些內容，作為在生產 AI 應用中主動使用的更複雜技能的參考。
 
-## Disclaimer
+**注意：** 這些是供靈感和學習用的參考範例。它們展示的是通用功能，而非組織特定的工作流程或敏感內容。
 
-**These skills are provided for demonstration and educational purposes only.** While some of these capabilities may be available in Claude, the implementations and behaviors you receive from Claude may differ from what is shown in these examples. These examples are meant to illustrate patterns and possibilities. Always test skills thoroughly in your own environment before relying on them for critical tasks.
+## 免責聲明
 
-# Example Skills
+**這些技能僅供示範和教育之用。** 雖然其中某些功能可能在 Claude 中提供，但您從 Claude 收到的實現和行為可能與這些範例中所示的不同。這些範例旨在說明模式和可能性。在依賴技能執行關鍵任務前，請務必在您自己的環境中進行徹底測試。
 
-This repository includes a diverse collection of example skills demonstrating different capabilities:
+# 範例技能
 
-## Creative & Design
-- **algorithmic-art** - Create generative art using p5.js with seeded randomness, flow fields, and particle systems
-- **canvas-design** - Design beautiful visual art in .png and .pdf formats using design philosophies
-- **slack-gif-creator** - Create animated GIFs optimized for Slack's size constraints
+本版本庫包含展示不同功能的多樣化範例技能集合：
 
-## Development & Technical
-- **artifacts-builder** - Build complex claude.ai HTML artifacts using React, Tailwind CSS, and shadcn/ui components
-- **mcp-server** - Guide for creating high-quality MCP servers to integrate external APIs and services
-- **webapp-testing** - Test local web applications using Playwright for UI verification and debugging
+## 創意與設計
+- **algorithmic-art** - 使用 p5.js 建立生成藝術作品，包含種子隨機性、流場和粒子系統
+- **canvas-design** - 使用設計理念在 .png 和 .pdf 格式中設計精美的視覺藝術
+- **slack-gif-creator** - 建立針對 Slack 尺寸限制最佳化的動畫 GIF
 
-## Enterprise & Communication
-- **brand-guidelines** - Apply Anthropic's official brand colors and typography to artifacts
-- **internal-comms** - Write internal communications like status reports, newsletters, and FAQs
-- **theme-factory** - Style artifacts with 10 pre-set professional themes or generate custom themes on-the-fly
+## 開發與技術
+- **artifacts-builder** - 使用 React、Tailwind CSS 和 shadcn/ui 組件建置複雜的 claude.ai HTML 製件
+- **mcp-server** - 建立高品質 MCP 伺服器以整合外部 API 和服務的指南
+- **webapp-testing** - 使用 Playwright 測試本機 Web 應用以進行 UI 驗證和除錯
 
-## Meta Skills
-- **skill-creator** - Guide for creating effective skills that extend Claude's capabilities
-- **template-skill** - A basic template to use as a starting point for new skills
+## 企業與通訊
+- **brand-guidelines** - 將 Anthropic 的官方品牌色彩和字體套用到製件
+- **internal-comms** - 撰寫內部通訊，例如狀態報告、電子報和常見問題集
+- **theme-factory** - 使用 10 個預設的專業佈景主題樣式化製件，或即時產生自訂佈景主題
 
-# Document Skills
+## 中繼技能
+- **skill-creator** - 建立有效技能以擴展 Claude 功能的指南
+- **template-skill** - 用作新技能起點的基本範本
 
-The `document-skills/` subdirectory contains skills that Anthropic developed to help Claude create various document file formats. These skills demonstrate advanced patterns for working with complex file formats and binary data:
+# 文件技能
 
-- **docx** - Create, edit, and analyze Word documents with support for tracked changes, comments, formatting preservation, and text extraction
-- **pdf** - Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms
-- **pptx** - Create, edit, and analyze PowerPoint presentations with support for layouts, templates, charts, and automated slide generation
-- **xlsx** - Create, edit, and analyze Excel spreadsheets with support for formulas, formatting, data analysis, and visualization
+`document-skills/` 子目錄包含 Anthropic 為協助 Claude 建立各種文件檔案格式而開發的技能。這些技能展示了處理複雜檔案格式和二進制資料的進階模式：
 
-**Important Disclaimer:** These document skills are point-in-time snapshots and are not actively maintained or updated. Versions of these skills ship pre-included with Claude. They are primarily intended as reference examples to illustrate how Anthropic approaches developing more complex skills that work with binary file formats and document structures.
+- **docx** - 建立、編輯和分析 Word 文件，支援追蹤變更、註解、格式保留和文字擷取
+- **pdf** - 全面的 PDF 操作工具套件，用於擷取文字和表格、建立新 PDF、合併/分割文件和處理表單
+- **pptx** - 建立、編輯和分析 PowerPoint 簡報，支援版面配置、範本、圖表和自動化投影片生成
+- **xlsx** - 建立、編輯和分析 Excel 試算表，支援公式、格式設定、資料分析和視覺化
 
-# Try in Claude Code, Claude.ai, and the API
+**重要免責聲明：** 這些文件技能是特定時間點的快照，不會主動維護或更新。這些技能的版本隨附於 Claude 中。它們主要作為參考範例，用以說明 Anthropic 如何開發更複雜的技能，以處理二進制檔案格式和文件結構。
+
+# 在 Claude Code、Claude.ai 和 API 中試用
 
 ## Claude Code
-You can register this repository as a Claude Code Plugin marketplace by running the following command in Claude Code:
+您可以在 Claude Code 中執行以下命令，將此版本庫註冊為 Claude Code 外掛程式市集：
 ```
 /plugin marketplace add anthropics/skills
 ```
 
-Then, to install a specific set of skills:
-1. Select `Browse and install plugins`
-2. Select `anthropic-agent-skills`
-3. Select `document-skills` or `example-skills`
-4. Select `Install now`
+接著，要安裝特定的技能集合：
+1. 選擇 `Browse and install plugins`
+2. 選擇 `anthropic-agent-skills`
+3. 選擇 `document-skills` 或 `example-skills`
+4. 選擇 `Install now`
 
-Alternatively, directly install either Plugin via:
+或者，直接透過以下方式安裝其中任一個外掛程式：
 ```
 /plugin install document-skills@anthropic-agent-skills
 /plugin install example-skills@anthropic-agent-skills
 ```
 
-After installing the plugin, you can use the skill by just mentioning it. For instance, if you install the `document-skills` plugin from the marketplace, you can ask Claude Code to do something like: "Use the PDF skill to extract the form fields from path/to/some-file.pdf"
+安裝外掛程式後，您可以直接提及該技能即可使用。例如，如果您從市集安裝 `document-skills` 外掛程式，可以要求 Claude Code 執行此類操作：「使用 PDF 技能從 path/to/some-file.pdf 擷取表單欄位」
 
 ## Claude.ai
 
-These example skills are all already available to paid plans in Claude.ai. 
+這些範例技能在 Claude.ai 付費方案中已全部可用。
 
-To use any skill from this repository or upload custom skills, follow the instructions in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_a4222fa77b).
+要使用此版本庫中的任何技能或上傳自訂技能，請遵循 [在 Claude 中使用技能](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_a4222fa77b)中的指示。
 
 ## Claude API
 
-You can use Anthropic's pre-built skills, and upload custom skills, via the Claude API. See the [Skills API Quickstart](https://docs.claude.com/en/api/skills-guide#creating-a-skill) for more.
+您可以透過 Claude API 使用 Anthropic 的預先建置技能和上傳自訂技能。如需更多資訊，請參閱 [技能 API 快速入門](https://docs.claude.com/en/api/skills-guide#creating-a-skill)。
 
-# Creating a Basic Skill
+# 建立基本技能
 
-Skills are simple to create - just a folder with a `SKILL.md` file containing YAML frontmatter and instructions. You can use the **template-skill** in this repository as a starting point:
+技能建立方式很簡單，只需建立一個包含 YAML 前置資料和指令的 `SKILL.md` 檔案的資料夾。您可以使用本版本庫中的 **template-skill** 作為起點：
 
 ```markdown
 ---
@@ -110,14 +111,14 @@ description: A clear description of what this skill does and when to use it
 - Guideline 2
 ```
 
-The frontmatter requires only two fields:
-- `name` - A unique identifier for your skill (lowercase, hyphens for spaces)
-- `description` - A complete description of what the skill does and when to use it
+前置資料只需要兩個欄位：
+- `name` - 技能的唯一識別碼（小寫，空格用連字號表示）
+- `description` - 技能的功能及使用時機的完整說明
 
-The markdown content below contains the instructions, examples, and guidelines that Claude will follow. For more details, see [How to create custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills).
+下方的 Markdown 內容包含 Claude 將遵循的指令、範例和指導方針。如需更多詳細資訊，請參閱[如何建立自訂技能](https://support.claude.com/en/articles/12512198-creating-custom-skills)。
 
-# Partner Skills
+# 夥伴技能
 
-Skills are a great way to teach Claude how to get better at using specific pieces of software. As we see awesome example skills from partners, we may highlight some of them here:
+技能是教導 Claude 更好地使用特定軟體的絕佳方式。當我們看到來自夥伴的優秀範例技能時，可能會在此突顯其中一些：
 
-- **Notion** - [Notion Skills for Claude](https://www.notion.so/notiondevs/Notion-Skills-for-Claude-28da4445d27180c7af1df7d8615723d0)
+- **Notion** - [Claude 的 Notion 技能](https://www.notion.so/notiondevs/Notion-Skills-for-Claude-28da4445d27180c7af1df7d8615723d0)
