@@ -1,17 +1,7 @@
 # 翻譯進度
 
-## 待翻譯檔案 (35 個)
+## 待翻譯檔案 (25 個)
 
-- [ ] document-skills/pdf/reference.md
-- [ ] document-skills/pdf/forms.md
-- [ ] document-skills/pptx/SKILL.md
-- [ ] document-skills/pptx/ooxml.md
-- [ ] document-skills/pptx/html2pptx.md
-- [ ] document-skills/xlsx/SKILL.md
-- [ ] internal-comms/SKILL.md
-- [ ] frontend-design/SKILL.md
-- [ ] internal-comms/examples/faq-answers.md
-- [ ] internal-comms/examples/general-comms.md
 - [ ] internal-comms/examples/company-newsletter.md
 - [ ] internal-comms/examples/3p-updates.md
 - [ ] mcp-builder/SKILL.md
@@ -38,7 +28,7 @@
 - [ ] theme-factory/themes/sunset-boulevard.md
 - [ ] webapp-testing/SKILL.md
 
-## 已完成 (10 個)
+## 已完成 (20 個)
 
 - [x] README.md
 - [x] agent_skills_spec.md
@@ -50,3 +40,13 @@
 - [x] document-skills/docx/docx-js.md
 - [x] document-skills/docx/SKILL.md
 - [x] document-skills/pdf/SKILL.md
+- [x] document-skills/pdf/reference.md
+- [x] document-skills/pdf/forms.md
+- [x] document-skills/pptx/SKILL.md
+- [x] document-skills/pptx/ooxml.md
+- [x] document-skills/pptx/html2pptx.md
+- [x] document-skills/xlsx/SKILL.md
+- [x] internal-comms/SKILL.md
+- [x] frontend-design/SKILL.md
+- [x] internal-comms/examples/faq-answers.md
+- [x] internal-comms/examples/general-comms.md

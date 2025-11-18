@@ -1,93 +1,93 @@
-# HTML to PowerPoint Guide
+# HTML 至 PowerPoint 指南
 
-Convert HTML slides to PowerPoint presentations with accurate positioning using the `html2pptx.js` library.
+使用 `html2pptx.js` 函式庫，以精確的定位方式將 HTML 幻燈片轉換為 PowerPoint 簡報。
 
-## Table of Contents
+## 目錄
 
-1. [Creating HTML Slides](#creating-html-slides)
-2. [Using the html2pptx Library](#using-the-html2pptx-library)
-3. [Using PptxGenJS](#using-pptxgenjs)
+1. [建立 HTML 幻燈片](#建立-html-幻燈片)
+2. [使用 html2pptx 函式庫](#使用-html2pptx-函式庫)
+3. [使用 PptxGenJS](#使用-pptxgenjs)
 
 ---
 
-## Creating HTML Slides
+## 建立 HTML 幻燈片
 
-Every HTML slide must include proper body dimensions:
+每個 HTML 幻燈片必須包含適當的 body 尺寸：
 
-### Layout Dimensions
+### 配置尺寸
 
-- **16:9** (default): `width: 720pt; height: 405pt`
-- **4:3**: `width: 720pt; height: 540pt`
-- **16:10**: `width: 720pt; height: 450pt`
+- **16:9**（預設）：`width: 720pt; height: 405pt`
+- **4:3**：`width: 720pt; height: 540pt`
+- **16:10**：`width: 720pt; height: 450pt`
 
-### Supported Elements
+### 支援的元素
 
-- `<p>`, `<h1>`-`<h6>` - Text with styling
-- `<ul>`, `<ol>` - Lists (never use manual bullets •, -, *)
-- `<b>`, `<strong>` - Bold text (inline formatting)
-- `<i>`, `<em>` - Italic text (inline formatting)
-- `<u>` - Underlined text (inline formatting)
-- `<span>` - Inline formatting with CSS styles (bold, italic, underline, color)
-- `<br>` - Line breaks
-- `<div>` with bg/border - Becomes shape
-- `<img>` - Images
-- `class="placeholder"` - Reserved space for charts (returns `{ id, x, y, w, h }`)
+- `<p>`、`<h1>`-`<h6>` - 具備樣式的文字
+- `<ul>`、`<ol>` - 清單（絕不使用手動項目符號 •、-、*）
+- `<b>`、`<strong>` - 粗體文字（內嵌格式）
+- `<i>`、`<em>` - 斜體文字（內嵌格式）
+- `<u>` - 底線文字（內嵌格式）
+- `<span>` - 使用 CSS 樣式的內嵌格式（粗體、斜體、底線、顏色）
+- `<br>` - 換行
+- `<div>` 搭配背景/框線 - 變成形狀
+- `<img>` - 圖片
+- `class="placeholder"` - 圖表的預留空間（傳回 `{ id, x, y, w, h }`）
 
-### Critical Text Rules
+### 重要的文字規則
 
-**ALL text MUST be inside `<p>`, `<h1>`-`<h6>`, `<ul>`, or `<ol>` tags:**
-- ✅ Correct: `<div><p>Text here</p></div>`
-- ❌ Wrong: `<div>Text here</div>` - **Text will NOT appear in PowerPoint**
-- ❌ Wrong: `<span>Text</span>` - **Text will NOT appear in PowerPoint**
-- Text in `<div>` or `<span>` without a text tag will be silently ignored
+**所有文字必須位於 `<p>`、`<h1>`-`<h6>`、`<ul>` 或 `<ol>` 標籤內：**
+- ✅ 正確：`<div><p>文字在這裡</p></div>`
+- ❌ 錯誤：`<div>文字在這裡</div>` - **文字不會出現在 PowerPoint 中**
+- ❌ 錯誤：`<span>文字</span>` - **文字不會出現在 PowerPoint 中**
+- 沒有文字標籤的 `<div>` 或 `<span>` 中的文字會被無聲地忽略
 
-**NEVER use manual bullet symbols (•, -, *, etc.)** - Use `<ul>` or `<ol>` lists instead
+**絕不使用手動項目符號（•、-、* 等）** - 改用 `<ul>` 或 `<ol>` 清單
 
-**ONLY use web-safe fonts that are universally available:**
-- ✅ Web-safe fonts: `Arial`, `Helvetica`, `Times New Roman`, `Georgia`, `Courier New`, `Verdana`, `Tahoma`, `Trebuchet MS`, `Impact`, `Comic Sans MS`
-- ❌ Wrong: `'Segoe UI'`, `'SF Pro'`, `'Roboto'`, custom fonts - **Might cause rendering issues**
+**僅使用通用的網頁安全字型：**
+- ✅ 網頁安全字型：`Arial`、`Helvetica`、`Times New Roman`、`Georgia`、`Courier New`、`Verdana`、`Tahoma`、`Trebuchet MS`、`Impact`、`Comic Sans MS`
+- ❌ 錯誤：`'Segoe UI'`、`'SF Pro'`、`'Roboto'`、自訂字型 - **可能導致呈現問題**
 
-### Styling
+### 樣式設定
 
-- Use `display: flex` on body to prevent margin collapse from breaking overflow validation
-- Use `margin` for spacing (padding included in size)
-- Inline formatting: Use `<b>`, `<i>`, `<u>` tags OR `<span>` with CSS styles
-  - `<span>` supports: `font-weight: bold`, `font-style: italic`, `text-decoration: underline`, `color: #rrggbb`
-  - `<span>` does NOT support: `margin`, `padding` (not supported in PowerPoint text runs)
-  - Example: `<span style="font-weight: bold; color: #667eea;">Bold blue text</span>`
-- Flexbox works - positions calculated from rendered layout
-- Use hex colors with `#` prefix in CSS
-- **Text alignment**: Use CSS `text-align` (`center`, `right`, etc.) when needed as a hint to PptxGenJS for text formatting if text lengths are slightly off
+- 在 body 上使用 `display: flex` 以防止邊距摺疊破壞溢位驗證
+- 使用 `margin` 調整間距（填充已計入尺寸）
+- 內嵌格式：使用 `<b>`、`<i>`、`<u>` 標籤或帶有 CSS 樣式的 `<span>`
+  - `<span>` 支援：`font-weight: bold`、`font-style: italic`、`text-decoration: underline`、`color: #rrggbb`
+  - `<span>` 不支援：`margin`、`padding`（PowerPoint 文字執行中不支援）
+  - 範例：`<span style="font-weight: bold; color: #667eea;">粗體藍色文字</span>`
+- Flexbox 可運作 - 位置根據呈現的配置計算
+- 在 CSS 中使用帶有 `#` 前置詞的十六進位色彩
+- **文字對齐**：必要時使用 CSS `text-align`（`center`、`right` 等）作為 PptxGenJS 的提示，以便在文字長度稍微不同時進行文字格式設定
 
-### Shape Styling (DIV elements only)
+### 形狀樣式設定（僅限 DIV 元素）
 
-**IMPORTANT: Backgrounds, borders, and shadows only work on `<div>` elements, NOT on text elements (`<p>`, `<h1>`-`<h6>`, `<ul>`, `<ol>`)**
+**重要：背景、框線和陰影僅適用於 `<div>` 元素，不適用於文字元素（`<p>`、`<h1>`-`<h6>`、`<ul>`、`<ol>`）**
 
-- **Backgrounds**: CSS `background` or `background-color` on `<div>` elements only
-  - Example: `<div style="background: #f0f0f0;">` - Creates a shape with background
-- **Borders**: CSS `border` on `<div>` elements converts to PowerPoint shape borders
-  - Supports uniform borders: `border: 2px solid #333333`
-  - Supports partial borders: `border-left`, `border-right`, `border-top`, `border-bottom` (rendered as line shapes)
-  - Example: `<div style="border-left: 8pt solid #E76F51;">`
-- **Border radius**: CSS `border-radius` on `<div>` elements for rounded corners
-  - `border-radius: 50%` or higher creates circular shape
-  - Percentages <50% calculated relative to shape's smaller dimension
-  - Supports px and pt units (e.g., `border-radius: 8pt;`, `border-radius: 12px;`)
-  - Example: `<div style="border-radius: 25%;">` on 100x200px box = 25% of 100px = 25px radius
-- **Box shadows**: CSS `box-shadow` on `<div>` elements converts to PowerPoint shadows
-  - Supports outer shadows only (inset shadows are ignored to prevent corruption)
-  - Example: `<div style="box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">`
-  - Note: Inset/inner shadows are not supported by PowerPoint and will be skipped
+- **背景**：僅在 `<div>` 元素上使用 CSS `background` 或 `background-color`
+  - 範例：`<div style="background: #f0f0f0;">` - 建立具備背景的形狀
+- **框線**：`<div>` 元素上的 CSS `border` 轉換為 PowerPoint 形狀框線
+  - 支援統一框線：`border: 2px solid #333333`
+  - 支援部分框線：`border-left`、`border-right`、`border-top`、`border-bottom`（呈現為線條形狀）
+  - 範例：`<div style="border-left: 8pt solid #E76F51;">`
+- **邊框半徑**：`<div>` 元素上的 CSS `border-radius` 用於圓角
+  - `border-radius: 50%` 或更高值會建立圓形形狀
+  - 百分比 <50% 相對於形狀的較小尺寸計算
+  - 支援 px 和 pt 單位（例如，`border-radius: 8pt;`、`border-radius: 12px;`）
+  - 範例：100x200px 方塊上的 `<div style="border-radius: 25%;">` = 100px 的 25% = 25px 半徑
+- **盒陰影**：`<div>` 元素上的 CSS `box-shadow` 轉換為 PowerPoint 陰影
+  - 僅支援外部陰影（內部陰影會被忽略以防止損壞）
+  - 範例：`<div style="box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">`
+  - 注意：PowerPoint 不支援內部陰影，會被略過
 
-### Icons & Gradients
+### 圖示與漸層
 
-- **CRITICAL: Never use CSS gradients (`linear-gradient`, `radial-gradient`)** - They don't convert to PowerPoint
-- **ALWAYS create gradient/icon PNGs FIRST using Sharp, then reference in HTML**
-- For gradients: Rasterize SVG to PNG background images
-- For icons: Rasterize react-icons SVG to PNG images
-- All visual effects must be pre-rendered as raster images before HTML rendering
+- **關鍵：絕不使用 CSS 漸層（`linear-gradient`、`radial-gradient`）** - 它們不會轉換為 PowerPoint
+- **務必先使用 Sharp 建立漸層/圖示 PNG，再在 HTML 中參考**
+- 漸層：將 SVG 柵格化為 PNG 背景圖片
+- 圖示：將 react-icons SVG 柵格化為 PNG 圖片
+- 所有視覺效果必須在 HTML 呈現前預先呈現為柵格圖片
 
-**Rasterizing Icons with Sharp:**
+**使用 Sharp 光柵化圖示：**
 
 ```javascript
 const React = require('react');
@@ -108,12 +108,12 @@ async function rasterizeIconPng(IconComponent, color, size = "256", filename) {
   return filename;
 }
 
-// Usage: Rasterize icon before using in HTML
+// 用法：在 HTML 中使用前光柵化圖示
 const iconPath = await rasterizeIconPng(FaHome, "4472c4", "256", "home-icon.png");
-// Then reference in HTML: <img src="home-icon.png" style="width: 40pt; height: 40pt;">
+// 然後在 HTML 中參考：<img src="home-icon.png" style="width: 40pt; height: 40pt;">
 ```
 
-**Rasterizing Gradients with Sharp:**
+**使用 Sharp 光柵化漸層：**
 
 ```javascript
 const sharp = require('sharp');
@@ -136,12 +136,12 @@ async function createGradientBackground(filename) {
   return filename;
 }
 
-// Usage: Create gradient background before HTML
+// 用法：在 HTML 前建立漸層背景
 const bgPath = await createGradientBackground("gradient-bg.png");
-// Then in HTML: <body style="background-image: url('gradient-bg.png');">
+// 然後在 HTML 中：<body style="background-image: url('gradient-bg.png');">
 ```
 
-### Example
+### 範例
 
 ```html
 <!DOCTYPE html>
@@ -171,7 +171,7 @@ h1 { color: #2d3748; font-size: 32pt; }
   <p>Text with <b>bold</b>, <i>italic</i>, <u>underline</u>.</p>
   <div id="chart" class="placeholder" style="width: 350pt; height: 200pt;"></div>
 
-  <!-- Text MUST be in <p> tags -->
+  <!-- 文字必須在 <p> 標籤中 -->
   <div class="box">
     <p>5</p>
   </div>
@@ -180,27 +180,27 @@ h1 { color: #2d3748; font-size: 32pt; }
 </html>
 ```
 
-## Using the html2pptx Library
+## 使用 html2pptx 函式庫
 
-### Dependencies
+### 相依套件
 
-These libraries have been globally installed and are available to use:
+這些函式庫已全域安裝且可供使用：
 - `pptxgenjs`
 - `playwright`
 - `sharp`
 
-### Basic Usage
+### 基本用法
 
 ```javascript
 const pptxgen = require('pptxgenjs');
 const html2pptx = require('./html2pptx');
 
 const pptx = new pptxgen();
-pptx.layout = 'LAYOUT_16x9';  // Must match HTML body dimensions
+pptx.layout = 'LAYOUT_16x9';  // 必須與 HTML body 尺寸相符
 
 const { slide, placeholders } = await html2pptx('slide1.html', pptx);
 
-// Add chart to placeholder area
+// 新增圖表到預留位置區域
 if (placeholders.length > 0) {
     slide.addChart(pptx.charts.LINE, chartData, placeholders[0]);
 }
@@ -208,56 +208,56 @@ if (placeholders.length > 0) {
 await pptx.writeFile('output.pptx');
 ```
 
-### API Reference
+### API 參考
 
-#### Function Signature
+#### 函數簽名
 ```javascript
 await html2pptx(htmlFile, pres, options)
 ```
 
-#### Parameters
-- `htmlFile` (string): Path to HTML file (absolute or relative)
-- `pres` (pptxgen): PptxGenJS presentation instance with layout already set
-- `options` (object, optional):
-  - `tmpDir` (string): Temporary directory for generated files (default: `process.env.TMPDIR || '/tmp'`)
-  - `slide` (object): Existing slide to reuse (default: creates new slide)
+#### 參數
+- `htmlFile`（字串）：HTML 檔案的路徑（絕對或相對）
+- `pres`（pptxgen）：已設定配置的 PptxGenJS 簡報執行個體
+- `options`（物件，選用）：
+  - `tmpDir`（字串）：產生之檔案的臨時目錄（預設值：`process.env.TMPDIR || '/tmp'`）
+  - `slide`（物件）：要重複使用的現有幻燈片（預設值：建立新幻燈片）
 
-#### Returns
+#### 傳回
 ```javascript
 {
-    slide: pptxgenSlide,           // The created/updated slide
-    placeholders: [                 // Array of placeholder positions
+    slide: pptxgenSlide,           // 建立/更新的幻燈片
+    placeholders: [                 // 預留位置位置的陣列
         { id: string, x: number, y: number, w: number, h: number },
         ...
     ]
 }
 ```
 
-### Validation
+### 驗證
 
-The library automatically validates and collects all errors before throwing:
+該函式庫會自動驗證並在擲回前收集所有錯誤：
 
-1. **HTML dimensions must match presentation layout** - Reports dimension mismatches
-2. **Content must not overflow body** - Reports overflow with exact measurements
-3. **CSS gradients** - Reports unsupported gradient usage
-4. **Text element styling** - Reports backgrounds/borders/shadows on text elements (only allowed on divs)
+1. **HTML 尺寸必須與簡報配置相符** - 報告尺寸不相符
+2. **內容不得溢位 body** - 報告精確測量的溢位
+3. **CSS 漸層** - 報告不支援的漸層使用
+4. **文字元素樣式** - 報告文字元素上的背景/框線/陰影（僅允許在 div 上）
 
-**All validation errors are collected and reported together** in a single error message, allowing you to fix all issues at once instead of one at a time.
+**所有驗證錯誤會在單一錯誤訊息中一起收集並報告**，讓您可以一次修正所有問題，而不是逐個修正。
 
-### Working with Placeholders
+### 使用預留位置
 
 ```javascript
 const { slide, placeholders } = await html2pptx('slide.html', pptx);
 
-// Use first placeholder
+// 使用第一個預留位置
 slide.addChart(pptx.charts.BAR, data, placeholders[0]);
 
-// Find by ID
+// 依 ID 尋找
 const chartArea = placeholders.find(p => p.id === 'chart-area');
 slide.addChart(pptx.charts.LINE, data, chartArea);
 ```
 
-### Complete Example
+### 完整範例
 
 ```javascript
 const pptxgen = require('pptxgenjs');
@@ -266,17 +266,17 @@ const html2pptx = require('./html2pptx');
 async function createPresentation() {
     const pptx = new pptxgen();
     pptx.layout = 'LAYOUT_16x9';
-    pptx.author = 'Your Name';
-    pptx.title = 'My Presentation';
+    pptx.author = '您的名稱';
+    pptx.title = '我的簡報';
 
-    // Slide 1: Title
+    // 幻燈片 1：標題
     const { slide: slide1 } = await html2pptx('slides/title.html', pptx);
 
-    // Slide 2: Content with chart
+    // 幻燈片 2：內容搭配圖表
     const { slide: slide2, placeholders } = await html2pptx('slides/data.html', pptx);
 
     const chartData = [{
-        name: 'Sales',
+        name: '銷售額',
         labels: ['Q1', 'Q2', 'Q3', 'Q4'],
         values: [4500, 5500, 6200, 7100]
     }];
@@ -284,78 +284,78 @@ async function createPresentation() {
     slide2.addChart(pptx.charts.BAR, chartData, {
         ...placeholders[0],
         showTitle: true,
-        title: 'Quarterly Sales',
+        title: '季度銷售額',
         showCatAxisTitle: true,
-        catAxisTitle: 'Quarter',
+        catAxisTitle: '季度',
         showValAxisTitle: true,
-        valAxisTitle: 'Sales ($000s)'
+        valAxisTitle: '銷售額（千美元）'
     });
 
-    // Save
+    // 儲存
     await pptx.writeFile({ fileName: 'presentation.pptx' });
-    console.log('Presentation created successfully!');
+    console.log('簡報已成功建立！');
 }
 
 createPresentation().catch(console.error);
 ```
 
-## Using PptxGenJS
+## 使用 PptxGenJS
 
-After converting HTML to slides with `html2pptx`, you'll use PptxGenJS to add dynamic content like charts, images, and additional elements.
+使用 `html2pptx` 將 HTML 轉換為幻燈片後，您將使用 PptxGenJS 新增動態內容，例如圖表、影像和其他元素。
 
-### ⚠️ Critical Rules
+### ⚠️ 重要規則
 
-#### Colors
-- **NEVER use `#` prefix** with hex colors in PptxGenJS - causes file corruption
-- ✅ Correct: `color: "FF0000"`, `fill: { color: "0066CC" }`
-- ❌ Wrong: `color: "#FF0000"` (breaks document)
+#### 色彩
+- **絕不在 PptxGenJS 中使用 `#` 前置詞**搭配十六進位色彩 - 會導致檔案損壞
+- ✅ 正確：`color: "FF0000"`、`fill: { color: "0066CC" }`
+- ❌ 錯誤：`color: "#FF0000"`（破壞文件）
 
-### Adding Images
+### 新增影像
 
-Always calculate aspect ratios from actual image dimensions:
+始終從實際影像尺寸計算寬高比：
 
 ```javascript
-// Get image dimensions: identify image.png | grep -o '[0-9]* x [0-9]*'
-const imgWidth = 1860, imgHeight = 1519;  // From actual file
+// 取得影像尺寸：identify image.png | grep -o '[0-9]* x [0-9]*'
+const imgWidth = 1860, imgHeight = 1519;  // 從實際檔案
 const aspectRatio = imgWidth / imgHeight;
 
-const h = 3;  // Max height
+const h = 3;  // 最大高度
 const w = h * aspectRatio;
-const x = (10 - w) / 2;  // Center on 16:9 slide
+const x = (10 - w) / 2;  // 在 16:9 幻燈片上置中
 
 slide.addImage({ path: "chart.png", x, y: 1.5, w, h });
 ```
 
-### Adding Text
+### 新增文字
 
 ```javascript
-// Rich text with formatting
+// 具備格式的豐富文字
 slide.addText([
-    { text: "Bold ", options: { bold: true } },
-    { text: "Italic ", options: { italic: true } },
-    { text: "Normal" }
+    { text: "粗體 ", options: { bold: true } },
+    { text: "斜體 ", options: { italic: true } },
+    { text: "一般" }
 ], {
     x: 1, y: 2, w: 8, h: 1
 });
 ```
 
-### Adding Shapes
+### 新增形狀
 
 ```javascript
-// Rectangle
+// 矩形
 slide.addShape(pptx.shapes.RECTANGLE, {
     x: 1, y: 1, w: 3, h: 2,
     fill: { color: "4472C4" },
     line: { color: "000000", width: 2 }
 });
 
-// Circle
+// 圓形
 slide.addShape(pptx.shapes.OVAL, {
     x: 5, y: 1, w: 2, h: 2,
     fill: { color: "ED7D31" }
 });
 
-// Rounded rectangle
+// 圓角矩形
 slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, {
     x: 1, y: 4, w: 3, h: 1.5,
     fill: { color: "70AD47" },
@@ -363,192 +363,192 @@ slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, {
 });
 ```
 
-### Adding Charts
+### 新增圖表
 
-**Required for most charts:** Axis labels using `catAxisTitle` (category) and `valAxisTitle` (value).
+**大多數圖表所需：** 使用 `catAxisTitle`（類別）和 `valAxisTitle`（值）的軸標籤。
 
-**Chart Data Format:**
-- Use **single series with all labels** for simple bar/line charts
-- Each series creates a separate legend entry
-- Labels array defines X-axis values
+**圖表資料格式：**
+- 對於簡單的長條/折線圖，請使用**含有所有標籤的單一數列**
+- 每個數列會建立個別的圖例項目
+- 標籤陣列定義 X 軸值
 
-**Time Series Data - Choose Correct Granularity:**
-- **< 30 days**: Use daily grouping (e.g., "10-01", "10-02") - avoid monthly aggregation that creates single-point charts
-- **30-365 days**: Use monthly grouping (e.g., "2024-01", "2024-02")
-- **> 365 days**: Use yearly grouping (e.g., "2023", "2024")
-- **Validate**: Charts with only 1 data point likely indicate incorrect aggregation for the time period
+**時間序列資料 - 選擇正確的粒度：**
+- **< 30 天**：使用每日分組（例如，"10-01"、"10-02"）- 避免建立單點圖表的每月彙總
+- **30-365 天**：使用每月分組（例如，"2024-01"、"2024-02"）
+- **> 365 天**：使用每年分組（例如，"2023"、"2024"）
+- **驗證**：僅有 1 個資料點的圖表可能表示時間段的彙總不正確
 
 ```javascript
 const { slide, placeholders } = await html2pptx('slide.html', pptx);
 
-// CORRECT: Single series with all labels
+// 正確：含有所有標籤的單一數列
 slide.addChart(pptx.charts.BAR, [{
-    name: "Sales 2024",
+    name: "2024 年銷售額",
     labels: ["Q1", "Q2", "Q3", "Q4"],
     values: [4500, 5500, 6200, 7100]
 }], {
-    ...placeholders[0],  // Use placeholder position
-    barDir: 'col',       // 'col' = vertical bars, 'bar' = horizontal
+    ...placeholders[0],  // 使用預留位置位置
+    barDir: 'col',       // 'col' = 垂直長條，'bar' = 水平
     showTitle: true,
-    title: 'Quarterly Sales',
-    showLegend: false,   // No legend needed for single series
-    // Required axis labels
+    title: '季度銷售額',
+    showLegend: false,   // 單一數列不需要圖例
+    // 必須的軸標籤
     showCatAxisTitle: true,
-    catAxisTitle: 'Quarter',
+    catAxisTitle: '季度',
     showValAxisTitle: true,
-    valAxisTitle: 'Sales ($000s)',
-    // Optional: Control scaling (adjust min based on data range for better visualization)
+    valAxisTitle: '銷售額（千美元）',
+    // 選用：控制縮放（根據資料範圍調整最小值以取得更好的視覺效果）
     valAxisMaxVal: 8000,
-    valAxisMinVal: 0,  // Use 0 for counts/amounts; for clustered data (e.g., 4500-7100), consider starting closer to min value
-    valAxisMajorUnit: 2000,  // Control y-axis label spacing to prevent crowding
-    catAxisLabelRotate: 45,  // Rotate labels if crowded
+    valAxisMinVal: 0,  // 對計數/金額使用 0；對於叢集資料（例如 4500-7100），請考慮從較接近最小值開始
+    valAxisMajorUnit: 2000,  // 控制 y 軸標籤間距以防止擁擠
+    catAxisLabelRotate: 45,  // 如果擁擠，請旋轉標籤
     dataLabelPosition: 'outEnd',
     dataLabelColor: '000000',
-    // Use single color for single-series charts
-    chartColors: ["4472C4"]  // All bars same color
+    // 對單一數列圖表使用單一顏色
+    chartColors: ["4472C4"]  // 所有長條相同顏色
 });
 ```
 
-#### Scatter Chart
+#### 散點圖
 
-**IMPORTANT**: Scatter chart data format is unusual - first series contains X-axis values, subsequent series contain Y-values:
+**重要**：散點圖資料格式不尋常 - 第一個數列包含 X 軸值，後續數列包含 Y 值：
 
 ```javascript
-// Prepare data
+// 準備資料
 const data1 = [{ x: 10, y: 20 }, { x: 15, y: 25 }, { x: 20, y: 30 }];
 const data2 = [{ x: 12, y: 18 }, { x: 18, y: 22 }];
 
 const allXValues = [...data1.map(d => d.x), ...data2.map(d => d.x)];
 
 slide.addChart(pptx.charts.SCATTER, [
-    { name: 'X-Axis', values: allXValues },  // First series = X values
-    { name: 'Series 1', values: data1.map(d => d.y) },  // Y values only
-    { name: 'Series 2', values: data2.map(d => d.y) }   // Y values only
+    { name: 'X 軸', values: allXValues },  // 第一個數列 = X 值
+    { name: '數列 1', values: data1.map(d => d.y) },  // 僅限 Y 值
+    { name: '數列 2', values: data2.map(d => d.y) }   // 僅限 Y 值
 ], {
     x: 1, y: 1, w: 8, h: 4,
-    lineSize: 0,  // 0 = no connecting lines
+    lineSize: 0,  // 0 = 無連接線
     lineDataSymbol: 'circle',
     lineDataSymbolSize: 6,
     showCatAxisTitle: true,
-    catAxisTitle: 'X Axis',
+    catAxisTitle: 'X 軸',
     showValAxisTitle: true,
-    valAxisTitle: 'Y Axis',
+    valAxisTitle: 'Y 軸',
     chartColors: ["4472C4", "ED7D31"]
 });
 ```
 
-#### Line Chart
+#### 折線圖
 
 ```javascript
 slide.addChart(pptx.charts.LINE, [{
-    name: "Temperature",
-    labels: ["Jan", "Feb", "Mar", "Apr"],
+    name: "溫度",
+    labels: ["1 月", "2 月", "3 月", "4 月"],
     values: [32, 35, 42, 55]
 }], {
     x: 1, y: 1, w: 8, h: 4,
     lineSize: 4,
     lineSmooth: true,
-    // Required axis labels
+    // 必須的軸標籤
     showCatAxisTitle: true,
-    catAxisTitle: 'Month',
+    catAxisTitle: '月份',
     showValAxisTitle: true,
-    valAxisTitle: 'Temperature (°F)',
-    // Optional: Y-axis range (set min based on data range for better visualization)
-    valAxisMinVal: 0,     // For ranges starting at 0 (counts, percentages, etc.)
+    valAxisTitle: '溫度（°F）',
+    // 選用：Y 軸範圍（根據資料範圍設定最小值以取得更好的視覺效果）
+    valAxisMinVal: 0,     // 對於從 0 開始的範圍（計數、百分比等）
     valAxisMaxVal: 60,
-    valAxisMajorUnit: 20,  // Control y-axis label spacing to prevent crowding (e.g., 10, 20, 25)
-    // valAxisMinVal: 30,  // PREFERRED: For data clustered in a range (e.g., 32-55 or ratings 3-5), start axis closer to min value to show variation
-    // Optional: Chart colors
+    valAxisMajorUnit: 20,  // 控制 y 軸標籤間距以防止擁擠（例如，10、20、25）
+    // valAxisMinVal: 30,  // 首選：對於叢集在範圍內的資料（例如 32-55 或評分 3-5），將軸開始設定為更接近最小值以顯示變異
+    // 選用：圖表色彩
     chartColors: ["4472C4", "ED7D31", "A5A5A5"]
 });
 ```
 
-#### Pie Chart (No Axis Labels Required)
+#### 圓餅圖（不需要軸標籤）
 
-**CRITICAL**: Pie charts require a **single data series** with all categories in the `labels` array and corresponding values in the `values` array.
+**關鍵**：圓餅圖需要**單一資料數列**，`labels` 陣列中的所有類別和 `values` 陣列中的對應值。
 
 ```javascript
 slide.addChart(pptx.charts.PIE, [{
-    name: "Market Share",
-    labels: ["Product A", "Product B", "Other"],  // All categories in one array
-    values: [35, 45, 20]  // All values in one array
+    name: "市場佔有率",
+    labels: ["產品 A", "產品 B", "其他"],  // 單一陣列中的所有類別
+    values: [35, 45, 20]  // 單一陣列中的所有值
 }], {
     x: 2, y: 1, w: 6, h: 4,
     showPercent: true,
     showLegend: true,
-    legendPos: 'r',  // right
+    legendPos: 'r',  // 右方
     chartColors: ["4472C4", "ED7D31", "A5A5A5"]
 });
 ```
 
-#### Multiple Data Series
+#### 多個資料數列
 
 ```javascript
 slide.addChart(pptx.charts.LINE, [
     {
-        name: "Product A",
+        name: "產品 A",
         labels: ["Q1", "Q2", "Q3", "Q4"],
         values: [10, 20, 30, 40]
     },
     {
-        name: "Product B",
+        name: "產品 B",
         labels: ["Q1", "Q2", "Q3", "Q4"],
         values: [15, 25, 20, 35]
     }
 ], {
     x: 1, y: 1, w: 8, h: 4,
     showCatAxisTitle: true,
-    catAxisTitle: 'Quarter',
+    catAxisTitle: '季度',
     showValAxisTitle: true,
-    valAxisTitle: 'Revenue ($M)'
+    valAxisTitle: '營收（百萬美元）'
 });
 ```
 
-### Chart Colors
+### 圖表色彩
 
-**CRITICAL**: Use hex colors **without** the `#` prefix - including `#` causes file corruption.
+**關鍵**：使用**不含** `#` 前置詞的十六進位色彩 - 包含 `#` 會導致檔案損壞。
 
-**Align chart colors with your chosen design palette**, ensuring sufficient contrast and distinctiveness for data visualization. Adjust colors for:
-- Strong contrast between adjacent series
-- Readability against slide backgrounds
-- Accessibility (avoid red-green only combinations)
+**將圖表色彩與您選擇的設計調色盤對齐**，確保資料視覺效果有足夠的對比和鮮明度。調整色彩以便：
+- 相鄰數列之間有強對比
+- 相對於幻燈片背景的可讀性
+- 無障礙（避免僅使用紅綠組合）
 
 ```javascript
-// Example: Ocean palette-inspired chart colors (adjusted for contrast)
+// 範例：受海洋調色盤啟發的圖表色彩（已調整對比）
 const chartColors = ["16A085", "FF6B9D", "2C3E50", "F39C12", "9B59B6"];
 
-// Single-series chart: Use one color for all bars/points
+// 單一數列圖表：為所有長條/點使用一個色彩
 slide.addChart(pptx.charts.BAR, [{
-    name: "Sales",
+    name: "銷售額",
     labels: ["Q1", "Q2", "Q3", "Q4"],
     values: [4500, 5500, 6200, 7100]
 }], {
     ...placeholders[0],
-    chartColors: ["16A085"],  // All bars same color
+    chartColors: ["16A085"],  // 所有長條相同顏色
     showLegend: false
 });
 
-// Multi-series chart: Each series gets a different color
+// 多數列圖表：每個數列取得不同的色彩
 slide.addChart(pptx.charts.LINE, [
-    { name: "Product A", labels: ["Q1", "Q2", "Q3"], values: [10, 20, 30] },
-    { name: "Product B", labels: ["Q1", "Q2", "Q3"], values: [15, 25, 20] }
+    { name: "產品 A", labels: ["Q1", "Q2", "Q3"], values: [10, 20, 30] },
+    { name: "產品 B", labels: ["Q1", "Q2", "Q3"], values: [15, 25, 20] }
 ], {
     ...placeholders[0],
-    chartColors: ["16A085", "FF6B9D"]  // One color per series
+    chartColors: ["16A085", "FF6B9D"]  // 每個數列一個色彩
 });
 ```
 
-### Adding Tables
+### 新增表格
 
-Tables can be added with basic or advanced formatting:
+表格可以使用基本或進階格式新增：
 
-#### Basic Table
+#### 基本表格
 
 ```javascript
 slide.addTable([
-    ["Header 1", "Header 2", "Header 3"],
-    ["Row 1, Col 1", "Row 1, Col 2", "Row 1, Col 3"],
-    ["Row 2, Col 1", "Row 2, Col 2", "Row 2, Col 3"]
+    ["標題 1", "標題 2", "標題 3"],
+    ["列 1，欄 1", "列 1，欄 2", "列 1，欄 3"],
+    ["列 2，欄 1", "列 2，欄 2", "列 2，欄 3"]
 ], {
     x: 0.5,
     y: 1,
@@ -559,20 +559,20 @@ slide.addTable([
 });
 ```
 
-#### Table with Custom Formatting
+#### 自訂格式的表格
 
 ```javascript
 const tableData = [
-    // Header row with custom styling
+    // 具備自訂樣式的標題列
     [
-        { text: "Product", options: { fill: { color: "4472C4" }, color: "FFFFFF", bold: true } },
-        { text: "Revenue", options: { fill: { color: "4472C4" }, color: "FFFFFF", bold: true } },
-        { text: "Growth", options: { fill: { color: "4472C4" }, color: "FFFFFF", bold: true } }
+        { text: "產品", options: { fill: { color: "4472C4" }, color: "FFFFFF", bold: true } },
+        { text: "營收", options: { fill: { color: "4472C4" }, color: "FFFFFF", bold: true } },
+        { text: "成長", options: { fill: { color: "4472C4" }, color: "FFFFFF", bold: true } }
     ],
-    // Data rows
-    ["Product A", "$50M", "+15%"],
-    ["Product B", "$35M", "+22%"],
-    ["Product C", "$28M", "+8%"]
+    // 資料列
+    ["產品 A", "$50M", "+15%"],
+    ["產品 B", "$35M", "+22%"],
+    ["產品 C", "$28M", "+8%"]
 ];
 
 slide.addTable(tableData, {
@@ -580,8 +580,8 @@ slide.addTable(tableData, {
     y: 1.5,
     w: 8,
     h: 3,
-    colW: [3, 2.5, 2.5],  // Column widths
-    rowH: [0.5, 0.6, 0.6, 0.6],  // Row heights
+    colW: [3, 2.5, 2.5],  // 欄寬
+    rowH: [0.5, 0.6, 0.6, 0.6],  // 列高
     border: { pt: 1, color: "CCCCCC" },
     align: "center",
     valign: "middle",
@@ -589,16 +589,16 @@ slide.addTable(tableData, {
 });
 ```
 
-#### Table with Merged Cells
+#### 合併儲存格的表格
 
 ```javascript
 const mergedTableData = [
     [
-        { text: "Q1 Results", options: { colspan: 3, fill: { color: "4472C4" }, color: "FFFFFF", bold: true } }
+        { text: "Q1 結果", options: { colspan: 3, fill: { color: "4472C4" }, color: "FFFFFF", bold: true } }
     ],
-    ["Product", "Sales", "Market Share"],
-    ["Product A", "$25M", "35%"],
-    ["Product B", "$18M", "25%"]
+    ["產品", "銷售額", "市場佔有率"],
+    ["產品 A", "$25M", "35%"],
+    ["產品 B", "$18M", "25%"]
 ];
 
 slide.addTable(mergedTableData, {
@@ -611,15 +611,15 @@ slide.addTable(mergedTableData, {
 });
 ```
 
-### Table Options
+### 表格選項
 
-Common table options:
-- `x, y, w, h` - Position and size
-- `colW` - Array of column widths (in inches)
-- `rowH` - Array of row heights (in inches)
-- `border` - Border style: `{ pt: 1, color: "999999" }`
-- `fill` - Background color (no # prefix)
-- `align` - Text alignment: "left", "center", "right"
-- `valign` - Vertical alignment: "top", "middle", "bottom"
-- `fontSize` - Text size
-- `autoPage` - Auto-create new slides if content overflows
+常見的表格選項：
+- `x, y, w, h` - 位置和尺寸
+- `colW` - 欄寬陣列（以英吋為單位）
+- `rowH` - 列高陣列（以英吋為單位）
+- `border` - 框線樣式：`{ pt: 1, color: "999999" }`
+- `fill` - 背景色彩（無 # 前置詞）
+- `align` - 文字對齐：「left」、「center」、「right」
+- `valign` - 垂直對齐：「top」、「middle」、「bottom」
+- `fontSize` - 文字大小
+- `autoPage` - 內容溢位時自動建立新幻燈片

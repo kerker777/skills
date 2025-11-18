@@ -1,32 +1,32 @@
 ---
 name: internal-comms
-description: A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).
-license: Complete terms in LICENSE.txt
+description: 一套資源集合，幫助我撰寫各種內部溝通文件，並採用公司偏好的格式。當要求撰寫任何形式的內部溝通文件時，Claude 應使用此技能（狀態報告、領導層更新、3P 更新、公司新聞通訊、常見問題解答、事件報告、專案更新等）。
+license: 完整條款詳見 LICENSE.txt
 ---
 
-## When to use this skill
-To write internal communications, use this skill for:
-- 3P updates (Progress, Plans, Problems)
-- Company newsletters
-- FAQ responses
-- Status reports
-- Leadership updates
-- Project updates
-- Incident reports
+## 何時使用此技能
+撰寫內部溝通文件時，請在以下情況使用此技能：
+- 3P 更新（進度、計畫、問題）
+- 公司新聞通訊
+- 常見問題解答回覆
+- 狀態報告
+- 領導層更新
+- 專案更新
+- 事件報告
 
-## How to use this skill
+## 如何使用此技能
 
-To write any internal communication:
+撰寫任何內部溝通文件時：
 
-1. **Identify the communication type** from the request
-2. **Load the appropriate guideline file** from the `examples/` directory:
-    - `examples/3p-updates.md` - For Progress/Plans/Problems team updates
-    - `examples/company-newsletter.md` - For company-wide newsletters
-    - `examples/faq-answers.md` - For answering frequently asked questions
-    - `examples/general-comms.md` - For anything else that doesn't explicitly match one of the above
-3. **Follow the specific instructions** in that file for formatting, tone, and content gathering
+1. **從請求中識別溝通類型**
+2. **從 `examples/` 目錄載入相應的指南檔案**：
+    - `examples/3p-updates.md` - 用於團隊的進度/計畫/問題更新
+    - `examples/company-newsletter.md` - 用於公司全體通訊
+    - `examples/faq-answers.md` - 用於回答常見問題
+    - `examples/general-comms.md` - 用於其他不符合上述任何情況的通訊
+3. **遵循該檔案中的具體指示**以進行格式設置、語氣和內容收集
 
-If the communication type doesn't match any existing guideline, ask for clarification or more context about the desired format.
+如果溝通類型與任何現有指南不符，請要求澄清或提供更多關於所需格式的背景資訊。
 
-## Keywords
-3P updates, company newsletter, company comms, weekly update, faqs, common questions, updates, internal comms
+## 關鍵詞
+3P 更新、公司新聞通訊、公司溝通、週更新、常見問題解答、常見問題、更新、內部溝通

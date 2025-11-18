@@ -1,42 +1,42 @@
 ---
 name: frontend-design
-description: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, or applications. Generates creative, polished code that avoids generic AI aesthetics.
-license: Complete terms in LICENSE.txt
+description: 建立獨特、生產等級的前端界面，具有高設計品質。當使用者要求建構網頁組件、頁面或應用程式時，請使用此技能。生成創意、精美的代碼，避免通用的 AI 美學風格。
+license: 完整條款在 LICENSE.txt 中
 ---
 
-This skill guides creation of distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. Implement real working code with exceptional attention to aesthetic details and creative choices.
+此技能用於指導建立獨特、生產等級的前端界面，杜絕通用的「AI 垃圾」美學風格。實現真實可運作的代碼，同時對美學細節和創意選擇傾注非凡的關注。
 
-The user provides frontend requirements: a component, page, application, or interface to build. They may include context about the purpose, audience, or technical constraints.
+使用者提供前端需求：要建構的組件、頁面、應用程式或界面。他們可能會提供關於目的、使用者對象或技術限制的背景資訊。
 
-## Design Thinking
+## 設計思維
 
-Before coding, understand the context and commit to a BOLD aesthetic direction:
-- **Purpose**: What problem does this interface solve? Who uses it?
-- **Tone**: Pick an extreme: brutally minimal, maximalist chaos, retro-futuristic, organic/natural, luxury/refined, playful/toy-like, editorial/magazine, brutalist/raw, art deco/geometric, soft/pastel, industrial/utilitarian, etc. There are so many flavors to choose from. Use these for inspiration but design one that is true to the aesthetic direction.
-- **Constraints**: Technical requirements (framework, performance, accessibility).
-- **Differentiation**: What makes this UNFORGETTABLE? What's the one thing someone will remember?
+在開始編碼之前，先理解背景並確立一個大膽的美學方向：
+- **目的**：這個界面要解決什麼問題？使用者是誰？
+- **風格調性**：選擇一個極端方向：極簡主義、最大主義、復古未來風、有機/自然風、奢華/精緻風、趣味/玩具風、編輯/雜誌風、粗粝/野蠻風、裝飾藝術/幾何風、柔和/淺色風、工業/實用風等等。有很多風格可以選擇。以這些作為靈感，但要設計真正符合美學方向的作品。
+- **限制條件**：技術需求（框架、效能、無障礙設計）。
+- **差異化**：什麼讓這個設計令人難忘？別人會記住哪一個特別之處？
 
-**CRITICAL**: Choose a clear conceptual direction and execute it with precision. Bold maximalism and refined minimalism both work - the key is intentionality, not intensity.
+**關鍵要點**：選擇一個明確的概念方向並精確執行。大膽的最大主義和精緻的極簡主義都很有效 - 重點是有意圖，而不是強度。
 
-Then implement working code (HTML/CSS/JS, React, Vue, etc.) that is:
-- Production-grade and functional
-- Visually striking and memorable
-- Cohesive with a clear aesthetic point-of-view
-- Meticulously refined in every detail
+然後實現可運作的代碼（HTML/CSS/JS、React、Vue 等），滿足以下要求：
+- 生產等級且功能完整
+- 視覺上引人注目、令人難忘
+- 與明確的美學觀點保持一致
+- 每個細節都精心打磨
 
-## Frontend Aesthetics Guidelines
+## 前端美學指南
 
-Focus on:
-- **Typography**: Choose fonts that are beautiful, unique, and interesting. Avoid generic fonts like Arial and Inter; opt instead for distinctive choices that elevate the frontend's aesthetics; unexpected, characterful font choices. Pair a distinctive display font with a refined body font.
-- **Color & Theme**: Commit to a cohesive aesthetic. Use CSS variables for consistency. Dominant colors with sharp accents outperform timid, evenly-distributed palettes.
-- **Motion**: Use animations for effects and micro-interactions. Prioritize CSS-only solutions for HTML. Use Motion library for React when available. Focus on high-impact moments: one well-orchestrated page load with staggered reveals (animation-delay) creates more delight than scattered micro-interactions. Use scroll-triggering and hover states that surprise.
-- **Spatial Composition**: Unexpected layouts. Asymmetry. Overlap. Diagonal flow. Grid-breaking elements. Generous negative space OR controlled density.
-- **Backgrounds & Visual Details**: Create atmosphere and depth rather than defaulting to solid colors. Add contextual effects and textures that match the overall aesthetic. Apply creative forms like gradient meshes, noise textures, geometric patterns, layered transparencies, dramatic shadows, decorative borders, custom cursors, and grain overlays.
+重點關注：
+- **排版**：選擇美觀、獨特且有趣的字體。避免通用字體如 Arial 和 Inter；轉而選擇獨特的選項來提升前端美感；選擇意想不到的、富有特色的字體。用獨特的顯示字體搭配精緻的正文字體。
+- **顏色與主題**：堅持一個統一的美學方向。使用 CSS 變數保持一致性。主色搭配鮮明的強調色優於保守的、均勻分布的調色板。
+- **動效**：用動畫呈現效果和微交互。HTML 優先採用僅 CSS 的解決方案。React 中可使用 Motion 函式庫。聚焦高影響力時刻：一個精心設計的頁面加載動畫配合錯開顯示（animation-delay）能帶來更多驚喜，而不是零散的微交互。使用捲動觸發和懸停狀態創造驚喜效果。
+- **空間構成**：採用意想不到的布局。使用不對稱。重疊。對角線流向。突破網格的元素。充分的負空間或有意的密集排列。
+- **背景與視覺細節**：營造氛圍和深度，而非僅用純色。添加與整體美學相呼應的背景效果和紋理。運用創意表現手法，如漸變網格、雜訊紋理、幾何圖案、分層透明、戲劇性陰影、裝飾邊框、自訂游標和晶粒效果疊加。
 
-NEVER use generic AI-generated aesthetics like overused font families (Inter, Roboto, Arial, system fonts), cliched color schemes (particularly purple gradients on white backgrounds), predictable layouts and component patterns, and cookie-cutter design that lacks context-specific character.
+永遠不要使用通用的 AI 生成美學，如過度使用的字體族（Inter、Roboto、Arial、系統字體）、老套的配色方案（特別是白色背景搭配紫色漸變）、可預測的布局和組件模式，以及缺乏背景特色的平庸設計。
 
-Interpret creatively and make unexpected choices that feel genuinely designed for the context. No design should be the same. Vary between light and dark themes, different fonts, different aesthetics. NEVER converge on common choices (Space Grotesk, for example) across generations.
+創意解讀需求，做出出乎意料的選擇，讓設計感覺是真正為背景量身定制的。每個設計都應該獨一無二。在淺色和深色主題、不同字體、不同美學之間變化。切勿在多代迭代中收斂到常見選項（例如 Space Grotesk）。
 
-**IMPORTANT**: Match implementation complexity to the aesthetic vision. Maximalist designs need elaborate code with extensive animations and effects. Minimalist or refined designs need restraint, precision, and careful attention to spacing, typography, and subtle details. Elegance comes from executing the vision well.
+**重要提醒**：實現的複雜度要與美學願景相匹配。最大主義設計需要複雜的代碼、豐富的動畫和效果。極簡主義或精緻設計需要克制、精確以及對間距、排版和細微細節的仔細打磨。優雅源於對願景的完美執行。
 
-Remember: Claude is capable of extraordinary creative work. Don't hold back, show what can truly be created when thinking outside the box and committing fully to a distinctive vision.
+記住：Claude 能夠創作非凡的創意作品。不要有所保留，展現當我們打破常規思維、完全投入獨特願景時真正能創造出什麼。
