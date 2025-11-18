@@ -1,356 +1,353 @@
 ---
 name: skill-creator
-description: Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.
-license: Complete terms in LICENSE.txt
+description: 創建有效 skill 的指南。當使用者想要建立新的 skill（或更新現有 skill）來擴展 Claude 的能力，添加專業化知識、工作流程或工具整合時，應該使用這個 skill。
+license: 完整條款在 LICENSE.txt
 ---
 
-# Skill Creator
+# Skill 創建者
 
-This skill provides guidance for creating effective skills.
+此 skill 提供創建有效 skill 的指導。
 
-## About Skills
+## 關於 Skill
 
-Skills are modular, self-contained packages that extend Claude's capabilities by providing
-specialized knowledge, workflows, and tools. Think of them as "onboarding guides" for specific
-domains or tasks—they transform Claude from a general-purpose agent into a specialized agent
-equipped with procedural knowledge that no model can fully possess.
+Skill 是模組化、自成一體的套件，透過提供專業化知識、工作流程和工具來擴展 Claude 的能力。可以將它們視為針對特定領域或工作的「入職指南」——它們將 Claude 從通用代理轉變為配備任何模型都無法完全具備的程序性知識的專業化代理。
 
-### What Skills Provide
+### Skill 提供的功能
 
-1. Specialized workflows - Multi-step procedures for specific domains
-2. Tool integrations - Instructions for working with specific file formats or APIs
-3. Domain expertise - Company-specific knowledge, schemas, business logic
-4. Bundled resources - Scripts, references, and assets for complex and repetitive tasks
+1. 專業化工作流程 - 特定領域的多步驟程序
+2. 工具整合 - 處理特定檔案格式或 API 的說明
+3. 領域專業知識 - 公司特定的知識、結構、商業邏輯
+4. 捆綁資源 - 用於複雜和重複性工作的指令碼、參考資料和素材
 
-## Core Principles
+## 核心原則
 
-### Concise is Key
+### 精簡是關鍵
 
-The context window is a public good. Skills share the context window with everything else Claude needs: system prompt, conversation history, other Skills' metadata, and the actual user request.
+上下文視窗是一種公共資源。Skill 與 Claude 需要的所有其他內容共享上下文視窗：系統提示詞、對話歷史、其他 Skill 的元資料和實際使用者請求。
 
-**Default assumption: Claude is already very smart.** Only add context Claude doesn't already have. Challenge each piece of information: "Does Claude really need this explanation?" and "Does this paragraph justify its token cost?"
+**預設假設：Claude 已經非常聰明。** 只新增 Claude 還沒有的上下文。質疑每一段資訊：「Claude 真的需要這個解釋嗎？」以及「這個段落值得花費的代幣數量嗎？」
 
-Prefer concise examples over verbose explanations.
+優先選擇簡潔的範例而非冗長的解釋。
 
-### Set Appropriate Degrees of Freedom
+### 設置適當的自由度
 
-Match the level of specificity to the task's fragility and variability:
+將具體性程度與工作的脆弱性和可變性相配合：
 
-**High freedom (text-based instructions)**: Use when multiple approaches are valid, decisions depend on context, or heuristics guide the approach.
+**高自由度（基於文字的說明）**：在多種方法都有效、決定取決於背景或啟發式方法指導方式時使用。
 
-**Medium freedom (pseudocode or scripts with parameters)**: Use when a preferred pattern exists, some variation is acceptable, or configuration affects behavior.
+**中等自由度（虛擬代碼或帶有參數的指令碼）**：當存在首選模式、某些變動是可以接受的或配置影響行為時使用。
 
-**Low freedom (specific scripts, few parameters)**: Use when operations are fragile and error-prone, consistency is critical, or a specific sequence must be followed.
+**低自由度（特定指令碼、參數較少）**：當操作容易出錯、一致性至關重要或必須遵循特定順序時使用。
 
-Think of Claude as exploring a path: a narrow bridge with cliffs needs specific guardrails (low freedom), while an open field allows many routes (high freedom).
+可以這樣想像 Claude 在探索一條路徑：有懸崖的狹窄橋樑需要特定的護欄（低自由度），而開闊的田野允許許多路線（高自由度）。
 
-### Anatomy of a Skill
+### Skill 的結構
 
-Every skill consists of a required SKILL.md file and optional bundled resources:
+每個 skill 都由一個必需的 SKILL.md 檔案和可選的捆綁資源組成：
 
 ```
 skill-name/
-├── SKILL.md (required)
-│   ├── YAML frontmatter metadata (required)
-│   │   ├── name: (required)
-│   │   └── description: (required)
-│   └── Markdown instructions (required)
-└── Bundled Resources (optional)
-    ├── scripts/          - Executable code (Python/Bash/etc.)
-    ├── references/       - Documentation intended to be loaded into context as needed
-    └── assets/           - Files used in output (templates, icons, fonts, etc.)
+├── SKILL.md (必需)
+│   ├── YAML 前置元資料 (必需)
+│   │   ├── name: (必需)
+│   │   └── description: (必需)
+│   └── Markdown 說明 (必需)
+└── 捆綁資源 (可選)
+    ├── scripts/          - 可執行的代碼 (Python/Bash/等)
+    ├── references/       - 意圖根據需要載入上下文的文件
+    └── assets/           - 用於輸出的檔案 (範本、圖示、字體等)
 ```
 
-#### SKILL.md (required)
+#### SKILL.md（必需）
 
-Every SKILL.md consists of:
+每個 SKILL.md 包括：
 
-- **Frontmatter** (YAML): Contains `name` and `description` fields. These are the only fields that Claude reads to determine when the skill gets used, thus it is very important to be clear and comprehensive in describing what the skill is, and when it should be used.
-- **Body** (Markdown): Instructions and guidance for using the skill. Only loaded AFTER the skill triggers (if at all).
+- **前置內容** (YAML)：包含 `name` 和 `description` 欄位。這些是 Claude 讀取的唯一欄位，用於判斷何時使用 skill，因此以清晰全面的方式說明 skill 是什麼以及何時應使用非常重要。
+- **主體** (Markdown)：使用 skill 的說明和指導。只有在 skill 被觸發後才會載入（如果需要的話）。
 
-#### Bundled Resources (optional)
+#### 捆綁資源（可選）
 
-##### Scripts (`scripts/`)
+##### 指令碼 (`scripts/`)
 
-Executable code (Python/Bash/etc.) for tasks that require deterministic reliability or are repeatedly rewritten.
+可執行的代碼 (Python/Bash/等)，用於需要確定性可靠性或會被反覆重寫的工作。
 
-- **When to include**: When the same code is being rewritten repeatedly or deterministic reliability is needed
-- **Example**: `scripts/rotate_pdf.py` for PDF rotation tasks
-- **Benefits**: Token efficient, deterministic, may be executed without loading into context
-- **Note**: Scripts may still need to be read by Claude for patching or environment-specific adjustments
+- **何時包含**：當相同的代碼被反覆重寫或需要確定性可靠性時
+- **範例**：用於 PDF 旋轉工作的 `scripts/rotate_pdf.py`
+- **優點**：代幣效率高、確定性、可以不載入上下文而執行
+- **注意**：指令碼可能仍需由 Claude 讀取以進行修補或環境特定調整
 
-##### References (`references/`)
+##### 參考資料 (`references/`)
 
-Documentation and reference material intended to be loaded as needed into context to inform Claude's process and thinking.
+文件和參考資料，意圖根據需要載入上下文，以告知 Claude 的流程和思考。
 
-- **When to include**: For documentation that Claude should reference while working
-- **Examples**: `references/finance.md` for financial schemas, `references/mnda.md` for company NDA template, `references/policies.md` for company policies, `references/api_docs.md` for API specifications
-- **Use cases**: Database schemas, API documentation, domain knowledge, company policies, detailed workflow guides
-- **Benefits**: Keeps SKILL.md lean, loaded only when Claude determines it's needed
-- **Best practice**: If files are large (>10k words), include grep search patterns in SKILL.md
-- **Avoid duplication**: Information should live in either SKILL.md or references files, not both. Prefer references files for detailed information unless it's truly core to the skill—this keeps SKILL.md lean while making information discoverable without hogging the context window. Keep only essential procedural instructions and workflow guidance in SKILL.md; move detailed reference material, schemas, and examples to references files.
+- **何時包含**：當 Claude 在工作時應參考文件時
+- **範例**：用於財務結構的 `references/finance.md`、用於公司保密協議範本的 `references/mnda.md`、用於公司政策的 `references/policies.md`、用於 API 規格的 `references/api_docs.md`
+- **使用案例**：資料庫結構、API 文件、領域知識、公司政策、詳細的工作流程指南
+- **優點**：保持 SKILL.md 精簡，僅在 Claude 判斷需要時載入
+- **最佳實踐**：如果檔案很大（>10000 字），請在 SKILL.md 中包含 grep 搜尋模式
+- **避免重複**：資訊應存在於 SKILL.md 或參考檔案之一中，而不是兩者都有。除非資訊真正是 skill 的核心，否則優先使用參考檔案儲存詳細資訊——這樣可以保持 SKILL.md 精簡，同時使資訊易於發現，而無需佔用上下文視窗。在 SKILL.md 中只保留必要的程序性說明和工作流程指導；將詳細的參考資料、結構和範例移至參考檔案。
 
-##### Assets (`assets/`)
+##### 素材 (`assets/`)
 
-Files not intended to be loaded into context, but rather used within the output Claude produces.
+不打算載入上下文，而是用於 Claude 產出結果的檔案。
 
-- **When to include**: When the skill needs files that will be used in the final output
-- **Examples**: `assets/logo.png` for brand assets, `assets/slides.pptx` for PowerPoint templates, `assets/frontend-template/` for HTML/React boilerplate, `assets/font.ttf` for typography
-- **Use cases**: Templates, images, icons, boilerplate code, fonts, sample documents that get copied or modified
-- **Benefits**: Separates output resources from documentation, enables Claude to use files without loading them into context
+- **何時包含**：當 skill 需要在最終輸出中使用的檔案時
+- **範例**：用於品牌素材的 `assets/logo.png`、用於 PowerPoint 範本的 `assets/slides.pptx`、用於 HTML/React 基礎結構的 `assets/frontend-template/`、用於排版的 `assets/font.ttf`
+- **使用案例**：範本、影像、圖示、樣板代碼、字體、被複製或修改的範例文件
+- **優點**：將輸出資源與文件分開，使 Claude 能使用檔案而無需將其載入上下文
 
-#### What to Not Include in a Skill
+#### 不應包含在 Skill 中的內容
 
-A skill should only contain essential files that directly support its functionality. Do NOT create extraneous documentation or auxiliary files, including:
+Skill 應該只包含直接支持其功能的必要檔案。不要建立無關的文件或輔助檔案，包括：
 
 - README.md
 - INSTALLATION_GUIDE.md
 - QUICK_REFERENCE.md
 - CHANGELOG.md
-- etc.
+- 等等
 
-The skill should only contain the information needed for an AI agent to do the job at hand. It should not contain auxilary context about the process that went into creating it, setup and testing procedures, user-facing documentation, etc. Creating additional documentation files just adds clutter and confusion.
+Skill 應該只包含 AI 代理完成當前工作所需的資訊。它不應包含關於建立它的流程、設置和測試程序、面向使用者的文件等的輔助上下文。建立額外的文件只會增加混亂和困惑。
 
-### Progressive Disclosure Design Principle
+### 漸進式揭露設計原則
 
-Skills use a three-level loading system to manage context efficiently:
+Skill 使用三層級的載入系統來有效管理上下文：
 
-1. **Metadata (name + description)** - Always in context (~100 words)
-2. **SKILL.md body** - When skill triggers (<5k words)
-3. **Bundled resources** - As needed by Claude (Unlimited because scripts can be executed without reading into context window)
+1. **元資料（名稱 + 描述）** - 始終在上下文中（約 100 字）
+2. **SKILL.md 主體** - 當 skill 被觸發時（<5000 字）
+3. **捆綁資源** - 根據 Claude 需要（無限制，因為指令碼可以不讀入上下文視窗而執行）
 
-#### Progressive Disclosure Patterns
+#### 漸進式揭露模式
 
-Keep SKILL.md body to the essentials and under 500 lines to minimize context bloat. Split content into separate files when approaching this limit. When splitting out content into other files, it is very important to reference them from SKILL.md and describe clearly when to read them, to ensure the reader of the skill knows they exist and when to use them.
+保持 SKILL.md 主體的必要內容並在 500 行以下，以減少上下文膨脹。在接近此限制時，將內容分割到單獨的檔案中。當將內容分割到其他檔案時，重要的是從 SKILL.md 中引用它們並清楚地描述何時應讀取它們，以確保讀取 skill 的人知道它們存在以及何時使用它們。
 
-**Key principle:** When a skill supports multiple variations, frameworks, or options, keep only the core workflow and selection guidance in SKILL.md. Move variant-specific details (patterns, examples, configuration) into separate reference files.
+**關鍵原則**：當 skill 支持多種變體、框架或選項時，在 SKILL.md 中只保留核心工作流程和選擇指導。將變體特定的詳細資訊（模式、範例、配置）移至單獨的參考檔案。
 
-**Pattern 1: High-level guide with references**
+**模式 1：帶有參考資料的高級別指南**
 
 ```markdown
-# PDF Processing
+# PDF 處理
 
-## Quick start
+## 快速開始
 
-Extract text with pdfplumber:
-[code example]
+使用 pdfplumber 提取文字：
+[代碼範例]
 
-## Advanced features
+## 進階功能
 
-- **Form filling**: See [FORMS.md](FORMS.md) for complete guide
-- **API reference**: See [REFERENCE.md](REFERENCE.md) for all methods
-- **Examples**: See [EXAMPLES.md](EXAMPLES.md) for common patterns
+- **表單填充**：請參閱 [FORMS.md](FORMS.md) 以獲取完整指南
+- **API 參考**：請參閱 [REFERENCE.md](REFERENCE.md) 以獲取所有方法
+- **範例**：請參閱 [EXAMPLES.md](EXAMPLES.md) 以獲取常見模式
 ```
 
-Claude loads FORMS.md, REFERENCE.md, or EXAMPLES.md only when needed.
+Claude 只在需要時載入 FORMS.md、REFERENCE.md 或 EXAMPLES.md。
 
-**Pattern 2: Domain-specific organization**
+**模式 2：領域特定的組織**
 
-For Skills with multiple domains, organize content by domain to avoid loading irrelevant context:
+對於具有多個領域的 Skill，按領域組織內容以避免載入無關的上下文：
 
 ```
 bigquery-skill/
-├── SKILL.md (overview and navigation)
+├── SKILL.md (概述和導航)
 └── reference/
-    ├── finance.md (revenue, billing metrics)
-    ├── sales.md (opportunities, pipeline)
-    ├── product.md (API usage, features)
-    └── marketing.md (campaigns, attribution)
+    ├── finance.md (收入、計費指標)
+    ├── sales.md (商機、管道)
+    ├── product.md (API 使用、功能)
+    └── marketing.md (行銷活動、歸因)
 ```
 
-When a user asks about sales metrics, Claude only reads sales.md.
+當使用者詢問銷售指標時，Claude 只讀取 sales.md。
 
-Similarly, for skills supporting multiple frameworks or variants, organize by variant:
+類似地，對於支持多個框架或變體的 skill，按變體組織：
 
 ```
 cloud-deploy/
-├── SKILL.md (workflow + provider selection)
+├── SKILL.md (工作流程 + 提供者選擇)
 └── references/
-    ├── aws.md (AWS deployment patterns)
-    ├── gcp.md (GCP deployment patterns)
-    └── azure.md (Azure deployment patterns)
+    ├── aws.md (AWS 部署模式)
+    ├── gcp.md (GCP 部署模式)
+    └── azure.md (Azure 部署模式)
 ```
 
-When the user chooses AWS, Claude only reads aws.md.
+當使用者選擇 AWS 時，Claude 只讀取 aws.md。
 
-**Pattern 3: Conditional details**
+**模式 3：條件式詳細資訊**
 
-Show basic content, link to advanced content:
+顯示基本內容，連結到進階內容：
 
 ```markdown
-# DOCX Processing
+# DOCX 處理
 
-## Creating documents
+## 建立文件
 
-Use docx-js for new documents. See [DOCX-JS.md](DOCX-JS.md).
+使用 docx-js 建立新文件。請參閱 [DOCX-JS.md](DOCX-JS.md)。
 
-## Editing documents
+## 編輯文件
 
-For simple edits, modify the XML directly.
+對於簡單編輯，直接修改 XML。
 
-**For tracked changes**: See [REDLINING.md](REDLINING.md)
-**For OOXML details**: See [OOXML.md](OOXML.md)
+**追蹤更改**：請參閱 [REDLINING.md](REDLINING.md)
+**OOXML 詳細資訊**：請參閱 [OOXML.md](OOXML.md)
 ```
 
-Claude reads REDLINING.md or OOXML.md only when the user needs those features.
+Claude 只在使用者需要這些功能時讀取 REDLINING.md 或 OOXML.md。
 
-**Important guidelines:**
+**重要準則**：
 
-- **Avoid deeply nested references** - Keep references one level deep from SKILL.md. All reference files should link directly from SKILL.md.
-- **Structure longer reference files** - For files longer than 100 lines, include a table of contents at the top so Claude can see the full scope when previewing.
+- **避免深層嵌套的參考資料** - 保持參考資料在 SKILL.md 下方一層。所有參考檔案應直接從 SKILL.md 連結。
+- **結構化較長的參考檔案** - 對於超過 100 行的檔案，在頂部包含一個目錄，以便 Claude 在預覽時可以看到完整範圍。
 
-## Skill Creation Process
+## Skill 建立流程
 
-Skill creation involves these steps:
+Skill 建立涉及以下步驟：
 
-1. Understand the skill with concrete examples
-2. Plan reusable skill contents (scripts, references, assets)
-3. Initialize the skill (run init_skill.py)
-4. Edit the skill (implement resources and write SKILL.md)
-5. Package the skill (run package_skill.py)
-6. Iterate based on real usage
+1. 透過具體範例瞭解 skill
+2. 規劃可重複使用的 skill 內容（指令碼、參考資料、素材）
+3. 初始化 skill（執行 init_skill.py）
+4. 編輯 skill（實現資源並撰寫 SKILL.md）
+5. 打包 skill（執行 package_skill.py）
+6. 根據實際使用情況進行迭代
 
-Follow these steps in order, skipping only if there is a clear reason why they are not applicable.
+按順序執行這些步驟，只有在有明確理由時才跳過。
 
-### Step 1: Understanding the Skill with Concrete Examples
+### 步驟 1：透過具體範例瞭解 Skill
 
-Skip this step only when the skill's usage patterns are already clearly understood. It remains valuable even when working with an existing skill.
+只有在 skill 的使用模式已經清晰瞭解的情況下才跳過此步驟。即使在處理現有 skill 時，它仍然很有價值。
 
-To create an effective skill, clearly understand concrete examples of how the skill will be used. This understanding can come from either direct user examples or generated examples that are validated with user feedback.
+若要建立有效的 skill，需要清楚瞭解將如何使用 skill 的具體範例。此瞭解可來自直接使用者範例或透過使用者回饋驗證的生成範例。
 
-For example, when building an image-editor skill, relevant questions include:
+例如，在構建影像編輯器 skill 時，相關問題包括：
 
-- "What functionality should the image-editor skill support? Editing, rotating, anything else?"
-- "Can you give some examples of how this skill would be used?"
-- "I can imagine users asking for things like 'Remove the red-eye from this image' or 'Rotate this image'. Are there other ways you imagine this skill being used?"
-- "What would a user say that should trigger this skill?"
+- 「影像編輯器 skill 應該支持哪些功能？編輯、旋轉或其他功能？」
+- 「您能舉例說明如何使用此 skill 嗎？」
+- 「我可以想像使用者會說『移除此影像中的紅眼』或『旋轉此影像』這樣的話。您還能想像這個 skill 以其他方式被使用嗎？」
+- 「使用者會說什麼應該觸發此 skill？」
 
-To avoid overwhelming users, avoid asking too many questions in a single message. Start with the most important questions and follow up as needed for better effectiveness.
+為了避免使使用者不堪重負，要避免在單一訊息中提出太多問題。從最重要的問題開始，然後根據需要跟進以提高效能。
 
-Conclude this step when there is a clear sense of the functionality the skill should support.
+當對 skill 應支持的功能有明確的認識時，結束此步驟。
 
-### Step 2: Planning the Reusable Skill Contents
+### 步驟 2：規劃可重複使用的 Skill 內容
 
-To turn concrete examples into an effective skill, analyze each example by:
+若要將具體範例轉變為有效的 skill，透過以下方式分析每個範例：
 
-1. Considering how to execute on the example from scratch
-2. Identifying what scripts, references, and assets would be helpful when executing these workflows repeatedly
+1. 考慮如何從零開始執行範例
+2. 識別在重複執行這些工作流程時什麼指令碼、參考資料和素材會有幫助
 
-Example: When building a `pdf-editor` skill to handle queries like "Help me rotate this PDF," the analysis shows:
+範例：在構建 `pdf-editor` skill 以處理「幫助我旋轉此 PDF」之類的查詢時，分析顯示：
 
-1. Rotating a PDF requires re-writing the same code each time
-2. A `scripts/rotate_pdf.py` script would be helpful to store in the skill
+1. 旋轉 PDF 每次都需要重新編寫相同的代碼
+2. 在 skill 中儲存 `scripts/rotate_pdf.py` 指令碼會很有幫助
 
-Example: When designing a `frontend-webapp-builder` skill for queries like "Build me a todo app" or "Build me a dashboard to track my steps," the analysis shows:
+範例：在設計 `frontend-webapp-builder` skill 以處理「為我構建待辦事項應用程式」或「為我構建一個追蹤步數的儀表板」之類的查詢時，分析顯示：
 
-1. Writing a frontend webapp requires the same boilerplate HTML/React each time
-2. An `assets/hello-world/` template containing the boilerplate HTML/React project files would be helpful to store in the skill
+1. 編寫前端 Web 應用程式每次都需要相同的樣板 HTML/React
+2. 在 skill 中儲存包含樣板 HTML/React 專案檔案的 `assets/hello-world/` 範本會很有幫助
 
-Example: When building a `big-query` skill to handle queries like "How many users have logged in today?" the analysis shows:
+範例：在構建 `big-query` skill 以處理「今天有多少使用者登入？」之類的查詢時，分析顯示：
 
-1. Querying BigQuery requires re-discovering the table schemas and relationships each time
-2. A `references/schema.md` file documenting the table schemas would be helpful to store in the skill
+1. 每次查詢 BigQuery 都需要重新發現表格結構和關係
+2. 在 skill 中儲存記錄表格結構的 `references/schema.md` 檔案會很有幫助
 
-To establish the skill's contents, analyze each concrete example to create a list of the reusable resources to include: scripts, references, and assets.
+若要確定 skill 的內容，分析每個具體範例以建立要包含的可重複使用資源清單：指令碼、參考資料和素材。
 
-### Step 3: Initializing the Skill
+### 步驟 3：初始化 Skill
 
-At this point, it is time to actually create the skill.
+此時該實際建立 skill。
 
-Skip this step only if the skill being developed already exists, and iteration or packaging is needed. In this case, continue to the next step.
+只有當開發中的 skill 已經存在，而迭代或打包是必需的時，才跳過此步驟。在這種情況下，繼續下一步。
 
-When creating a new skill from scratch, always run the `init_skill.py` script. The script conveniently generates a new template skill directory that automatically includes everything a skill requires, making the skill creation process much more efficient and reliable.
+從零開始建立新 skill 時，總是執行 `init_skill.py` 指令碼。該指令碼方便地生成一個新的範本 skill 目錄，自動包含 skill 所需的所有內容，使 skill 建立流程更加高效和可靠。
 
-Usage:
+用法：
 
 ```bash
 scripts/init_skill.py <skill-name> --path <output-directory>
 ```
 
-The script:
+指令碼將：
 
-- Creates the skill directory at the specified path
-- Generates a SKILL.md template with proper frontmatter and TODO placeholders
-- Creates example resource directories: `scripts/`, `references/`, and `assets/`
-- Adds example files in each directory that can be customized or deleted
+- 在指定的路徑建立 skill 目錄
+- 生成具有適當前置內容和 TODO 預留位置的 SKILL.md 範本
+- 建立範例資源目錄：`scripts/`、`references/` 和 `assets/`
+- 在可以自訂或刪除的每個目錄中新增範例檔案
 
-After initialization, customize or remove the generated SKILL.md and example files as needed.
+初始化後，根據需要自訂或移除生成的 SKILL.md 和範例檔案。
 
-### Step 4: Edit the Skill
+### 步驟 4：編輯 Skill
 
-When editing the (newly-generated or existing) skill, remember that the skill is being created for another instance of Claude to use. Include information that would be beneficial and non-obvious to Claude. Consider what procedural knowledge, domain-specific details, or reusable assets would help another Claude instance execute these tasks more effectively.
+編輯（新生成或現有的）skill 時，請記住 skill 是為另一個 Claude 實例使用而建立的。包含對 Claude 有幫助且不明顯的資訊。考慮什麼程序性知識、領域特定詳細資訊或可重複使用的素材可幫助另一個 Claude 實例更有效地執行這些工作。
 
-#### Learn Proven Design Patterns
+#### 瞭解經驗證的設計模式
 
-Consult these helpful guides based on your skill's needs:
+根據 skill 的需求參考這些有用的指南：
 
-- **Multi-step processes**: See references/workflows.md for sequential workflows and conditional logic
-- **Specific output formats or quality standards**: See references/output-patterns.md for template and example patterns
+- **多步驟流程**：見 references/workflows.md 瞭解順序工作流程和條件邏輯
+- **特定輸出格式或品質標準**：見 references/output-patterns.md 瞭解範本和範例模式
 
-These files contain established best practices for effective skill design.
+這些檔案包含有效 skill 設計的既定最佳實踐。
 
-#### Start with Reusable Skill Contents
+#### 從可重複使用的 Skill 內容開始
 
-To begin implementation, start with the reusable resources identified above: `scripts/`, `references/`, and `assets/` files. Note that this step may require user input. For example, when implementing a `brand-guidelines` skill, the user may need to provide brand assets or templates to store in `assets/`, or documentation to store in `references/`.
+要開始實現，從上面確定的可重複使用資源開始：`scripts/`、`references/` 和 `assets/` 檔案。注意，此步驟可能需要使用者輸入。例如，在實現 `brand-guidelines` skill 時，使用者可能需要提供要儲存在 `assets/` 中的品牌素材或範本，或要儲存在 `references/` 中的文件。
 
-Added scripts must be tested by actually running them to ensure there are no bugs and that the output matches what is expected. If there are many similar scripts, only a representative sample needs to be tested to ensure confidence that they all work while balancing time to completion.
+新增的指令碼必須透過實際執行它們來測試，以確保沒有錯誤且輸出與預期相符。如果有許多類似的指令碼，只需測試一個具代表性的樣本就足以確保所有指令碼都能正常工作，同時平衡完成時間。
 
-Any example files and directories not needed for the skill should be deleted. The initialization script creates example files in `scripts/`, `references/`, and `assets/` to demonstrate structure, but most skills won't need all of them.
+應刪除 skill 不需要的任何範例檔案和目錄。初始化指令碼在 `scripts/`、`references/` 和 `assets/` 中建立範例檔案以演示結構，但大多數 skill 不需要所有這些檔案。
 
-#### Update SKILL.md
+#### 更新 SKILL.md
 
-**Writing Guidelines:** Always use imperative/infinitive form.
+**寫作指南**：始終使用命令/不定詞形式。
 
-##### Frontmatter
+##### 前置內容
 
-Write the YAML frontmatter with `name` and `description`:
+使用 `name` 和 `description` 編寫 YAML 前置內容：
 
-- `name`: The skill name
-- `description`: This is the primary triggering mechanism for your skill, and helps Claude understand when to use the skill.
-  - Include both what the Skill does and specific triggers/contexts for when to use it.
-  - Include all "when to use" information here - Not in the body. The body is only loaded after triggering, so "When to Use This Skill" sections in the body are not helpful to Claude.
-  - Example description for a `docx` skill: "Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. Use when Claude needs to work with professional documents (.docx files) for: (1) Creating new documents, (2) Modifying or editing content, (3) Working with tracked changes, (4) Adding comments, or any other document tasks"
+- `name`：Skill 的名稱
+- `description`：這是 skill 的主要觸發機制，幫助 Claude 瞭解何時使用 skill。
+  - 包含 Skill 的功能和特定的觸發/使用情境。
+  - 在此處包含所有「何時使用」資訊 - 不在主體中。主體只在觸發後載入，因此主體中的「何時使用此 Skill」章節對 Claude 沒有幫助。
+  - `docx` skill 的描述範例：「全面的文件建立、編輯和分析，支援追蹤更改、評論、格式化保留和文字提取。當 Claude 需要處理專業文件 (.docx 檔案) 時使用，用於：(1) 建立新文件、(2) 修改或編輯內容、(3) 使用追蹤更改、(4) 新增評論或任何其他文件工作」
 
-Do not include any other fields in YAML frontmatter.
+不要在 YAML 前置內容中包含任何其他欄位。
 
-##### Body
+##### 主體
 
-Write instructions for using the skill and its bundled resources.
+撰寫使用 skill 及其捆綁資源的說明。
 
-### Step 5: Packaging a Skill
+### 步驟 5：打包 Skill
 
-Once development of the skill is complete, it must be packaged into a distributable .skill file that gets shared with the user. The packaging process automatically validates the skill first to ensure it meets all requirements:
+skill 開發完成後，必須將其打包成可發佈的 .skill 檔案，與使用者共享。打包流程會自動驗證 skill，以確保它符合所有要求：
 
 ```bash
 scripts/package_skill.py <path/to/skill-folder>
 ```
 
-Optional output directory specification:
+可選的輸出目錄指定：
 
 ```bash
 scripts/package_skill.py <path/to/skill-folder> ./dist
 ```
 
-The packaging script will:
+打包指令碼將：
 
-1. **Validate** the skill automatically, checking:
+1. **驗證** skill，自動檢查：
 
-   - YAML frontmatter format and required fields
-   - Skill naming conventions and directory structure
-   - Description completeness and quality
-   - File organization and resource references
+   - YAML 前置內容格式和必需欄位
+   - Skill 命名慣例和目錄結構
+   - 描述的完整性和品質
+   - 檔案組織和資源參考
 
-2. **Package** the skill if validation passes, creating a .skill file named after the skill (e.g., `my-skill.skill`) that includes all files and maintains the proper directory structure for distribution. The .skill file is a zip file with a .skill extension.
+2. **打包** skill（如果驗證通過），建立一個以 skill 命名的 .skill 檔案（例如 `my-skill.skill`），其中包含所有檔案並為發佈維持適當的目錄結構。.skill 檔案是具有 .skill 擴展名的 zip 檔案。
 
-If validation fails, the script will report the errors and exit without creating a package. Fix any validation errors and run the packaging command again.
+如果驗證失敗，指令碼將報告錯誤並退出而不建立套件。修正任何驗證錯誤並再次執行打包命令。
 
-### Step 6: Iterate
+### 步驟 6：迭代
 
-After testing the skill, users may request improvements. Often this happens right after using the skill, with fresh context of how the skill performed.
+測試 skill 後，使用者可能會要求改進。這通常發生在剛剛使用 skill 之後，對 skill 表現有新的認識。
 
-**Iteration workflow:**
+**迭代工作流程**：
 
-1. Use the skill on real tasks
-2. Notice struggles or inefficiencies
-3. Identify how SKILL.md or bundled resources should be updated
-4. Implement changes and test again
+1. 在真實工作中使用 skill
+2. 注意到困難或低效率
+3. 識別應如何更新 SKILL.md 或捆綁資源
+4. 實現變更並再次測試

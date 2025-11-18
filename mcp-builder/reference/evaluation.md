@@ -1,431 +1,431 @@
-# MCP Server Evaluation Guide
+# MCP 伺服器評估指南
 
-## Overview
+## 概述
 
-This document provides guidance on creating comprehensive evaluations for MCP servers. Evaluations test whether LLMs can effectively use your MCP server to answer realistic, complex questions using only the tools provided.
+本文件提供關於為 MCP 伺服器建立完整評估的指導。評估測試大語言模型是否能有效利用您的 MCP 伺服器，使用僅提供的工具來回答實際、複雜的問題。
 
 ---
 
-## Quick Reference
+## 快速參考
 
-### Evaluation Requirements
-- Create 10 human-readable questions
-- Questions must be READ-ONLY, INDEPENDENT, NON-DESTRUCTIVE
-- Each question requires multiple tool calls (potentially dozens)
-- Answers must be single, verifiable values
-- Answers must be STABLE (won't change over time)
+### 評估要求
+- 建立 10 個易於理解的問題
+- 問題必須為唯讀、獨立、非破壞性
+- 每個問題需要多個工具呼叫（可能數十個）
+- 答案必須為單一、可驗證的值
+- 答案必須穩定不變（不會隨時間改變）
 
-### Output Format
+### 輸出格式
 ```xml
 <evaluation>
    <qa_pair>
-      <question>Your question here</question>
-      <answer>Single verifiable answer</answer>
+      <question>您的問題在此</question>
+      <answer>單一可驗證的答案</answer>
    </qa_pair>
 </evaluation>
 ```
 
 ---
 
-## Purpose of Evaluations
+## 評估的目的
 
-The measure of quality of an MCP server is NOT how well or comprehensively the server implements tools, but how well these implementations (input/output schemas, docstrings/descriptions, functionality) enable LLMs with no other context and access ONLY to the MCP servers to answer realistic and difficult questions.
+MCP 伺服器品質的衡量標準並不是伺服器實現工具的程度或完整性，而是這些實現（輸入/輸出綱要、文檔字串/描述、功能性）如何使大語言模型在沒有其他背景資訊且只能存取 MCP 伺服器的情況下，能夠回答實際且困難的問題。
 
-## Evaluation Overview
+## 評估概述
 
-Create 10 human-readable questions requiring ONLY READ-ONLY, INDEPENDENT, NON-DESTRUCTIVE, and IDEMPOTENT operations to answer. Each question should be:
-- Realistic
-- Clear and concise
-- Unambiguous
-- Complex, requiring potentially dozens of tool calls or steps
-- Answerable with a single, verifiable value that you identify in advance
+建立 10 個易於理解的問題，只需要唯讀、獨立、非破壞性和冪等的操作來回答。每個問題應該：
+- 具有實際用途
+- 清晰簡潔
+- 明確無歧義
+- 複雜，需要潛在數十個工具呼叫或步驟
+- 能用單一、可驗證的值回答，且您能事先確定該值
 
-## Question Guidelines
+## 問題準則
 
-### Core Requirements
+### 核心要求
 
-1. **Questions MUST be independent**
-   - Each question should NOT depend on the answer to any other question
-   - Should not assume prior write operations from processing another question
+1. **問題必須獨立**
+   - 每個問題不應該依賴於任何其他問題的答案
+   - 不應假設來自處理其他問題的先前寫入操作
 
-2. **Questions MUST require ONLY NON-DESTRUCTIVE AND IDEMPOTENT tool use**
-   - Should not instruct or require modifying state to arrive at the correct answer
+2. **問題必須只需非破壞性和冪等的工具使用**
+   - 不應指示或要求修改狀態以獲得正確答案
 
-3. **Questions must be REALISTIC, CLEAR, CONCISE, and COMPLEX**
-   - Must require another LLM to use multiple (potentially dozens of) tools or steps to answer
+3. **問題必須具有實際用途、清晰、簡潔和複雜**
+   - 必須要求另一個大語言模型使用多個（潛在數十個）工具或步驟來回答
 
-### Complexity and Depth
+### 複雜性和深度
 
-4. **Questions must require deep exploration**
-   - Consider multi-hop questions requiring multiple sub-questions and sequential tool calls
-   - Each step should benefit from information found in previous questions
+4. **問題必須需要深入探索**
+   - 考慮需要多個子問題和連續工具呼叫的多層跳躍問題
+   - 每一步應該受益於在先前問題中找到的資訊
 
-5. **Questions may require extensive paging**
-   - May need paging through multiple pages of results
-   - May require querying old data (1-2 years out-of-date) to find niche information
-   - The questions must be DIFFICULT
+5. **問題可能需要大量分頁**
+   - 可能需要分頁瀏覽多頁結果
+   - 可能需要查詢舊資料（過時 1-2 年）來找到利基資訊
+   - 問題必須具有難度
 
-6. **Questions must require deep understanding**
-   - Rather than surface-level knowledge
-   - May pose complex ideas as True/False questions requiring evidence
-   - May use multiple-choice format where LLM must search different hypotheses
+6. **問題必須需要深入理解**
+   - 而不是表面層級的知識
+   - 可能將複雜概念作為真/假問題提出，需要證據
+   - 可能使用多選格式，其中大語言模型必須搜尋不同的假設
 
-7. **Questions must not be solvable with straightforward keyword search**
-   - Do not include specific keywords from the target content
-   - Use synonyms, related concepts, or paraphrases
-   - Require multiple searches, analyzing multiple related items, extracting context, then deriving the answer
+7. **問題不能通過直接的關鍵字搜尋解決**
+   - 不包括目標內容中的特定關鍵字
+   - 使用同義字、相關概念或改述
+   - 需要多次搜尋、分析多個相關項目、提取背景，然後推導答案
 
-### Tool Testing
+### 工具測試
 
-8. **Questions should stress-test tool return values**
-   - May elicit tools returning large JSON objects or lists, overwhelming the LLM
-   - Should require understanding multiple modalities of data:
-     - IDs and names
-     - Timestamps and datetimes (months, days, years, seconds)
-     - File IDs, names, extensions, and mimetypes
-     - URLs, GIDs, etc.
-   - Should probe the tool's ability to return all useful forms of data
+8. **問題應該進行工具回傳值的壓力測試**
+   - 可能會引發工具回傳大型 JSON 物件或列表，使大語言模型不堪重負
+   - 應該要求理解多種資料形式：
+     - ID 和名稱
+     - 時間戳記和日期時間（月、日、年、秒）
+     - 檔案 ID、名稱、延伸檔名和 MIME 類型
+     - URL、GID 等
+   - 應該探測工具回傳所有有用資料形式的能力
 
-9. **Questions should MOSTLY reflect real human use cases**
-   - The kinds of information retrieval tasks that HUMANS assisted by an LLM would care about
+9. **問題應該大部分反映真實的人類使用案例**
+   - 受到大語言模型輔助的人類會關心的資訊檢索任務類型
 
-10. **Questions may require dozens of tool calls**
-    - This challenges LLMs with limited context
-    - Encourages MCP server tools to reduce information returned
+10. **問題可能需要數十個工具呼叫**
+    - 這對上下文受限的大語言模型提出挑戰
+    - 鼓勵 MCP 伺服器工具減少回傳的資訊
 
-11. **Include ambiguous questions**
-    - May be ambiguous OR require difficult decisions on which tools to call
-    - Force the LLM to potentially make mistakes or misinterpret
-    - Ensure that despite AMBIGUITY, there is STILL A SINGLE VERIFIABLE ANSWER
+11. **納入模稜兩可的問題**
+    - 可能模稜兩可或需要做出困難的工具呼叫決定
+    - 強制大語言模型可能犯錯誤或誤解
+    - 確保儘管模稜兩可，仍然有單一可驗證的答案
 
-### Stability
+### 穩定性
 
-12. **Questions must be designed so the answer DOES NOT CHANGE**
-    - Do not ask questions that rely on "current state" which is dynamic
-    - For example, do not count:
-      - Number of reactions to a post
-      - Number of replies to a thread
-      - Number of members in a channel
+12. **問題必須設計成答案不會改變**
+    - 不要問依賴於「當前狀態」（動態變化）的問題
+    - 例如，不要計算：
+      - 貼文的反應數
+      - 討論串的回覆數
+      - 頻道的成員數
 
-13. **DO NOT let the MCP server RESTRICT the kinds of questions you create**
-    - Create challenging and complex questions
-    - Some may not be solvable with the available MCP server tools
-    - Questions may require specific output formats (datetime vs. epoch time, JSON vs. MARKDOWN)
-    - Questions may require dozens of tool calls to complete
+13. **不要讓 MCP 伺服器限制您建立的問題類型**
+    - 建立具有挑戰性和複雜的問題
+    - 有些可能無法使用可用的 MCP 伺服器工具解決
+    - 問題可能需要特定的輸出格式（日期時間對比紀元時間、JSON 對比 Markdown）
+    - 問題可能需要數十個工具呼叫才能完成
 
-## Answer Guidelines
+## 答案準則
 
-### Verification
+### 驗證
 
-1. **Answers must be VERIFIABLE via direct string comparison**
-   - If the answer can be re-written in many formats, clearly specify the output format in the QUESTION
-   - Examples: "Use YYYY/MM/DD.", "Respond True or False.", "Answer A, B, C, or D and nothing else."
-   - Answer should be a single VERIFIABLE value such as:
-     - User ID, user name, display name, first name, last name
-     - Channel ID, channel name
-     - Message ID, string
-     - URL, title
-     - Numerical quantity
-     - Timestamp, datetime
-     - Boolean (for True/False questions)
-     - Email address, phone number
-     - File ID, file name, file extension
-     - Multiple choice answer
-   - Answers must not require special formatting or complex, structured output
-   - Answer will be verified using DIRECT STRING COMPARISON
+1. **答案必須可通過直接字串比對驗證**
+   - 如果答案可以用多種格式改寫，請在問題中明確指定輸出格式
+   - 例如：「使用 YYYY/MM/DD 格式。」、「回答是或否。」、「只回答 A、B、C 或 D。」
+   - 答案應該是單一可驗證的值，例如：
+     - 使用者 ID、使用者名稱、顯示名稱、名、姓
+     - 頻道 ID、頻道名稱
+     - 訊息 ID、字串
+     - URL、標題
+     - 數值數量
+     - 時間戳記、日期時間
+     - 布林值（真/假問題）
+     - 電子郵件地址、電話號碼
+     - 檔案 ID、檔案名稱、副檔名
+     - 多選題答案
+   - 答案不必要求特殊格式或複雜的結構化輸出
+   - 答案將使用直接字串比對進行驗證
 
-### Readability
+### 易讀性
 
-2. **Answers should generally prefer HUMAN-READABLE formats**
-   - Examples: names, first name, last name, datetime, file name, message string, URL, yes/no, true/false, a/b/c/d
-   - Rather than opaque IDs (though IDs are acceptable)
-   - The VAST MAJORITY of answers should be human-readable
+2. **答案通常應該偏好人類易讀的格式**
+   - 例如：名稱、名、姓、日期時間、檔案名稱、訊息字串、URL、是/否、真/假、a/b/c/d
+   - 而不是不透明的 ID（儘管 ID 可以接受）
+   - 絕大多數的答案應該是人類易讀的
 
-### Stability
+### 穩定性
 
-3. **Answers must be STABLE/STATIONARY**
-   - Look at old content (e.g., conversations that have ended, projects that have launched, questions answered)
-   - Create QUESTIONS based on "closed" concepts that will always return the same answer
-   - Questions may ask to consider a fixed time window to insulate from non-stationary answers
-   - Rely on context UNLIKELY to change
-   - Example: if finding a paper name, be SPECIFIC enough so answer is not confused with papers published later
+3. **答案必須穩定不變**
+   - 查看舊內容（例如已結束的對話、已啟動的專案、已回答的問題）
+   - 基於「已結束」的概念建立問題，這些概念將始終回傳相同的答案
+   - 問題可能要求考慮固定的時間窗口，以避免非穩定的答案
+   - 依賴於不太可能改變的背景
+   - 例如：如果找論文名稱，要夠具體，以便答案不會與稍後發布的論文混淆
 
-4. **Answers must be CLEAR and UNAMBIGUOUS**
-   - Questions must be designed so there is a single, clear answer
-   - Answer can be derived from using the MCP server tools
+4. **答案必須清晰明確**
+   - 問題必須設計成有單一的清晰答案
+   - 答案可以通過使用 MCP 伺服器工具推導出來
 
-### Diversity
+### 多樣性
 
-5. **Answers must be DIVERSE**
-   - Answer should be a single VERIFIABLE value in diverse modalities and formats
-   - User concept: user ID, user name, display name, first name, last name, email address, phone number
-   - Channel concept: channel ID, channel name, channel topic
-   - Message concept: message ID, message string, timestamp, month, day, year
+5. **答案必須多樣化**
+   - 答案應該是多種模式和格式的單一可驗證值
+   - 使用者概念：使用者 ID、使用者名稱、顯示名稱、名、姓、電子郵件地址、電話號碼
+   - 頻道概念：頻道 ID、頻道名稱、頻道主題
+   - 訊息概念：訊息 ID、訊息字串、時間戳記、月、日、年
 
-6. **Answers must NOT be complex structures**
-   - Not a list of values
-   - Not a complex object
-   - Not a list of IDs or strings
-   - Not natural language text
-   - UNLESS the answer can be straightforwardly verified using DIRECT STRING COMPARISON
-   - And can be realistically reproduced
-   - It should be unlikely that an LLM would return the same list in any other order or format
+6. **答案不得為複雜結構**
+   - 不是值的列表
+   - 不是複雜物件
+   - 不是 ID 或字串的列表
+   - 不是自然語言文本
+   - 除非答案可以使用直接字串比對直接驗證
+   - 且可以現實地重現
+   - 大語言模型不太可能以任何其他順序或格式回傳相同的列表
 
-## Evaluation Process
+## 評估過程
 
-### Step 1: Documentation Inspection
+### 步驟 1：文檔檢查
 
-Read the documentation of the target API to understand:
-- Available endpoints and functionality
-- If ambiguity exists, fetch additional information from the web
-- Parallelize this step AS MUCH AS POSSIBLE
-- Ensure each subagent is ONLY examining documentation from the file system or on the web
+閱讀目標 API 的文檔以了解：
+- 可用的端點和功能
+- 如果存在歧義，從網路上取得其他資訊
+- 盡可能平行化此步驟
+- 確保每個子代理只檢查來自檔案系統或網路的文檔
 
-### Step 2: Tool Inspection
+### 步驟 2：工具檢查
 
-List the tools available in the MCP server:
-- Inspect the MCP server directly
-- Understand input/output schemas, docstrings, and descriptions
-- WITHOUT calling the tools themselves at this stage
+列出 MCP 伺服器中可用的工具：
+- 直接檢查 MCP 伺服器
+- 了解輸入/輸出綱要、文檔字串和描述
+- 此階段不呼叫工具本身
 
-### Step 3: Developing Understanding
+### 步驟 3：發展理解
 
-Repeat steps 1 & 2 until you have a good understanding:
-- Iterate multiple times
-- Think about the kinds of tasks you want to create
-- Refine your understanding
-- At NO stage should you READ the code of the MCP server implementation itself
-- Use your intuition and understanding to create reasonable, realistic, but VERY challenging tasks
+重複步驟 1 和 2，直到您有良好的理解：
+- 多次迭代
+- 思考您想建立的任務類型
+- 完善您的理解
+- 在任何階段都不應該閱讀 MCP 伺服器實現本身的代碼
+- 使用您的直覺和理解來建立合理、現實但非常具有挑戰性的任務
 
-### Step 4: Read-Only Content Inspection
+### 步驟 4：唯讀內容檢查
 
-After understanding the API and tools, USE the MCP server tools:
-- Inspect content using READ-ONLY and NON-DESTRUCTIVE operations ONLY
-- Goal: identify specific content (e.g., users, channels, messages, projects, tasks) for creating realistic questions
-- Should NOT call any tools that modify state
-- Will NOT read the code of the MCP server implementation itself
-- Parallelize this step with individual sub-agents pursuing independent explorations
-- Ensure each subagent is only performing READ-ONLY, NON-DESTRUCTIVE, and IDEMPOTENT operations
-- BE CAREFUL: SOME TOOLS may return LOTS OF DATA which would cause you to run out of CONTEXT
-- Make INCREMENTAL, SMALL, AND TARGETED tool calls for exploration
-- In all tool call requests, use the `limit` parameter to limit results (<10)
-- Use pagination
+了解 API 和工具後，使用 MCP 伺服器工具：
+- 只使用唯讀和非破壞性操作檢查內容
+- 目標：確定特定內容（例如使用者、頻道、訊息、專案、任務），以建立現實的問題
+- 不應該呼叫任何修改狀態的工具
+- 不會閱讀 MCP 伺服器實現本身的代碼
+- 平行化此步驟，讓個別子代理進行獨立探索
+- 確保每個子代理只執行唯讀、非破壞性和冪等操作
+- 小心：某些工具可能回傳大量資料，導致上下文不足
+- 進行增量式、小型且有目標的工具呼叫用於探索
+- 在所有工具呼叫請求中，使用 `limit` 參數限制結果（<10）
+- 使用分頁
 
-### Step 5: Task Generation
+### 步驟 5：任務生成
 
-After inspecting the content, create 10 human-readable questions:
-- An LLM should be able to answer these with the MCP server
-- Follow all question and answer guidelines above
+檢查內容後，建立 10 個易於理解的問題：
+- 大語言模型應該能夠使用 MCP 伺服器回答這些問題
+- 遵循以上所有問題和答案準則
 
-## Output Format
+## 輸出格式
 
-Each QA pair consists of a question and an answer. The output should be an XML file with this structure:
+每個 QA 對由一個問題和一個答案組成。輸出應該是具有此結構的 XML 檔案：
 
 ```xml
 <evaluation>
    <qa_pair>
-      <question>Find the project created in Q2 2024 with the highest number of completed tasks. What is the project name?</question>
+      <question>找出 2024 年第二季度建立的專案，且完成任務數最多。專案名稱是什麼？</question>
       <answer>Website Redesign</answer>
    </qa_pair>
    <qa_pair>
-      <question>Search for issues labeled as "bug" that were closed in March 2024. Which user closed the most issues? Provide their username.</question>
+      <question>搜尋在 2024 年 3 月關閉的標記為「錯誤」的問題。哪個使用者關閉了最多問題？提供他們的使用者名稱。</question>
       <answer>sarah_dev</answer>
    </qa_pair>
    <qa_pair>
-      <question>Look for pull requests that modified files in the /api directory and were merged between January 1 and January 31, 2024. How many different contributors worked on these PRs?</question>
+      <question>查找修改 /api 目錄中檔案的合併請求，且在 2024 年 1 月 1 日至 1 月 31 日之間合併。有多少個不同的貢獻者在這些 PR 上工作？</question>
       <answer>7</answer>
    </qa_pair>
    <qa_pair>
-      <question>Find the repository with the most stars that was created before 2023. What is the repository name?</question>
+      <question>找出星標最多且在 2023 年之前建立的儲存庫。儲存庫名稱是什麼？</question>
       <answer>data-pipeline</answer>
    </qa_pair>
 </evaluation>
 ```
 
-## Evaluation Examples
+## 評估範例
 
-### Good Questions
+### 好的問題
 
-**Example 1: Multi-hop question requiring deep exploration (GitHub MCP)**
+**範例 1：需要深入探索的多層跳躍問題（GitHub MCP）**
 ```xml
 <qa_pair>
-   <question>Find the repository that was archived in Q3 2023 and had previously been the most forked project in the organization. What was the primary programming language used in that repository?</question>
+   <question>找出在 2023 年第三季度被歸檔的儲存庫，且之前是組織中最多分支的專案。該儲存庫中使用的主要程式語言是什麼？</question>
    <answer>Python</answer>
 </qa_pair>
 ```
 
-This question is good because:
-- Requires multiple searches to find archived repositories
-- Needs to identify which had the most forks before archival
-- Requires examining repository details for the language
-- Answer is a simple, verifiable value
-- Based on historical (closed) data that won't change
+這個問題很好，因為：
+- 需要多次搜尋來找到已歸檔的儲存庫
+- 需要確定歸檔前哪個分支最多
+- 需要檢查儲存庫詳細資訊以了解語言
+- 答案是簡單、可驗證的值
+- 基於不會改變的歷史（已結束）資料
 
-**Example 2: Requires understanding context without keyword matching (Project Management MCP)**
+**範例 2：需要理解上下文而不進行關鍵字匹配（專案管理 MCP）**
 ```xml
 <qa_pair>
-   <question>Locate the initiative focused on improving customer onboarding that was completed in late 2023. The project lead created a retrospective document after completion. What was the lead's role title at that time?</question>
+   <question>找出在 2023 年晚期完成的、專注於改進客戶入職流程的倡議。專案負責人在完成後建立了回顧文件。當時該負責人的職位名稱是什麼？</question>
    <answer>Product Manager</answer>
 </qa_pair>
 ```
 
-This question is good because:
-- Doesn't use specific project name ("initiative focused on improving customer onboarding")
-- Requires finding completed projects from specific timeframe
-- Needs to identify the project lead and their role
-- Requires understanding context from retrospective documents
-- Answer is human-readable and stable
-- Based on completed work (won't change)
+這個問題很好，因為：
+- 不使用特定的專案名稱（「專注於改進客戶入職流程的倡議」）
+- 需要從特定時間範圍內找到已完成的專案
+- 需要確定專案負責人和其角色
+- 需要理解來自回顧文件的背景
+- 答案是人類易讀且穩定的
+- 基於已完成的工作（不會改變）
 
-**Example 3: Complex aggregation requiring multiple steps (Issue Tracker MCP)**
+**範例 3：需要多個步驟的複雜匯總（問題追蹤 MCP）**
 ```xml
 <qa_pair>
-   <question>Among all bugs reported in January 2024 that were marked as critical priority, which assignee resolved the highest percentage of their assigned bugs within 48 hours? Provide the assignee's username.</question>
+   <question>在 2024 年 1 月報告的、標記為重大優先級的所有錯誤中，哪個受託人在 48 小時內解決了他們分配的錯誤的最高百分比？提供受託人的使用者名稱。</question>
    <answer>alex_eng</answer>
 </qa_pair>
 ```
 
-This question is good because:
-- Requires filtering bugs by date, priority, and status
-- Needs to group by assignee and calculate resolution rates
-- Requires understanding timestamps to determine 48-hour windows
-- Tests pagination (potentially many bugs to process)
-- Answer is a single username
-- Based on historical data from specific time period
+這個問題很好，因為：
+- 需要按日期、優先級和狀態篩選錯誤
+- 需要按受託人分組並計算解決率
+- 需要理解時間戳記以確定 48 小時的窗口
+- 測試分頁（可能有許多錯誤要處理）
+- 答案是單一使用者名稱
+- 基於特定時間段的歷史資料
 
-**Example 4: Requires synthesis across multiple data types (CRM MCP)**
+**範例 4：需要跨多種資料類型的綜合（CRM MCP）**
 ```xml
 <qa_pair>
-   <question>Find the account that upgraded from the Starter to Enterprise plan in Q4 2023 and had the highest annual contract value. What industry does this account operate in?</question>
+   <question>找出在 2023 年第四季度從入門級升級到企業級計畫的帳戶，且年度合約價值最高。此帳戶在哪個行業運營？</question>
    <answer>Healthcare</answer>
 </qa_pair>
 ```
 
-This question is good because:
-- Requires understanding subscription tier changes
-- Needs to identify upgrade events in specific timeframe
-- Requires comparing contract values
-- Must access account industry information
-- Answer is simple and verifiable
-- Based on completed historical transactions
+這個問題很好，因為：
+- 需要理解訂閱層級變更
+- 需要確定特定時間框架內的升級事件
+- 需要比較合約價值
+- 必須存取帳戶行業資訊
+- 答案簡單且可驗證
+- 基於已完成的歷史交易
 
-### Poor Questions
+### 不好的問題
 
-**Example 1: Answer changes over time**
+**範例 1：答案隨時間改變**
 ```xml
 <qa_pair>
-   <question>How many open issues are currently assigned to the engineering team?</question>
+   <question>目前分配給工程團隊的開放問題有多少？</question>
    <answer>47</answer>
 </qa_pair>
 ```
 
-This question is poor because:
-- The answer will change as issues are created, closed, or reassigned
-- Not based on stable/stationary data
-- Relies on "current state" which is dynamic
+這個問題不好，因為：
+- 答案會隨著問題的建立、關閉或重新分配而改變
+- 不基於穩定不變的資料
+- 依賴於動態變化的「當前狀態」
 
-**Example 2: Too easy with keyword search**
+**範例 2：太容易用關鍵字搜尋**
 ```xml
 <qa_pair>
-   <question>Find the pull request with title "Add authentication feature" and tell me who created it.</question>
+   <question>找出標題為「新增驗證功能」的合併請求，並告訴我是誰建立的。</question>
    <answer>developer123</answer>
 </qa_pair>
 ```
 
-This question is poor because:
-- Can be solved with a straightforward keyword search for exact title
-- Doesn't require deep exploration or understanding
-- No synthesis or analysis needed
+這個問題不好，因為：
+- 可以使用直接的精確標題關鍵字搜尋解決
+- 不需要深入探索或理解
+- 不需要綜合或分析
 
-**Example 3: Ambiguous answer format**
+**範例 3：答案格式模稜兩可**
 ```xml
 <qa_pair>
-   <question>List all the repositories that have Python as their primary language.</question>
+   <question>列出所有將 Python 作為主要語言的儲存庫。</question>
    <answer>repo1, repo2, repo3, data-pipeline, ml-tools</answer>
 </qa_pair>
 ```
 
-This question is poor because:
-- Answer is a list that could be returned in any order
-- Difficult to verify with direct string comparison
-- LLM might format differently (JSON array, comma-separated, newline-separated)
-- Better to ask for a specific aggregate (count) or superlative (most stars)
+這個問題不好，因為：
+- 答案是可以以任何順序回傳的列表
+- 難以用直接字串比對驗證
+- 大語言模型可能以不同格式進行格式化（JSON 陣列、逗號分隔、換行分隔）
+- 最好要求特定的匯總（計數）或最高級（最多星標）
 
-## Verification Process
+## 驗證過程
 
-After creating evaluations:
+建立評估後：
 
-1. **Examine the XML file** to understand the schema
-2. **Load each task instruction** and in parallel using the MCP server and tools, identify the correct answer by attempting to solve the task YOURSELF
-3. **Flag any operations** that require WRITE or DESTRUCTIVE operations
-4. **Accumulate all CORRECT answers** and replace any incorrect answers in the document
-5. **Remove any `<qa_pair>`** that require WRITE or DESTRUCTIVE operations
+1. **檢查 XML 檔案**以了解綱要
+2. **載入每個任務指示**並平行使用 MCP 伺服器和工具，透過自己嘗試解決任務來確定正確答案
+3. **標記任何需要寫入或破壞性操作的操作**
+4. **累積所有正確答案**並替換文件中任何不正確的答案
+5. **移除任何需要寫入或破壞性操作的 `<qa_pair>`**
 
-Remember to parallelize solving tasks to avoid running out of context, then accumulate all answers and make changes to the file at the end.
+記住要平行化解決任務以避免上下文不足，然後在最後累積所有答案並對檔案進行更改。
 
-## Tips for Creating Quality Evaluations
+## 建立高品質評估的提示
 
-1. **Think Hard and Plan Ahead** before generating tasks
-2. **Parallelize Where Opportunity Arises** to speed up the process and manage context
-3. **Focus on Realistic Use Cases** that humans would actually want to accomplish
-4. **Create Challenging Questions** that test the limits of the MCP server's capabilities
-5. **Ensure Stability** by using historical data and closed concepts
-6. **Verify Answers** by solving the questions yourself using the MCP server tools
-7. **Iterate and Refine** based on what you learn during the process
+1. **在生成任務前深思熟慮並提前規劃**
+2. **在有機會時進行平行化處理**以加快流程並管理上下文
+3. **專注於現實的使用案例**，即人類實際想完成的工作
+4. **建立具有挑戰性的問題**以測試 MCP 伺服器功能的極限
+5. **透過使用歷史資料和已結束的概念確保穩定性**
+6. **通過使用 MCP 伺服器工具自己解決問題來驗證答案**
+7. **根據過程中學到的知識進行迭代和改善**
 
 ---
 
-# Running Evaluations
+# 運行評估
 
-After creating your evaluation file, you can use the provided evaluation harness to test your MCP server.
+建立評估檔案後，您可以使用提供的評估工具來測試您的 MCP 伺服器。
 
-## Setup
+## 設定
 
-1. **Install Dependencies**
+1. **安裝依賴項**
 
    ```bash
    pip install -r scripts/requirements.txt
    ```
 
-   Or install manually:
+   或手動安裝：
    ```bash
    pip install anthropic mcp
    ```
 
-2. **Set API Key**
+2. **設定 API 金鑰**
 
    ```bash
    export ANTHROPIC_API_KEY=your_api_key_here
    ```
 
-## Evaluation File Format
+## 評估檔案格式
 
-Evaluation files use XML format with `<qa_pair>` elements:
+評估檔案使用 XML 格式，包含 `<qa_pair>` 元素：
 
 ```xml
 <evaluation>
    <qa_pair>
-      <question>Find the project created in Q2 2024 with the highest number of completed tasks. What is the project name?</question>
+      <question>找出 2024 年第二季度建立的專案，且完成任務數最多。專案名稱是什麼？</question>
       <answer>Website Redesign</answer>
    </qa_pair>
    <qa_pair>
-      <question>Search for issues labeled as "bug" that were closed in March 2024. Which user closed the most issues? Provide their username.</question>
+      <question>搜尋在 2024 年 3 月關閉的標記為「錯誤」的問題。哪個使用者關閉了最多問題？提供他們的使用者名稱。</question>
       <answer>sarah_dev</answer>
    </qa_pair>
 </evaluation>
 ```
 
-## Running Evaluations
+## 運行評估
 
-The evaluation script (`scripts/evaluation.py`) supports three transport types:
+評估指令稿（`scripts/evaluation.py`）支援三種傳輸類型：
 
-**Important:**
-- **stdio transport**: The evaluation script automatically launches and manages the MCP server process for you. Do not run the server manually.
-- **sse/http transports**: You must start the MCP server separately before running the evaluation. The script connects to the already-running server at the specified URL.
+**重要：**
+- **stdio 傳輸**：評估指令稿會自動為您啟動和管理 MCP 伺服器進程。不要手動執行伺服器。
+- **sse/http 傳輸**：您必須在執行評估前單獨啟動 MCP 伺服器。指令稿會連接到指定 URL 上已執行的伺服器。
 
-### 1. Local STDIO Server
+### 1. 本地 STDIO 伺服器
 
-For locally-run MCP servers (script launches the server automatically):
+針對本地執行的 MCP 伺服器（指令稿自動啟動伺服器）：
 
 ```bash
 python scripts/evaluation.py \
@@ -435,7 +435,7 @@ python scripts/evaluation.py \
   evaluation.xml
 ```
 
-With environment variables:
+使用環境變數：
 ```bash
 python scripts/evaluation.py \
   -t stdio \
@@ -446,9 +446,9 @@ python scripts/evaluation.py \
   evaluation.xml
 ```
 
-### 2. Server-Sent Events (SSE)
+### 2. 伺服器發送事件 (SSE)
 
-For SSE-based MCP servers (you must start the server first):
+針對基於 SSE 的 MCP 伺服器（您必須先啟動伺服器）：
 
 ```bash
 python scripts/evaluation.py \
@@ -459,9 +459,9 @@ python scripts/evaluation.py \
   evaluation.xml
 ```
 
-### 3. HTTP (Streamable HTTP)
+### 3. HTTP（可串流 HTTP）
 
-For HTTP-based MCP servers (you must start the server first):
+針對基於 HTTP 的 MCP 伺服器（您必須先啟動伺服器）：
 
 ```bash
 python scripts/evaluation.py \
@@ -471,7 +471,7 @@ python scripts/evaluation.py \
   evaluation.xml
 ```
 
-## Command-Line Options
+## 命令行選項
 
 ```
 usage: evaluation.py [-h] [-t {stdio,sse,http}] [-m MODEL] [-c COMMAND]
@@ -480,43 +480,43 @@ usage: evaluation.py [-h] [-t {stdio,sse,http}] [-m MODEL] [-c COMMAND]
                      eval_file
 
 positional arguments:
-  eval_file             Path to evaluation XML file
+  eval_file             評估 XML 檔案的路徑
 
 optional arguments:
-  -h, --help            Show help message
-  -t, --transport       Transport type: stdio, sse, or http (default: stdio)
-  -m, --model           Claude model to use (default: claude-3-7-sonnet-20250219)
-  -o, --output          Output file for report (default: print to stdout)
+  -h, --help            顯示說明訊息
+  -t, --transport       傳輸類型：stdio、sse 或 http（預設：stdio）
+  -m, --model           要使用的 Claude 模型（預設：claude-3-7-sonnet-20250219）
+  -o, --output          報告的輸出檔案（預設：列印到標準輸出）
 
-stdio options:
-  -c, --command         Command to run MCP server (e.g., python, node)
-  -a, --args            Arguments for the command (e.g., server.py)
-  -e, --env             Environment variables in KEY=VALUE format
+stdio 選項：
+  -c, --command         執行 MCP 伺服器的命令（例如 python、node）
+  -a, --args            命令的參數（例如 server.py）
+  -e, --env             KEY=VALUE 格式的環境變數
 
-sse/http options:
-  -u, --url             MCP server URL
-  -H, --header          HTTP headers in 'Key: Value' format
+sse/http 選項：
+  -u, --url             MCP 伺服器 URL
+  -H, --header          「Key: Value」格式的 HTTP 標頭
 ```
 
-## Output
+## 輸出
 
-The evaluation script generates a detailed report including:
+評估指令稿會生成詳細報告，包括：
 
-- **Summary Statistics**:
-  - Accuracy (correct/total)
-  - Average task duration
-  - Average tool calls per task
-  - Total tool calls
+- **摘要統計資料**：
+  - 準確度（正確/總數）
+  - 平均任務持續時間
+  - 每個任務的平均工具呼叫數
+  - 總工具呼叫數
 
-- **Per-Task Results**:
-  - Prompt and expected response
-  - Actual response from the agent
-  - Whether the answer was correct (✅/❌)
-  - Duration and tool call details
-  - Agent's summary of its approach
-  - Agent's feedback on the tools
+- **每個任務的結果**：
+  - 提示和預期回應
+  - 代理的實際回應
+  - 答案是否正確 (✅/❌)
+  - 持續時間和工具呼叫詳細資訊
+  - 代理的方法摘要
+  - 代理對工具的反饋
 
-### Save Report to File
+### 將報告保存到檔案
 
 ```bash
 python scripts/evaluation.py \
@@ -527,37 +527,37 @@ python scripts/evaluation.py \
   evaluation.xml
 ```
 
-## Complete Example Workflow
+## 完整範例工作流程
 
-Here's a complete example of creating and running an evaluation:
+以下是建立和執行評估的完整範例：
 
-1. **Create your evaluation file** (`my_evaluation.xml`):
+1. **建立您的評估檔案**（`my_evaluation.xml`）：
 
 ```xml
 <evaluation>
    <qa_pair>
-      <question>Find the user who created the most issues in January 2024. What is their username?</question>
+      <question>找出在 2024 年 1 月建立最多問題的使用者。他們的使用者名稱是什麼？</question>
       <answer>alice_developer</answer>
    </qa_pair>
    <qa_pair>
-      <question>Among all pull requests merged in Q1 2024, which repository had the highest number? Provide the repository name.</question>
+      <question>在所有 2024 年第一季度合併的合併請求中，哪個儲存庫的數量最多？提供儲存庫名稱。</question>
       <answer>backend-api</answer>
    </qa_pair>
    <qa_pair>
-      <question>Find the project that was completed in December 2023 and had the longest duration from start to finish. How many days did it take?</question>
+      <question>找出在 2023 年 12 月完成且從開始到結束耗時最長的專案。它花了多少天？</question>
       <answer>127</answer>
    </qa_pair>
 </evaluation>
 ```
 
-2. **Install dependencies**:
+2. **安裝依賴項**：
 
 ```bash
 pip install -r scripts/requirements.txt
 export ANTHROPIC_API_KEY=your_api_key
 ```
 
-3. **Run evaluation**:
+3. **執行評估**：
 
 ```bash
 python scripts/evaluation.py \
@@ -569,34 +569,34 @@ python scripts/evaluation.py \
   my_evaluation.xml
 ```
 
-4. **Review the report** in `github_eval_report.md` to:
-   - See which questions passed/failed
-   - Read the agent's feedback on your tools
-   - Identify areas for improvement
-   - Iterate on your MCP server design
+4. **檢查 `github_eval_report.md` 中的報告**以：
+   - 查看哪些問題通過/失敗
+   - 閱讀代理對您工具的反饋
+   - 確定改進領域
+   - 迭代您的 MCP 伺服器設計
 
-## Troubleshooting
+## 故障排除
 
-### Connection Errors
+### 連接錯誤
 
-If you get connection errors:
-- **STDIO**: Verify the command and arguments are correct
-- **SSE/HTTP**: Check the URL is accessible and headers are correct
-- Ensure any required API keys are set in environment variables or headers
+如果您收到連接錯誤：
+- **STDIO**：驗證命令和參數是否正確
+- **SSE/HTTP**：檢查 URL 是否可存取且標頭是否正確
+- 確保任何所需的 API 金鑰都在環境變數或標頭中設定
 
-### Low Accuracy
+### 準確度低
 
-If many evaluations fail:
-- Review the agent's feedback for each task
-- Check if tool descriptions are clear and comprehensive
-- Verify input parameters are well-documented
-- Consider whether tools return too much or too little data
-- Ensure error messages are actionable
+如果許多評估失敗：
+- 檢查每個任務的代理反饋
+- 檢查工具描述是否清晰且完整
+- 驗證輸入參數是否有充分文檔記錄
+- 考慮工具是否回傳過多或過少資料
+- 確保錯誤訊息可操作
 
-### Timeout Issues
+### 逾時問題
 
-If tasks are timing out:
-- Use a more capable model (e.g., `claude-3-7-sonnet-20250219`)
-- Check if tools are returning too much data
-- Verify pagination is working correctly
-- Consider simplifying complex questions
+如果任務逾時：
+- 使用更強大的模型（例如 `claude-3-7-sonnet-20250219`）
+- 檢查工具是否回傳過多資料
+- 驗證分頁是否正確運作
+- 考慮簡化複雜的問題

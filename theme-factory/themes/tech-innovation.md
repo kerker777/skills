@@ -1,19 +1,19 @@
-# Tech Innovation
+# 科技創新
 
-A bold and modern theme with high-contrast colors perfect for cutting-edge technology presentations.
+一個大膽且現代的主題，具有高對比色彩，完美適合尖端技術展示。
 
-## Color Palette
+## 色板
 
-- **Electric Blue**: `#0066ff` - Vibrant primary accent
-- **Neon Cyan**: `#00ffff` - Bright highlight color
-- **Dark Gray**: `#1e1e1e` - Deep backgrounds
-- **White**: `#ffffff` - Clean text and contrast
+- **電光藍**：`#0066ff` - 充滿活力的主要強調色
+- **霓虹青**：`#00ffff` - 明亮的突出色
+- **深灰色**：`#1e1e1e` - 深層背景
+- **白色**：`#ffffff` - 乾淨的文字與對比
 
-## Typography
+## 字體排版
 
-- **Headers**: DejaVu Sans Bold
-- **Body Text**: DejaVu Sans
+- **標題**：DejaVu Sans Bold
+- **正文**：DejaVu Sans
 
-## Best Used For
+## 最適用於
 
-Tech startups, software launches, innovation showcases, AI/ML presentations, digital transformation content.
+科技新創、軟體發布、創新展示、AI/ML 簡報、數位轉型內容。

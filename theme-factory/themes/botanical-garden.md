@@ -1,19 +1,19 @@
-# Botanical Garden
+# 植物園主題
 
-A fresh and organic theme featuring vibrant garden-inspired colors for lively presentations.
+清新有機的主題，採用充滿活力的花園靈感色彩，為您的簡報帶來生氣蓬勃的視覺效果。
 
-## Color Palette
+## 色彩調色板
 
-- **Fern Green**: `#4a7c59` - Rich natural green
-- **Marigold**: `#f9a620` - Bright floral accent
-- **Terracotta**: `#b7472a` - Earthy warm tone
-- **Cream**: `#f5f3ed` - Soft neutral backgrounds
+- **蕨綠色 (Fern Green)**: `#4a7c59` - 豐富的自然綠色
+- **萬壽菊金黃色 (Marigold)**: `#f9a620` - 明亮的花卉強調色
+- **赤陶色 (Terracotta)**: `#b7472a` - 溫暖的大地色調
+- **奶油色 (Cream)**: `#f5f3ed` - 柔和的中性背景
 
-## Typography
+## 排版設計
 
-- **Headers**: DejaVu Serif Bold
-- **Body Text**: DejaVu Sans
+- **標題**: DejaVu Serif Bold
+- **內文**: DejaVu Sans
 
-## Best Used For
+## 最適合用於
 
-Garden centers, food presentations, farm-to-table content, botanical brands, natural products.
+花園中心、食品簡報、農場直營食品內容、植物品牌、天然產品。

@@ -1,19 +1,19 @@
-# Golden Hour
+# 金色時刻
 
-A rich and warm autumnal palette that creates an inviting and sophisticated atmosphere.
+一個豐富且溫暖的秋季調色板，營造出令人舒適且精緻的氛圍。
 
-## Color Palette
+## 色彩調色板
 
-- **Mustard Yellow**: `#f4a900` - Bold primary accent
-- **Terracotta**: `#c1666b` - Warm secondary color
-- **Warm Beige**: `#d4b896` - Neutral backgrounds
-- **Chocolate Brown**: `#4a403a` - Dark text and anchors
+- **芥末黃**：`#f4a900` - 大膽的主要強調色
+- **赤陶紅**：`#c1666b` - 溫暖的次要色彩
+- **溫暖米色**：`#d4b896` - 中立背景色
+- **巧克力棕**：`#4a403a` - 深色文字和連結
 
-## Typography
+## 排版設定
 
-- **Headers**: FreeSans Bold
-- **Body Text**: FreeSans
+- **標題**：FreeSans Bold
+- **內文**：FreeSans
 
-## Best Used For
+## 最適合用於
 
-Restaurant presentations, hospitality brands, fall campaigns, cozy lifestyle content, artisan products.
+餐廳簡報、飯店品牌、秋季活動、舒適生活內容、手工藝品。

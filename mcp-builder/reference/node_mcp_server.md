@@ -1,14 +1,14 @@
-# Node/TypeScript MCP Server Implementation Guide
+# Node/TypeScript MCP Server 實現指南
 
-## Overview
+## 概述
 
-This document provides Node/TypeScript-specific best practices and examples for implementing MCP servers using the MCP TypeScript SDK. It covers project structure, server setup, tool registration patterns, input validation with Zod, error handling, and complete working examples.
+本文檔提供使用 MCP TypeScript SDK 實現 MCP 伺服器的 Node/TypeScript 特定最佳實踐和範例。涵蓋專案結構、伺服器設定、工具註冊模式、使用 Zod 進行輸入驗證、錯誤處理和完整的工作範例。
 
 ---
 
-## Quick Reference
+## 快速參考
 
-### Key Imports
+### 主要匯入
 ```typescript
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -17,7 +17,7 @@ import express from "express";
 import { z } from "zod";
 ```
 
-### Server Initialization
+### 伺服器初始化
 ```typescript
 const server = new McpServer({
   name: "service-mcp-server",
@@ -25,7 +25,7 @@ const server = new McpServer({
 });
 ```
 
-### Tool Registration Pattern
+### 工具註冊模式
 ```typescript
 server.registerTool(
   "tool_name",
@@ -49,34 +49,34 @@ server.registerTool(
 
 ## MCP TypeScript SDK
 
-The official MCP TypeScript SDK provides:
-- `McpServer` class for server initialization
-- `registerTool` method for tool registration
-- Zod schema integration for runtime input validation
-- Type-safe tool handler implementations
+官方 MCP TypeScript SDK 提供：
+- `McpServer` 類別用於伺服器初始化
+- `registerTool` 方法用於工具註冊
+- Zod 結構描述整合以進行執行時輸入驗證
+- 類型安全的工具處理程式實現
 
-**IMPORTANT - Use Modern APIs Only:**
-- **DO use**: `server.registerTool()`, `server.registerResource()`, `server.registerPrompt()`
-- **DO NOT use**: Old deprecated APIs such as `server.tool()`, `server.setRequestHandler(ListToolsRequestSchema, ...)`, or manual handler registration
-- The `register*` methods provide better type safety, automatic schema handling, and are the recommended approach
+**重要 - 僅使用現代 API：**
+- **應該使用**：`server.registerTool()`、`server.registerResource()`、`server.registerPrompt()`
+- **不應該使用**：舊的棄用 API，如 `server.tool()`、`server.setRequestHandler(ListToolsRequestSchema, ...)` 或手動處理程式註冊
+- `register*` 方法提供更好的類型安全、自動結構描述處理，是推薦的方法
 
-See the MCP SDK documentation in the references for complete details.
+有關完整詳細資訊，請參閱參考資料中的 MCP SDK 文檔。
 
-## Server Naming Convention
+## 伺服器命名約定
 
-Node/TypeScript MCP servers must follow this naming pattern:
-- **Format**: `{service}-mcp-server` (lowercase with hyphens)
-- **Examples**: `github-mcp-server`, `jira-mcp-server`, `stripe-mcp-server`
+Node/TypeScript MCP 伺服器必須遵循此命名模式：
+- **格式**：`{service}-mcp-server`（小寫帶連字符）
+- **範例**：`github-mcp-server`、`jira-mcp-server`、`stripe-mcp-server`
 
-The name should be:
-- General (not tied to specific features)
-- Descriptive of the service/API being integrated
-- Easy to infer from the task description
-- Without version numbers or dates
+伺服器名稱應該：
+- 通用的（不與特定功能綁定）
+- 描述所整合的服務/API
+- 易於從任務描述推斷出來
+- 不包含版本號或日期
 
-## Project Structure
+## 專案結構
 
-Create the following structure for Node/TypeScript MCP servers:
+為 Node/TypeScript MCP 伺服器建立以下結構：
 
 ```
 {service}-mcp-server/
@@ -84,34 +84,34 @@ Create the following structure for Node/TypeScript MCP servers:
 ├── tsconfig.json
 ├── README.md
 ├── src/
-│   ├── index.ts          # Main entry point with McpServer initialization
-│   ├── types.ts          # TypeScript type definitions and interfaces
-│   ├── tools/            # Tool implementations (one file per domain)
-│   ├── services/         # API clients and shared utilities
-│   ├── schemas/          # Zod validation schemas
-│   └── constants.ts      # Shared constants (API_URL, CHARACTER_LIMIT, etc.)
-└── dist/                 # Built JavaScript files (entry point: dist/index.js)
+│   ├── index.ts          # 包含 McpServer 初始化的主進入點
+│   ├── types.ts          # TypeScript 型別定義和介面
+│   ├── tools/            # 工具實現（每個領域一個檔案）
+│   ├── services/         # API 用戶端和共用公用程式
+│   ├── schemas/          # Zod 驗證結構描述
+│   └── constants.ts      # 共用常數（API_URL、CHARACTER_LIMIT 等）
+└── dist/                 # 編譯後的 JavaScript 檔案（進入點：dist/index.js）
 ```
 
-## Tool Implementation
+## 工具實現
 
-### Tool Naming
+### 工具命名
 
-Use snake_case for tool names (e.g., "search_users", "create_project", "get_channel_info") with clear, action-oriented names.
+使用 snake_case 作為工具名稱（例如，"search_users"、"create_project"、"get_channel_info"），並使用清晰、以動作為導向的名稱。
 
-**Avoid Naming Conflicts**: Include the service context to prevent overlaps:
-- Use "slack_send_message" instead of just "send_message"
-- Use "github_create_issue" instead of just "create_issue"
-- Use "asana_list_tasks" instead of just "list_tasks"
+**避免命名衝突**：包含服務內容以防止重疊：
+- 使用 "slack_send_message" 而不是只用 "send_message"
+- 使用 "github_create_issue" 而不是只用 "create_issue"
+- 使用 "asana_list_tasks" 而不是只用 "list_tasks"
 
-### Tool Structure
+### 工具結構
 
-Tools are registered using the `registerTool` method with the following requirements:
-- Use Zod schemas for runtime input validation and type safety
-- The `description` field must be explicitly provided - JSDoc comments are NOT automatically extracted
-- Explicitly provide `title`, `description`, `inputSchema`, and `annotations`
-- The `inputSchema` must be a Zod schema object (not a JSON schema)
-- Type all parameters and return values explicitly
+工具使用 `registerTool` 方法註冊，有以下要求：
+- 使用 Zod 結構描述進行執行時輸入驗證和類型安全
+- 必須明確提供 `description` 欄位 - JSDoc 註釋不會自動提取
+- 明確提供 `title`、`description`、`inputSchema` 和 `annotations`
+- `inputSchema` 必須是 Zod 結構描述物件（不是 JSON 結構描述）
+- 明確型別化所有參數和傳回值
 
 ```typescript
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -151,43 +151,43 @@ server.registerTool(
   "example_search_users",
   {
     title: "Search Example Users",
-    description: `Search for users in the Example system by name, email, or team.
+    description: `在 Example 系統中按名稱、電子郵件或團隊搜尋使用者。
 
-This tool searches across all user profiles in the Example platform, supporting partial matches and various search filters. It does NOT create or modify users, only searches existing ones.
+此工具在 Example 平台上的所有使用者設定檔中搜尋，支援部分符合和各種搜尋篩選。它不會建立或修改使用者，只搜尋現有的使用者。
 
-Args:
-  - query (string): Search string to match against names/emails
-  - limit (number): Maximum results to return, between 1-100 (default: 20)
-  - offset (number): Number of results to skip for pagination (default: 0)
-  - response_format ('markdown' | 'json'): Output format (default: 'markdown')
+參數：
+  - query (string)：搜尋字串，符合名稱/電子郵件
+  - limit (number)：最大傳回結果數，介於 1-100 之間（預設值：20）
+  - offset (number)：分頁要跳過的結果數（預設值：0）
+  - response_format ('markdown' | 'json')：輸出格式（預設值：'markdown'）
 
-Returns:
-  For JSON format: Structured data with schema:
+傳回值：
+  針對 JSON 格式：具有以下結構描述的結構化資料：
   {
-    "total": number,           // Total number of matches found
-    "count": number,           // Number of results in this response
-    "offset": number,          // Current pagination offset
+    "total": number,           // 找到的符合項目總數
+    "count": number,           // 此回應中的結果數
+    "offset": number,          // 目前的分頁位移
     "users": [
       {
-        "id": string,          // User ID (e.g., "U123456789")
-        "name": string,        // Full name (e.g., "John Doe")
-        "email": string,       // Email address
-        "team": string,        // Team name (optional)
-        "active": boolean      // Whether user is active
+        "id": string,          // 使用者 ID（例如，"U123456789"）
+        "name": string,        // 全名（例如，"John Doe"）
+        "email": string,       // 電子郵件地址
+        "team": string,        // 團隊名稱（選用）
+        "active": boolean      // 使用者是否為作用中
       }
     ],
-    "has_more": boolean,       // Whether more results are available
-    "next_offset": number      // Offset for next page (if has_more is true)
+    "has_more": boolean,       // 是否有更多可用的結果
+    "next_offset": number      // 下一頁的位移（如果 has_more 為 true）
   }
 
-Examples:
-  - Use when: "Find all marketing team members" -> params with query="team:marketing"
-  - Use when: "Search for John's account" -> params with query="john"
-  - Don't use when: You need to create a user (use example_create_user instead)
+範例：
+  - 使用條件："找到所有行銷團隊成員" -> 參數帶有 query="team:marketing"
+  - 使用條件："搜尋 John 的帳戶" -> 參數帶有 query="john"
+  - 不使用條件：您需要建立使用者（改用 example_create_user）
 
-Error Handling:
-  - Returns "Error: Rate limit exceeded" if too many requests (429 status)
-  - Returns "No users found matching '<query>'" if search returns empty`,
+錯誤處理：
+  - 如果請求過多（429 狀態），傳回 "Error: Rate limit exceeded"
+  - 如果搜尋傳回空結果，傳回 "No users found matching '<query>'"`,
     inputSchema: UserSearchInputSchema,
     annotations: {
       readOnlyHint: true,
@@ -198,8 +198,8 @@ Error Handling:
   },
   async (params: UserSearchInput) => {
     try {
-      // Input validation is handled by Zod schema
-      // Make API request using validated parameters
+      // 輸入驗證由 Zod 結構描述處理
+      // 使用驗證的參數進行 API 請求
       const data = await makeApiRequest<any>(
         "users/search",
         "GET",
@@ -223,7 +223,7 @@ Error Handling:
         };
       }
 
-      // Prepare structured output
+      // 準備結構化輸出
       const output = {
         total,
         count: users.length,
@@ -241,7 +241,7 @@ Error Handling:
         } : {})
       };
 
-      // Format text representation based on requested format
+      // 根據要求的格式格式化文本表示
       let textContent: string;
       if (params.response_format === ResponseFormat.MARKDOWN) {
         const lines = [`# User Search Results: '${params.query}'`, "",
@@ -259,7 +259,7 @@ Error Handling:
 
       return {
         content: [{ type: "text", text: textContent }],
-        structuredContent: output // Modern pattern for structured data
+        structuredContent: output // 結構化資料的現代模式
       };
     } catch (error) {
       return {
@@ -273,14 +273,14 @@ Error Handling:
 );
 ```
 
-## Zod Schemas for Input Validation
+## Zod 輸入驗證結構描述
 
-Zod provides runtime type validation:
+Zod 提供執行時型別驗證：
 
 ```typescript
 import { z } from "zod";
 
-// Basic schema with validation
+// 帶有驗證的基本結構描述
 const CreateUserSchema = z.object({
   name: z.string()
     .min(1, "Name is required")
@@ -291,9 +291,9 @@ const CreateUserSchema = z.object({
     .int("Age must be a whole number")
     .min(0, "Age cannot be negative")
     .max(150, "Age cannot be greater than 150")
-}).strict();  // Use .strict() to forbid extra fields
+}).strict();  // 使用 .strict() 禁止額外欄位
 
-// Enums
+// 列舉
 enum ResponseFormat {
   MARKDOWN = "markdown",
   JSON = "json"
@@ -305,7 +305,7 @@ const SearchSchema = z.object({
     .describe("Output format")
 });
 
-// Optional fields with defaults
+// 具有預設值的選用欄位
 const PaginationSchema = z.object({
   limit: z.number()
     .int()
@@ -321,9 +321,9 @@ const PaginationSchema = z.object({
 });
 ```
 
-## Response Format Options
+## 回應格式選項
 
-Support multiple output formats for flexibility:
+支援多個輸出格式以提供彈性：
 
 ```typescript
 enum ResponseFormat {
@@ -339,21 +339,21 @@ const inputSchema = z.object({
 });
 ```
 
-**Markdown format**:
-- Use headers, lists, and formatting for clarity
-- Convert timestamps to human-readable format
-- Show display names with IDs in parentheses
-- Omit verbose metadata
-- Group related information logically
+**Markdown 格式**：
+- 使用標題、清單和格式化以增加清晰度
+- 將時間戳記轉換為人類可讀的格式
+- 顯示帶有括號中的 ID 的顯示名稱
+- 省略冗長的中繼資料
+- 邏輯地分組相關資訊
 
-**JSON format**:
-- Return complete, structured data suitable for programmatic processing
-- Include all available fields and metadata
-- Use consistent field names and types
+**JSON 格式**：
+- 傳回適合程式化處理的完整結構化資料
+- 包括所有可用的欄位和中繼資料
+- 使用一致的欄位名稱和型別
 
-## Pagination Implementation
+## 分頁實現
 
-For tools that list resources:
+針對列出資源的工具：
 
 ```typescript
 const ListSchema = z.object({
@@ -379,18 +379,18 @@ async function listItems(params: z.infer<typeof ListSchema>) {
 }
 ```
 
-## Character Limits and Truncation
+## 字元限制和截斷
 
-Add a CHARACTER_LIMIT constant to prevent overwhelming responses:
+添加 CHARACTER_LIMIT 常數以防止回應過度：
 
 ```typescript
-// At module level in constants.ts
-export const CHARACTER_LIMIT = 25000;  // Maximum response size in characters
+// 在 constants.ts 的模組級別
+export const CHARACTER_LIMIT = 25000;  // 最大回應大小（字元）
 
 async function searchTool(params: SearchInput) {
   let result = generateResponse(data);
 
-  // Check character limit and truncate if needed
+  // 檢查字元限制並在必要時截斷
   if (result.length > CHARACTER_LIMIT) {
     const truncatedData = data.slice(0, Math.max(1, data.length / 2));
     response.data = truncatedData;
@@ -405,9 +405,9 @@ async function searchTool(params: SearchInput) {
 }
 ```
 
-## Error Handling
+## 錯誤處理
 
-Provide clear, actionable error messages:
+提供清晰、可操作的錯誤訊息：
 
 ```typescript
 import axios, { AxiosError } from "axios";
@@ -433,12 +433,12 @@ function handleApiError(error: unknown): string {
 }
 ```
 
-## Shared Utilities
+## 共用公用程式
 
-Extract common functionality into reusable functions:
+將常見功能提取為可重複使用的函式：
 
 ```typescript
-// Shared API request function
+// 共用 API 請求函式
 async function makeApiRequest<T>(
   endpoint: string,
   method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
@@ -464,36 +464,36 @@ async function makeApiRequest<T>(
 }
 ```
 
-## Async/Await Best Practices
+## 非同步/等待最佳實踐
 
-Always use async/await for network requests and I/O operations:
+始終針對網路請求和 I/O 操作使用 async/await：
 
 ```typescript
-// Good: Async network request
+// 正確：非同步網路請求
 async function fetchData(resourceId: string): Promise<ResourceData> {
   const response = await axios.get(`${API_URL}/resource/${resourceId}`);
   return response.data;
 }
 
-// Bad: Promise chains
+// 錯誤：Promise 鏈
 function fetchData(resourceId: string): Promise<ResourceData> {
   return axios.get(`${API_URL}/resource/${resourceId}`)
-    .then(response => response.data);  // Harder to read and maintain
+    .then(response => response.data);  // 更難閱讀和維護
 }
 ```
 
-## TypeScript Best Practices
+## TypeScript 最佳實踐
 
-1. **Use Strict TypeScript**: Enable strict mode in tsconfig.json
-2. **Define Interfaces**: Create clear interface definitions for all data structures
-3. **Avoid `any`**: Use proper types or `unknown` instead of `any`
-4. **Zod for Runtime Validation**: Use Zod schemas to validate external data
-5. **Type Guards**: Create type guard functions for complex type checking
-6. **Error Handling**: Always use try-catch with proper error type checking
-7. **Null Safety**: Use optional chaining (`?.`) and nullish coalescing (`??`)
+1. **使用嚴格 TypeScript**：在 tsconfig.json 中啟用嚴格模式
+2. **定義介面**：為所有資料結構建立清晰的介面定義
+3. **避免 `any`**：使用適當的型別或 `unknown` 而不是 `any`
+4. **Zod 用於執行時驗證**：使用 Zod 結構描述驗證外部資料
+5. **型別防護**：為複雜的型別檢查建立型別防護函式
+6. **錯誤處理**：始終使用帶有適當錯誤型別檢查的 try-catch
+7. **空值安全性**：使用選用的鏈結 (`?.`) 和 nullish 合併 (`??`)
 
 ```typescript
-// Good: Type-safe with Zod and interfaces
+// 正確：使用 Zod 和介面的型別安全
 interface UserResponse {
   id: string;
   name: string;
@@ -514,16 +514,16 @@ type User = z.infer<typeof UserSchema>;
 
 async function getUser(id: string): Promise<User> {
   const data = await apiCall(`/users/${id}`);
-  return UserSchema.parse(data);  // Runtime validation
+  return UserSchema.parse(data);  // 執行時驗證
 }
 
-// Bad: Using any
+// 錯誤：使用 any
 async function getUser(id: string): Promise<any> {
-  return await apiCall(`/users/${id}`);  // No type safety
+  return await apiCall(`/users/${id}`);  // 沒有型別安全
 }
 ```
 
-## Package Configuration
+## 套件配置
 
 ### package.json
 
@@ -581,15 +581,15 @@ async function getUser(id: string): Promise<any> {
 }
 ```
 
-## Complete Example
+## 完整範例
 
 ```typescript
 #!/usr/bin/env node
 /**
- * MCP Server for Example Service.
+ * Example Service 的 MCP 伺服器。
  *
- * This server provides tools to interact with Example API, including user search,
- * project management, and data export capabilities.
+ * 此伺服器提供與 Example API 互動的工具，包括使用者搜尋、
+ * 專案管理和資料匯出功能。
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -597,17 +597,17 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import axios, { AxiosError } from "axios";
 
-// Constants
+// 常數
 const API_BASE_URL = "https://api.example.com/v1";
 const CHARACTER_LIMIT = 25000;
 
-// Enums
+// 列舉
 enum ResponseFormat {
   MARKDOWN = "markdown",
   JSON = "json"
 }
 
-// Zod schemas
+// Zod 結構描述
 const UserSearchInputSchema = z.object({
   query: z.string()
     .min(2, "Query must be at least 2 characters")
@@ -631,7 +631,7 @@ const UserSearchInputSchema = z.object({
 
 type UserSearchInput = z.infer<typeof UserSearchInputSchema>;
 
-// Shared utility functions
+// 共用公用程式函式
 async function makeApiRequest<T>(
   endpoint: string,
   method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
@@ -676,18 +676,18 @@ function handleApiError(error: unknown): string {
   return `Error: Unexpected error occurred: ${error instanceof Error ? error.message : String(error)}`;
 }
 
-// Create MCP server instance
+// 建立 MCP 伺服器執行個體
 const server = new McpServer({
   name: "example-mcp",
   version: "1.0.0"
 });
 
-// Register tools
+// 註冊工具
 server.registerTool(
   "example_search_users",
   {
     title: "Search Example Users",
-    description: `[Full description as shown above]`,
+    description: `[如上所示的完整說明]`,
     inputSchema: UserSearchInputSchema,
     annotations: {
       readOnlyHint: true,
@@ -697,12 +697,12 @@ server.registerTool(
     }
   },
   async (params: UserSearchInput) => {
-    // Implementation as shown above
+    // 如上所示的實現
   }
 );
 
-// Main function
-// For stdio (local):
+// 主函式
+// 針對 stdio（本機）：
 async function runStdio() {
   if (!process.env.EXAMPLE_API_KEY) {
     console.error("ERROR: EXAMPLE_API_KEY environment variable is required");
@@ -714,7 +714,7 @@ async function runStdio() {
   console.error("MCP server running via stdio");
 }
 
-// For streamable HTTP (remote):
+// 針對可串流 HTTP（遠端）：
 async function runHTTP() {
   if (!process.env.EXAMPLE_API_KEY) {
     console.error("ERROR: EXAMPLE_API_KEY environment variable is required");
@@ -740,7 +740,7 @@ async function runHTTP() {
   });
 }
 
-// Choose transport based on environment
+// 根據環境選擇傳輸方式
 const transport = process.env.TRANSPORT || 'stdio';
 if (transport === 'http') {
   runHTTP().catch(error => {
@@ -757,16 +757,16 @@ if (transport === 'http') {
 
 ---
 
-## Advanced MCP Features
+## 進階 MCP 功能
 
-### Resource Registration
+### 資源註冊
 
-Expose data as resources for efficient, URI-based access:
+將資料公開為資源以進行有效率的、基於 URI 的存取：
 
 ```typescript
 import { ResourceTemplate } from "@modelcontextprotocol/sdk/types.js";
 
-// Register a resource with URI template
+// 使用 URI 範本註冊資源
 server.registerResource(
   {
     uri: "file://documents/{name}",
@@ -775,7 +775,7 @@ server.registerResource(
     mimeType: "text/plain"
   },
   async (uri: string) => {
-    // Extract parameter from URI
+    // 從 URI 提取參數
     const match = uri.match(/^file:\/\/documents\/(.+)$/);
     if (!match) {
       throw new Error("Invalid URI format");
@@ -794,7 +794,7 @@ server.registerResource(
   }
 );
 
-// List available resources dynamically
+// 動態列出可用資源
 server.registerResourceList(async () => {
   const documents = await getAvailableDocuments();
   return {
@@ -808,17 +808,17 @@ server.registerResourceList(async () => {
 });
 ```
 
-**When to use Resources vs Tools:**
-- **Resources**: For data access with simple URI-based parameters
-- **Tools**: For complex operations requiring validation and business logic
-- **Resources**: When data is relatively static or template-based
-- **Tools**: When operations have side effects or complex workflows
+**何時使用資源與工具：**
+- **資源**：用於具有簡單 URI 型基數參數的資料存取
+- **工具**：用於需要驗證和業務邏輯的複雜操作
+- **資源**：當資料相對靜態或基於範本時
+- **工具**：當操作有副作用或複雜工作流程時
 
-### Transport Options
+### 傳輸選項
 
-The TypeScript SDK supports two main transport mechanisms:
+TypeScript SDK 支援兩種主要的傳輸機制：
 
-#### Streamable HTTP (Recommended for Remote Servers)
+#### 可串流 HTTP（建議用於遠端伺服器）
 
 ```typescript
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -828,7 +828,7 @@ const app = express();
 app.use(express.json());
 
 app.post('/mcp', async (req, res) => {
-  // Create new transport for each request (stateless, prevents request ID collisions)
+  // 為每個請求建立新的傳輸（無狀態，防止請求 ID 衝突）
   const transport = new StreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true
@@ -843,7 +843,7 @@ app.post('/mcp', async (req, res) => {
 app.listen(3000);
 ```
 
-#### stdio (For Local Integrations)
+#### stdio（用於本機整合）
 
 ```typescript
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -852,119 +852,119 @@ const transport = new StdioServerTransport();
 await server.connect(transport);
 ```
 
-**Transport selection:**
-- **Streamable HTTP**: Web services, remote access, multiple clients
-- **stdio**: Command-line tools, local development, subprocess integration
+**傳輸選擇：**
+- **可串流 HTTP**：Web 服務、遠端存取、多用戶端
+- **stdio**：命令列工具、本機開發、子流程整合
 
-### Notification Support
+### 通知支援
 
-Notify clients when server state changes:
+當伺服器狀態變更時通知用戶端：
 
 ```typescript
-// Notify when tools list changes
+// 在工具清單變更時通知
 server.notification({
   method: "notifications/tools/list_changed"
 });
 
-// Notify when resources change
+// 在資源變更時通知
 server.notification({
   method: "notifications/resources/list_changed"
 });
 ```
 
-Use notifications sparingly - only when server capabilities genuinely change.
+慎重使用通知 - 僅當伺服器功能確實變更時。
 
 ---
 
-## Code Best Practices
+## 代碼最佳實踐
 
-### Code Composability and Reusability
+### 代碼可組合性和可重用性
 
-Your implementation MUST prioritize composability and code reuse:
+您的實現必須優先考慮可組合性和代碼重用：
 
-1. **Extract Common Functionality**:
-   - Create reusable helper functions for operations used across multiple tools
-   - Build shared API clients for HTTP requests instead of duplicating code
-   - Centralize error handling logic in utility functions
-   - Extract business logic into dedicated functions that can be composed
-   - Extract shared markdown or JSON field selection & formatting functionality
+1. **提取常見功能**：
+   - 為跨多個工具使用的操作建立可重複使用的幫助程式函式
+   - 為 HTTP 請求建立共用 API 用戶端，而不是重複代碼
+   - 在公用程式函式中集中錯誤處理邏輯
+   - 將業務邏輯提取到可以組合的專用函式中
+   - 提取共用的 Markdown 或 JSON 欄位選擇和格式化功能
 
-2. **Avoid Duplication**:
-   - NEVER copy-paste similar code between tools
-   - If you find yourself writing similar logic twice, extract it into a function
-   - Common operations like pagination, filtering, field selection, and formatting should be shared
-   - Authentication/authorization logic should be centralized
+2. **避免重複**：
+   - 絕不要在工具之間複製貼上類似的代碼
+   - 如果您發現自己寫了兩次類似的邏輯，請將其提取到函式中
+   - 常見操作（如分頁、篩選、欄位選擇和格式化）應該共用
+   - 身份驗證/授權邏輯應該集中
 
-## Building and Running
+## 建置和執行
 
-Always build your TypeScript code before running:
+在執行之前始終建置您的 TypeScript 代碼：
 
 ```bash
-# Build the project
+# 建置專案
 npm run build
 
-# Run the server
+# 執行伺服器
 npm start
 
-# Development with auto-reload
+# 具有自動重新載入的開發環境
 npm run dev
 ```
 
-Always ensure `npm run build` completes successfully before considering the implementation complete.
+在認為實現完成之前，始終確保 `npm run build` 完成成功。
 
-## Quality Checklist
+## 品質檢查清單
 
-Before finalizing your Node/TypeScript MCP server implementation, ensure:
+在完成 Node/TypeScript MCP 伺服器實現之前，請確保：
 
-### Strategic Design
-- [ ] Tools enable complete workflows, not just API endpoint wrappers
-- [ ] Tool names reflect natural task subdivisions
-- [ ] Response formats optimize for agent context efficiency
-- [ ] Human-readable identifiers used where appropriate
-- [ ] Error messages guide agents toward correct usage
+### 戰略設計
+- [ ] 工具啟用完整工作流程，而不只是 API 端點包裝器
+- [ ] 工具名稱反映自然的任務細分
+- [ ] 回應格式針對代理上下文效率進行了優化
+- [ ] 在適當的地方使用人類可讀的識別碼
+- [ ] 錯誤訊息引導代理朝向正確的使用方式
 
-### Implementation Quality
-- [ ] FOCUSED IMPLEMENTATION: Most important and valuable tools implemented
-- [ ] All tools registered using `registerTool` with complete configuration
-- [ ] All tools include `title`, `description`, `inputSchema`, and `annotations`
-- [ ] Annotations correctly set (readOnlyHint, destructiveHint, idempotentHint, openWorldHint)
-- [ ] All tools use Zod schemas for runtime input validation with `.strict()` enforcement
-- [ ] All Zod schemas have proper constraints and descriptive error messages
-- [ ] All tools have comprehensive descriptions with explicit input/output types
-- [ ] Descriptions include return value examples and complete schema documentation
-- [ ] Error messages are clear, actionable, and educational
+### 實現品質
+- [ ] 重點實現：實現最重要和最有價值的工具
+- [ ] 使用 `registerTool` 註冊所有工具，具有完整的配置
+- [ ] 所有工具包括 `title`、`description`、`inputSchema` 和 `annotations`
+- [ ] 正確設定註釋（readOnlyHint、destructiveHint、idempotentHint、openWorldHint）
+- [ ] 所有工具使用 Zod 結構描述進行執行時輸入驗證，具有 `.strict()` 強制執行
+- [ ] 所有 Zod 結構描述都有適當的約束和描述性的錯誤訊息
+- [ ] 所有工具都有包含明確輸入/輸出型別的完整描述
+- [ ] 描述包括傳回值範例和完整的結構描述文檔
+- [ ] 錯誤訊息清晰、可操作且具有教育意義
 
-### TypeScript Quality
-- [ ] TypeScript interfaces are defined for all data structures
-- [ ] Strict TypeScript is enabled in tsconfig.json
-- [ ] No use of `any` type - use `unknown` or proper types instead
-- [ ] All async functions have explicit Promise<T> return types
-- [ ] Error handling uses proper type guards (e.g., `axios.isAxiosError`, `z.ZodError`)
+### TypeScript 品質
+- [ ] 為所有資料結構定義了 TypeScript 介面
+- [ ] 在 tsconfig.json 中啟用了嚴格 TypeScript
+- [ ] 不使用 `any` 型別 - 改用 `unknown` 或適當的型別
+- [ ] 所有非同步函式都有明確的 Promise<T> 傳回型別
+- [ ] 錯誤處理使用適當的型別防護（例如 `axios.isAxiosError`、`z.ZodError`）
 
-### Advanced Features (where applicable)
-- [ ] Resources registered for appropriate data endpoints
-- [ ] Appropriate transport configured (stdio or streamable HTTP)
-- [ ] Notifications implemented for dynamic server capabilities
-- [ ] Type-safe with SDK interfaces
+### 進階功能（如適用）
+- [ ] 為適當的資料端點註冊了資源
+- [ ] 配置了適當的傳輸（stdio 或可串流 HTTP）
+- [ ] 為動態伺服器功能實現了通知
+- [ ] 與 SDK 介面的型別安全
 
-### Project Configuration
-- [ ] Package.json includes all necessary dependencies
-- [ ] Build script produces working JavaScript in dist/ directory
-- [ ] Main entry point is properly configured as dist/index.js
-- [ ] Server name follows format: `{service}-mcp-server`
-- [ ] tsconfig.json properly configured with strict mode
+### 專案配置
+- [ ] Package.json 包括所有必要的依賴項
+- [ ] 建置指令碼在 dist/ 目錄中產生有效的 JavaScript
+- [ ] 主進入點正確配置為 dist/index.js
+- [ ] 伺服器名稱遵循格式：`{service}-mcp-server`
+- [ ] tsconfig.json 正確配置，帶有嚴格模式
 
-### Code Quality
-- [ ] Pagination is properly implemented where applicable
-- [ ] Large responses check CHARACTER_LIMIT constant and truncate with clear messages
-- [ ] Filtering options are provided for potentially large result sets
-- [ ] All network operations handle timeouts and connection errors gracefully
-- [ ] Common functionality is extracted into reusable functions
-- [ ] Return types are consistent across similar operations
+### 代碼品質
+- [ ] 分頁在適用的地方正確實現
+- [ ] 大型回應檢查 CHARACTER_LIMIT 常數並使用清晰的訊息進行截斷
+- [ ] 為潛在的大型結果集提供篩選選項
+- [ ] 所有網路操作都會妥善處理逾時和連線錯誤
+- [ ] 常見功能被提取到可重複使用的函式中
+- [ ] 傳回型別在類似操作中保持一致
 
-### Testing and Build
-- [ ] `npm run build` completes successfully without errors
-- [ ] dist/index.js created and executable
-- [ ] Server runs: `node dist/index.js --help`
-- [ ] All imports resolve correctly
-- [ ] Sample tool calls work as expected
+### 測試和建置
+- [ ] `npm run build` 完成成功，沒有錯誤
+- [ ] 建立了 dist/index.js 並且可以執行
+- [ ] 伺服器執行：`node dist/index.js --help`
+- [ ] 所有匯入都正確解決
+- [ ] 範例工具呼叫按預期工作

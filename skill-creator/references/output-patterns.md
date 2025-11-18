@@ -1,82 +1,82 @@
-# Output Patterns
+# 輸出模式
 
-Use these patterns when skills need to produce consistent, high-quality output.
+當技能需要產生一致且高品質的輸出時，請使用這些模式。
 
-## Template Pattern
+## 樣板模式
 
-Provide templates for output format. Match the level of strictness to your needs.
+提供輸出格式的樣板。根據您的需求調整嚴格程度。
 
-**For strict requirements (like API responses or data formats):**
-
-```markdown
-## Report structure
-
-ALWAYS use this exact template structure:
-
-# [Analysis Title]
-
-## Executive summary
-[One-paragraph overview of key findings]
-
-## Key findings
-- Finding 1 with supporting data
-- Finding 2 with supporting data
-- Finding 3 with supporting data
-
-## Recommendations
-1. Specific actionable recommendation
-2. Specific actionable recommendation
-```
-
-**For flexible guidance (when adaptation is useful):**
+**針對嚴格要求（如 API 回應或資料格式）：**
 
 ```markdown
-## Report structure
+## 報告結構
 
-Here is a sensible default format, but use your best judgment:
+務必使用此確切的樣板結構：
 
-# [Analysis Title]
+# [分析標題]
 
-## Executive summary
-[Overview]
+## 執行摘要
+[一段落的關鍵發現概述]
 
-## Key findings
-[Adapt sections based on what you discover]
+## 主要發現
+- 發現 1（附帶支持資料）
+- 發現 2（附帶支持資料）
+- 發現 3（附帶支持資料）
 
-## Recommendations
-[Tailor to the specific context]
-
-Adjust sections as needed for the specific analysis type.
+## 建議
+1. 具體可行的建議
+2. 具體可行的建議
 ```
 
-## Examples Pattern
-
-For skills where output quality depends on seeing examples, provide input/output pairs:
+**針對靈活指導（適應性有幫助時）：**
 
 ```markdown
-## Commit message format
+## 報告結構
 
-Generate commit messages following these examples:
+以下是合理的預設格式，但請自行判斷：
 
-**Example 1:**
-Input: Added user authentication with JWT tokens
-Output:
-```
-feat(auth): implement JWT-based authentication
+# [分析標題]
 
-Add login endpoint and token validation middleware
-```
+## 執行摘要
+[概述]
 
-**Example 2:**
-Input: Fixed bug where dates displayed incorrectly in reports
-Output:
-```
-fix(reports): correct date formatting in timezone conversion
+## 主要發現
+[根據您的發現調整各部分]
 
-Use UTC timestamps consistently across report generation
+## 建議
+[根據具體情境調整]
+
+根據特定分析類型的需要調整各部分。
 ```
 
-Follow this style: type(scope): brief description, then detailed explanation.
+## 範例模式
+
+對於輸出品質取決於查看範例的技能，請提供輸入/輸出對：
+
+```markdown
+## 提交訊息格式
+
+根據以下範例生成提交訊息：
+
+**範例 1：**
+輸入：已新增使用 JWT 權杖的使用者驗證
+輸出：
+```
+feat(auth): 實作基於 JWT 的身份驗證
+
+新增登入端點和權杖驗證中介軟體
 ```
 
-Examples help Claude understand the desired style and level of detail more clearly than descriptions alone.
+**範例 2：**
+輸入：已修復報告中日期顯示不正確的錯誤
+輸出：
+```
+fix(reports): 修正時區轉換中的日期格式
+
+在報告產生中一致地使用 UTC 時間戳
+```
+
+遵循此樣式：type(scope): 簡短說明，後接詳細說明。
+```
+
+與單純的描述相比，範例可以幫助 Claude 更清楚地理解所需的樣式和詳細程度。

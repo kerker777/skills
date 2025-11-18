@@ -1,405 +1,405 @@
-# **Third-Party Notices**
+# **第三方通知**
 
-THE FOLLOWING SETS FORTH ATTRIBUTION NOTICES FOR THIRD PARTY SOFTWARE THAT MAY BE CONTAINED IN PORTIONS OF THIS PRODUCT.
+以下內容為本產品可能包含的第三方軟體的歸屬通知。
 
 ---
 
 ## **BSD 2-Clause License**
 
-The following components are licensed under BSD 2-Clause License reproduced below:
+以下組件在下文重現的 BSD 2-Clause License 下獲得許可：
 
-**imageio 2.37.0**, Copyright (c) 2014-2022, imageio developers
+**imageio 2.37.0**，版權所有 (c) 2014-2022，imageio 開發者
 
-**imageio-ffmpeg 0.6.0**, Copyright (c) 2019-2025, imageio 
+**imageio-ffmpeg 0.6.0**，版權所有 (c) 2019-2025，imageio
 
-**License Text:**
+**許可證文本：**
 
-Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+允許以原始碼和二進制形式進行重新分配和使用，無論是否進行修改，前提是滿足以下條件：
 
-1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.  
-     
-2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+1. 原始碼的重新分配必須保留上述著作權聲明、此條件清單和以下免責聲明。
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+2. 二進制形式的重新分配必須在隨分配提供的文件和／或其他材料中重現上述著作權聲明、此條件清單和以下免責聲明。
+
+本軟體由著作權人和貢獻者「按原樣」提供，任何明示或默示的保證（包括但不限於適銷性和特定目的適用性的默示保證）均被拒絕。在任何情況下，著作權人或貢獻者均不對任何直接、間接、偶發、特殊、示範性或間接損害（包括但不限於替代商品或服務的採購；使用損失、數據或利潤；或業務中斷）負責，無論該損害的原因如何，也無論在何種責任理論下，無論是合同責任、嚴格責任還是侵權責任（包括疏忽或其他原因），即使已被告知此類損害的可能性。
 
 ---
 
 ## **GNU General Public License v3.0**
 
-The following components are licensed under GNU General Public License v3.0 reproduced below:
+以下組件在下文重現的 GNU General Public License v3.0 下獲得許可：
 
-**FFmpeg 7.0.2**, Copyright (c) 2000-2024 the FFmpeg developers
+**FFmpeg 7.0.2**，版權所有 (c) 2000-2024 FFmpeg 開發者
 
-Source Code: [https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz](https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz)
+原始碼：[https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz](https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz)
 
-**License Text:**
+**許可證文本：**
 
-GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
+GNU GENERAL PUBLIC LICENSE 第 3 版，2007 年 6 月 29 日
 
-Copyright © 2007 Free Software Foundation, Inc. [https://fsf.org/](https://fsf.org/)
+版權所有 © 2007 自由軟體基金會，Inc. [https://fsf.org/](https://fsf.org/)
 
-Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.
+任何人都可以複製和分發本許可證文件的逐字副本，但不允許對其進行修改。
 
-Preamble
+前言
 
-The GNU General Public License is a free, copyleft license for software and other kinds of works.
+GNU General Public License 是針對軟體和其他類型著作的自由且 copyleft 許可證。
 
-The licenses for most software and other practical works are designed to take away your freedom to share and change the works. By contrast, the GNU General Public License is intended to guarantee your freedom to share and change all versions of a program--to make sure it remains free software for all its users. We, the Free Software Foundation, use the GNU General Public License for most of our software; it applies also to any other work released this way by its authors. You can apply it to your programs, too.
+大多數軟體和其他實用著作的許可證被設計為剝奪您共享和修改著作的自由。相比之下，GNU General Public License 旨在保障您共享和修改程式所有版本的自由——確保它對所有使用者保持自由軟體。我們自由軟體基金會對大部分軟體使用 GNU General Public License；它也適用於其作者以此方式發佈的任何其他著作。您也可以將其應用於您的程式。
 
-When we speak of free software, we are referring to freedom, not price. Our General Public Licenses are designed to make sure that you have the freedom to distribute copies of free software (and charge for them if you wish), that you receive source code or can get it if you want it, that you can change the software or use pieces of it in new free programs, and that you know you can do these things.
+當我們談到自由軟體時，我們指的是自由，而非價格。我們的 General Public License 設計目的是確保您具有分發自由軟體副本的自由（如果您願意，可以為此付費），您可以接收源代碼或有需要時能夠獲取，您可以修改軟體或在新的自由程式中使用其片段，並且您知道您可以進行這些操作。
 
-To protect your rights, we need to prevent others from denying you these rights or asking you to surrender the rights. Therefore, you have certain responsibilities if you distribute copies of the software, or if you modify it: responsibilities to respect the freedom of others.
+為了保護您的權利，我們需要防止他人拒絕您這些權利或要求您放棄權利。因此，如果您分發軟體副本或修改軟體，您將承擔某些責任：尊重他人自由的責任。
 
-For example, if you distribute copies of such a program, whether gratis or for a fee, you must pass on to the recipients the same freedoms that you received. You must make sure that they, too, receive or can get the source code. And you must show them these terms so they know their rights.
+例如，如果您分發此類程式的副本，無論是免費還是收費，您必須將您所獲得的相同自由傳遞給收件人。您必須確保他們也接收或能夠獲取源代碼。您還必須向他們展示這些條款，以便他們知道自己的權利。
 
-Developers that use the GNU GPL protect your rights with two steps: (1) assert copyright on the software, and (2) offer you this License giving you legal permission to copy, distribute and/or modify it.
+使用 GNU GPL 的開發者透過兩個步驟保護您的權利：(1) 對軟體聲明著作權，以及 (2) 向您提供本許可證，給予您複製、分發和／或修改它的法律許可。
 
-For the developers' and authors' protection, the GPL clearly explains that there is no warranty for this free software. For both users' and authors' sake, the GPL requires that modified versions be marked as changed, so that their problems will not be attributed erroneously to authors of previous versions.
+為了保護開發者和作者，GPL 明確說明本自由軟體不提供保證。為了使用者和作者著想，GPL 要求修改後的版本標記為已更改，以便其問題不會被錯誤地歸因於先前版本的作者。
 
-Some devices are designed to deny users access to install or run modified versions of the software inside them, although the manufacturer can do so. This is fundamentally incompatible with the aim of protecting users' freedom to change the software. The systematic pattern of such abuse occurs in the area of products for individuals to use, which is precisely where it is most unacceptable. Therefore, we have designed this version of the GPL to prohibit the practice for those products. If such problems arise substantially in other domains, we stand ready to extend this provision to those domains in future versions of the GPL, as needed to protect the freedom of users.
+某些設備被設計為拒絕使用者安裝或執行其中的軟體修改版本的存取權，儘管製造商可以這樣做。這與保護使用者修改軟體自由的目標根本不相容。此類濫用的系統性模式發生在個人使用的產品領域中，這正是最不可接受的地方。因此，我們設計了本版本的 GPL 來禁止那些產品的此類做法。如果此類問題在其他領域實質性出現，我們準備好在 GPL 的未來版本中視情況將此規定擴展到這些領域，以保護使用者的自由。
 
-Finally, every program is threatened constantly by software patents. States should not allow patents to restrict development and use of software on general-purpose computers, but in those that do, we wish to avoid the special danger that patents applied to a free program could make it effectively proprietary. To prevent this, the GPL assures that patents cannot be used to render the program non-free.
+最後，每個程式都受到軟體專利的持續威脅。國家不應允許專利限制通用電腦上軟體的開發和使用，但在允許的國家中，我們希望避免應用於自由程式的專利可能使其實際上成為專有軟體的特殊危險。為了防止這種情況，GPL 保證專利不能被用來使程式成為非自由軟體。
 
-The precise terms and conditions for copying, distribution and modification follow.
+以下為複製、分發和修改的精確條款和條件。
 
-TERMS AND CONDITIONS
+條款和條件
 
-0. Definitions.
+0. 定義。
 
-"This License" refers to version 3 of the GNU General Public License.
+「本許可證」指 GNU General Public License 第 3 版。
 
-"Copyright" also means copyright-like laws that apply to other kinds of works, such as semiconductor masks.
+「著作權」也意味著適用於其他類型著作（如半導體掩膜）的類似著作權法。
 
-"The Program" refers to any copyrightable work licensed under this License. Each licensee is addressed as "you". "Licensees" and "recipients" may be individuals or organizations.
+「程式」指在本許可證下獲得許可的任何可著作權的著作。每位被許可人都稱為「您」。「被許可人」和「收件人」可以是個人或組織。
 
-To "modify" a work means to copy from or adapt all or part of the work in a fashion requiring copyright permission, other than the making of an exact copy. The resulting work is called a "modified version" of the earlier work or a work "based on" the earlier work.
+「修改」著作是指複製或改編著作的全部或部分，以要求著作權許可的方式進行，除了製作精確副本。所產生的著作稱為先前著作的「修改版本」或「基於」先前著作的著作。
 
-A "covered work" means either the unmodified Program or a work based on the Program.
+「涵蓋著作」是指未修改的程式或基於程式的著作。
 
-To "propagate" a work means to do anything with it that, without permission, would make you directly or secondarily liable for infringement under applicable copyright law, except executing it on a computer or modifying a private copy. Propagation includes copying, distribution (with or without modification), making available to the public, and in some countries other activities as well.
+「傳播」著作意味著對其執行任何操作，如果沒有許可，根據適用著作權法，將使您直接或間接地對侵權負責，除了在電腦上執行它或修改私人副本。傳播包括複製、分發（無論是否修改）、向公眾提供，以及在某些國家中的其他活動。
 
-To "convey" a work means any kind of propagation that enables other parties to make or receive copies. Mere interaction with a user through a computer network, with no transfer of a copy, is not conveying.
+「傳送」著作意味著任何形式的傳播，使其他方能夠製作或接收副本。僅透過電腦網路與使用者互動，未傳輸副本，不構成傳送。
 
-An interactive user interface displays "Appropriate Legal Notices" to the extent that it includes a convenient and prominently visible feature that (1) displays an appropriate copyright notice, and (2) tells the user that there is no warranty for the work (except to the extent that warranties are provided), that licensees may convey the work under this License, and how to view a copy of this License. If the interface presents a list of user commands or options, such as a menu, a prominent item in the list meets this criterion.
+互動式使用者介面顯示「適當的法律聲明」，其程度為它包括便捷且突顯的特徵，該特徵 (1) 顯示適當的著作權聲明，以及 (2) 告知使用者該著作沒有保證（除非提供保證），被許可人可在本許可證下傳送該著作，以及如何檢視本許可證副本。如果介面呈現使用者指令或選項的清單（如菜單），清單中的突顯項目符合此條件。
 
-1. Source Code.
+1. 原始碼。
 
-The "source code" for a work means the preferred form of the work for making modifications to it. "Object code" means any non-source form of a work.
+著作的「原始碼」是指該著作用於修改的首選形式。「物件碼」是指任何非原始碼形式的著作。
 
-A "Standard Interface" means an interface that either is an official standard defined by a recognized standards body, or, in the case of interfaces specified for a particular programming language, one that is widely used among developers working in that language.
+「標準介面」是指由公認的標準機構定義的正式標準的介面，或在為特定程式設計語言指定的介面情況下，在使用該語言的開發者中廣泛使用的介面。
 
-The "System Libraries" of an executable work include anything, other than the work as a whole, that (a) is included in the normal form of packaging a Major Component, but which is not part of that Major Component, and (b) serves only to enable use of the work with that Major Component, or to implement a Standard Interface for which an implementation is available to the public in source code form. A "Major Component", in this context, means a major essential component (kernel, window system, and so on) of the specific operating system (if any) on which the executable work runs, or a compiler used to produce the work, or an object code interpreter used to run it.
+可執行著作的「系統程式庫」包括除著作整體外的任何東西，該東西 (a) 包括在主要組件的正常封裝形式中，但不是主要組件的一部分，以及 (b) 僅用於啟用著作與該主要組件的使用，或實現一種標準介面，其實現在公眾可獲得的原始碼形式中。在此背景下，「主要組件」是指可執行著作執行所在特定作業系統（如果有）、用於產生著作的編譯器或用於執行著作的物件碼解釋程式的主要基本組件（核心、視窗系統等）。
 
-The "Corresponding Source" for a work in object code form means all the source code needed to generate, install, and (for an executable work) run the object code and to modify the work, including scripts to control those activities. However, it does not include the work's System Libraries, or general-purpose tools or generally available free programs which are used unmodified in performing those activities but which are not part of the work. For example, Corresponding Source includes interface definition files associated with source files for the work, and the source code for shared libraries and dynamically linked subprograms that the work is specifically designed to require, such as by intimate data communication or control flow between those subprograms and other parts of the work.
+物件碼形式著作的「對應原始碼」是指生成、安裝和（對於可執行著作）執行物件碼並修改著作所需的所有原始碼，包括控制這些活動的指令碼。然而，它不包括著作的系統程式庫，或在執行這些活動中未修改使用但不是著作一部分的通用工具或廣泛可用的自由程式。例如，對應原始碼包括與著作源檔案關聯的介面定義檔案，以及著作特別設計要求的共享程式庫和動態連結子程式的原始碼，例如透過親密的數據通信或這些子程式與著作其他部分之間的控制流。
 
-The Corresponding Source need not include anything that users can regenerate automatically from other parts of the Corresponding Source.
+對應原始碼無需包括使用者可以從對應原始碼的其他部分自動重新產生的任何內容。
 
-The Corresponding Source for a work in source code form is that same work.
+原始碼形式著作的對應原始碼是該相同著作。
 
-2. Basic Permissions.
+2. 基本許可。
 
-All rights granted under this License are granted for the term of copyright on the Program, and are irrevocable provided the stated conditions are met. This License explicitly affirms your unlimited permission to run the unmodified Program. The output from running a covered work is covered by this License only if the output, given its content, constitutes a covered work. This License acknowledges your rights of fair use or other equivalent, as provided by copyright law.
+本許可證下授予的所有權利都是為著作權期限授予的，並在滿足所述條件的情況下不可撤銷。本許可證明確確認您執行未修改程式的無限許可。執行涵蓋著作的輸出僅在該輸出根據其內容構成涵蓋著作時才受本許可證保護。本許可證承認您的合理使用或其他等效權利，如著作權法所提供的。
 
-You may make, run and propagate covered works that you do not convey, without conditions so long as your license otherwise remains in force. You may convey covered works to others for the sole purpose of having them make modifications exclusively for you, or provide you with facilities for running those works, provided that you comply with the terms of this License in conveying all material for which you do not control copyright. Those thus making or running the covered works for you must do so exclusively on your behalf, under your direction and control, on terms that prohibit them from making any copies of your copyrighted material outside their relationship with you.
+您可以製作、執行和傳播您未傳送的涵蓋著作，只要您的許可另有規定，就不受條件限制。您可以將涵蓋著作傳送給他人，唯一目的是讓他們對您進行獨家修改，或為您提供執行這些著作的設施，前提是您符合本許可證在傳送所有您不控制著作權的材料中的條款。那些為您製作或執行涵蓋著作的人必須完全代表您執行，在您的指示和控制下，根據禁止他們在與您的關係之外製作您著作權材料副本的條款執行。
 
-Conveying under any other circumstances is permitted solely under the conditions stated below. Sublicensing is not allowed; section 10 makes it unnecessary.
+在任何其他情況下的傳送僅根據下述條件允許。不允許轉授許可；第 10 節使其不必要。
 
-3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+3. 保護使用者免受反規避法的法律權利。
 
-No covered work shall be deemed part of an effective technological measure under any applicable law fulfilling obligations under article 11 of the WIPO copyright treaty adopted on 20 December 1996, or similar laws prohibiting or restricting circumvention of such measures.
+在任何適用法律下，沒有涵蓋著作應被視為有效技術措施的一部分，該法律履行 1996 年 12 月 20 日採納的 WIPO 著作權條約第 11 條下的義務或禁止或限制此類措施規避的類似法律。
 
-When you convey a covered work, you waive any legal power to forbid circumvention of technological measures to the extent such circumvention is effected by exercising rights under this License with respect to the covered work, and you disclaim any intention to limit operation or modification of the work as a means of enforcing, against the work's users, your or third parties' legal rights to forbid circumvention of technological measures.
+當您傳送涵蓋著作時，您放棄任何禁止規避技術措施的法律權力，該技術措施的規避是透過根據本許可證對涵蓋著作行使權利而進行的，您放棄任何限制著作操作或修改的意圖，作為對著作使用者執行您或第三方禁止規避技術措施的法律權利的手段。
 
-4. Conveying Verbatim Copies.
+4. 傳送逐字副本。
 
-You may convey verbatim copies of the Program's source code as you receive it, in any medium, provided that you conspicuously and appropriately publish on each copy an appropriate copyright notice; keep intact all notices stating that this License and any non-permissive terms added in accord with section 7 apply to the code; keep intact all notices of the absence of any warranty; and give all recipients a copy of this License along with the Program.
+您可以以任何媒體傳送您所接收的程式原始碼的逐字副本，前提是您在每份副本上醒目且適當地發布適當的著作權聲明；保持完整所有聲明本許可證和任何根據第 7 節添加的非許可條款適用於代碼的通知；保持完整所有沒有任何保證的通知；並向所有收件人提供本許可證與程式的副本。
 
-You may charge any price or no price for each copy that you convey, and you may offer support or warranty protection for a fee.
+您可以對傳送的每份副本收取任何價格或不收費，並可為進行支援或保證保護收費。
 
-5. Conveying Modified Source Versions.
+5. 傳送修改的原始碼版本。
 
-You may convey a work based on the Program, or the modifications to produce it from the Program, in the form of source code under the terms of section 4, provided that you also meet all of these conditions:
+您可以在第 4 節的條款下以原始碼形式傳送基於程式的著作或對其進行修改，前提是您也滿足所有這些條件：
 
-a) The work must carry prominent notices stating that you modified it, and giving a relevant date.
+a) 該著作必須包含醒目通知，聲明您修改了它，並提供相關日期。
 
-b) The work must carry prominent notices stating that it is released under this License and any conditions added under section 7\. This requirement modifies the requirement in section 4 to "keep intact all notices".
+b) 該著作必須包含醒目通知，聲明它在本許可證和第 7 節下添加的任何條件下發佈。此要求修改第 4 節中「保持完整所有通知」的要求。
 
-c) You must license the entire work, as a whole, under this License to anyone who comes into possession of a copy. This License will therefore apply, along with any applicable section 7 additional terms, to the whole of the work, and all its parts, regardless of how they are packaged. This License gives no permission to license the work in any other way, but it does not invalidate such permission if you have separately received it.
+c) 您必須將整個著作作為一個整體在本許可證下許可給任何獲得副本的人。因此，本許可證將連同任何適用的第 7 節附加條款適用於著作的全部，以及其所有部分，無論它們的封裝方式如何。本許可證不授予以任何其他方式許可著作的許可，但如果您分別獲得了此類許可，則不會使其失效。
 
-d) If the work has interactive user interfaces, each must display Appropriate Legal Notices; however, if the Program has interactive interfaces that do not display Appropriate Legal Notices, your work need not make them do so.
+d) 如果著作具有互動式使用者介面，每個都必須顯示適當的法律聲明；然而，如果程式具有不顯示適當法律聲明的互動式介面，您的著作無需使其這樣做。
 
-A compilation of a covered work with other separate and independent works, which are not by their nature extensions of the covered work, and which are not combined with it such as to form a larger program, in or on a volume of a storage or distribution medium, is called an "aggregate" if the compilation and its resulting copyright are not used to limit the access or legal rights of the compilation's users beyond what the individual works permit. Inclusion of a covered work in an aggregate does not cause this License to apply to the other parts of the aggregate.
+涵蓋著作與其他單獨和獨立著作的編譯，其本質上不是涵蓋著作的擴展，並且未與其組合以形成較大程式，在或在存儲或分發媒體卷上，如果編譯及其產生的著作權未被用於限制編譯使用者超過單個著作允許的存取或法律權利，則稱為「聚合」。在聚合中包含涵蓋著作不會導致本許可證適用於聚合的其他部分。
 
-6. Conveying Non-Source Forms.
+6. 傳送非原始碼形式。
 
-You may convey a covered work in object code form under the terms of sections 4 and 5, provided that you also convey the machine-readable Corresponding Source under the terms of this License, in one of these ways:
+您可以在第 4 節和第 5 節的條款下以物件碼形式傳送涵蓋著作，前提是您也以本許可證規定的條款以機器可讀的對應原始碼方式傳送，方式如下：
 
-a) Convey the object code in, or embodied in, a physical product (including a physical distribution medium), accompanied by the Corresponding Source fixed on a durable physical medium customarily used for software interchange.
+a) 在或體現在物理產品（包括物理分發媒體）中傳送物件碼，伴隨固定在習慣上用於軟體交換的耐用物理媒體上的對應原始碼。
 
-b) Convey the object code in, or embodied in, a physical product (including a physical distribution medium), accompanied by a written offer, valid for at least three years and valid for as long as you offer spare parts or customer support for that product model, to give anyone who possesses the object code either (1) a copy of the Corresponding Source for all the software in the product that is covered by this License, on a durable physical medium customarily used for software interchange, for a price no more than your reasonable cost of physically performing this conveying of source, or (2) access to copy the Corresponding Source from a network server at no charge.
+b) 在或體現在物理產品（包括物理分發媒體）中傳送物件碼，伴隨有效期至少三年且有效期與您為該產品型號提供備件或客戶支援一樣長的書面提議，向任何擁有物件碼的人提供 (1) 本許可證涵蓋的產品中所有軟體的對應原始碼副本，在習慣上用於軟體交換的耐用物理媒體上，價格不超過您實際進行此原始碼傳送的合理成本，或 (2) 從網路伺服器複製對應原始碼的存取權，免費。
 
-c) Convey individual copies of the object code with a copy of the written offer to provide the Corresponding Source. This alternative is allowed only occasionally and noncommercially, and only if you received the object code with such an offer, in accord with subsection 6b.
+c) 使用對應原始碼書面提議副本傳送物件碼的個別副本。此替代方案僅在偶爾和非商業上允許，並且僅當您按照第 6b 小節以此類提議接收物件碼時。
 
-d) Convey the object code by offering access from a designated place (gratis or for a charge), and offer equivalent access to the Corresponding Source in the same way through the same place at no further charge. You need not require recipients to copy the Corresponding Source along with the object code. If the place to copy the object code is a network server, the Corresponding Source may be on a different server (operated by you or a third party) that supports equivalent copying facilities, provided you maintain clear directions next to the object code saying where to find the Corresponding Source. Regardless of what server hosts the Corresponding Source, you remain obligated to ensure that it is available for as long as needed to satisfy these requirements.
+d) 透過從指定地點提供存取權（免費或付費）傳送物件碼，並透過同一地點以相同方式提供對應原始碼的等效存取權，無需進一步收費。您無需要求收件人複製對應原始碼以及物件碼。如果複製物件碼的地點是網路伺服器，對應原始碼可能在支援等效複製設施的不同伺服器（由您或第三方操作）上，前提是您在物件碼旁邊保持清晰指示，說明在何處找到對應原始碼。無論哪個伺服器託管對應原始碼，您仍有義務確保它在滿足這些要求所需的時間內可用。
 
-e) Convey the object code using peer-to-peer transmission, provided you inform other peers where the object code and Corresponding Source of the work are being offered to the general public at no charge under subsection 6d.
+e) 使用點對點傳輸傳送物件碼，前提是您通知其他點對點該著作的物件碼和對應原始碼在何處根據第 6d 小節免費向公眾提供。
 
-A separable portion of the object code, whose source code is excluded from the Corresponding Source as a System Library, need not be included in conveying the object code work.
+物件碼的可分離部分，其原始碼作為系統程式庫從對應原始碼中排除，無需包括在傳送物件碼著作中。
 
-A "User Product" is either (1) a "consumer product", which means any tangible personal property which is normally used for personal, family, or household purposes, or (2) anything designed or sold for incorporation into a dwelling. In determining whether a product is a consumer product, doubtful cases shall be resolved in favor of coverage. For a particular product received by a particular user, "normally used" refers to a typical or common use of that class of product, regardless of the status of the particular user or of the way in which the particular user actually uses, or expects or is expected to use, the product. A product is a consumer product regardless of whether the product has substantial commercial, industrial or non-consumer uses, unless such uses represent the only significant mode of use of the product.
+「使用者產品」是 (1) 「消費者產品」，是指通常用於個人、家庭或家用目的的任何有形個人財產，或 (2) 為合併到住宅中而設計或銷售的任何東西。在確定產品是否為消費者產品時，有疑問的案例應遵循涵蓋範圍。對於特定使用者接收的特定產品，「通常使用」指該類產品的典型或常見使用，無論特定使用者的狀態或特定使用者實際使用、預期或預期使用產品的方式。無論產品是否具有實質性商業、工業或非消費者使用，除非此類使用代表該產品的唯一顯著使用模式，否則產品是消費者產品。
 
-"Installation Information" for a User Product means any methods, procedures, authorization keys, or other information required to install and execute modified versions of a covered work in that User Product from a modified version of its Corresponding Source. The information must suffice to ensure that the continued functioning of the modified object code is in no case prevented or interfered with solely because modification has been made.
+「使用者產品」的「安裝信息」是指從修改版本的對應原始碼在該使用者產品中安裝和執行涵蓋著作的修改版本所需的任何方法、程序、授權金鑰或其他信息。該信息必須足以確保修改的物件碼的持續運行在任何情況下不會因為進行修改而受到阻止或干擾。
 
-If you convey an object code work under this section in, or with, or specifically for use in, a User Product, and the conveying occurs as part of a transaction in which the right of possession and use of the User Product is transferred to the recipient in perpetuity or for a fixed term (regardless of how the transaction is characterized), the Corresponding Source conveyed under this section must be accompanied by the Installation Information. But this requirement does not apply if neither you nor any third party retains the ability to install modified object code on the User Product (for example, the work has been installed in ROM).
+如果您在本節下在、與或特別用於使用者產品中的使用者產品中傳送物件碼著作，並且傳送作為交易的一部分進行，其中使用者產品的佔有和使用權永久或有期限地轉移給收件人（無論交易如何表徵），本節下傳送的對應原始碼必須伴隨安裝信息。但如果您和任何第三方都未保留在使用者產品上安裝修改物件碼的能力（例如，著作已安裝在 ROM 中），此要求不適用。
 
-The requirement to provide Installation Information does not include a requirement to continue to provide support service, warranty, or updates for a work that has been modified or installed by the recipient, or for the User Product in which it has been modified or installed. Access to a network may be denied when the modification itself materially and adversely affects the operation of the network or violates the rules and protocols for communication across the network.
+提供安裝信息的要求不包括繼續為使用者修改或安裝的著作或已在其中修改或安裝的使用者產品提供支援服務、保證或更新的要求。當修改本身實質性和負面影響網路操作或違反網路通信規則和協議時，可能會拒絕對網路的存取。
 
-Corresponding Source conveyed, and Installation Information provided, in accord with this section must be in a format that is publicly documented (and with an implementation available to the public in source code form), and must require no special password or key for unpacking, reading or copying.
+本節下傳送的對應原始碼和提供的安裝信息必須以公開記錄的格式進行（並在原始碼形式中可供公眾獲得的實現），並且無需特殊密碼或金鑰來解包、讀取或複製。
 
-7. Additional Terms.
+7. 附加條款。
 
-"Additional permissions" are terms that supplement the terms of this License by making exceptions from one or more of its conditions. Additional permissions that are applicable to the entire Program shall be treated as though they were included in this License, to the extent that they are valid under applicable law. If additional permissions apply only to part of the Program, that part may be used separately under those permissions, but the entire Program remains governed by this License without regard to the additional permissions.
+「附加許可」是透過對本許可證的一個或多個條件進行例外來補充本許可證條款的條款。適用於整個程式的附加許可應被視為如同在本許可證中包含，其範圍應在適用法律有效。如果附加許可僅適用於程式的一部分，該部分可單獨在這些許可下使用，但整個程式仍受本許可證的管制，不管附加許可。
 
-When you convey a copy of a covered work, you may at your option remove any additional permissions from that copy, or from any part of it. (Additional permissions may be written to require their own removal in certain cases when you modify the work.) You may place additional permissions on material, added by you to a covered work, for which you have or can give appropriate copyright permission.
+當您傳送涵蓋著作副本時，您可以選擇從該副本或其任何部分中移除任何附加許可。（附加許可可能寫成要求在修改著作時在某些情況下移除自身。）您可以對添加到涵蓋著作的材料放置附加許可，對您具有或可以給予適當著作權許可的材料。
 
-Notwithstanding any other provision of this License, for material you add to a covered work, you may (if authorized by the copyright holders of that material) supplement the terms of this License with terms:
+儘管本許可證有任何其他規定，對於添加到涵蓋著作的材料，您可能（如果獲得該材料著作權人的授權）用以下條款補充本許可證的條款：
 
-a) Disclaiming warranty or limiting liability differently from the terms of sections 15 and 16 of this License; or
+a) 以不同於本許可證第 15 節和第 16 節條款的方式拒絕保證或限制責任；或
 
-b) Requiring preservation of specified reasonable legal notices or author attributions in that material or in the Appropriate Legal Notices displayed by works containing it; or
+b) 要求在該材料或包含它的著作顯示的適當法律聲明中保留指定的合理法律聲明或作者歸屬；或
 
-c) Prohibiting misrepresentation of the origin of that material, or requiring that modified versions of such material be marked in reasonable ways as different from the original version; or
+c) 禁止對該材料來源的誤表示，或要求該材料的修改版本以合理方式標記為與原始版本不同；或
 
-d) Limiting the use for publicity purposes of names of licensors or authors of the material; or
+d) 限制材料許可人或作者名稱用於宣傳目的；或
 
-e) Declining to grant rights under trademark law for use of some trade names, trademarks, or service marks; or
+e) 拒絕根據商標法授予某些商品名稱、商標或服務標記使用的權利；或
 
-f) Requiring indemnification of licensors and authors of that material by anyone who conveys the material (or modified versions of it) with contractual assumptions of liability to the recipient, for any liability that these contractual assumptions directly impose on those licensors and authors.
+f) 要求由任何傳送該材料（或修改版本）的人對該材料的許可人和作者進行賠償，承擔對收件人的合同責任，針對這些合同假設直接對這些許可人和作者造成的任何責任。
 
-All other non-permissive additional terms are considered "further restrictions" within the meaning of section 10\. If the Program as you received it, or any part of it, contains a notice stating that it is governed by this License along with a term that is a further restriction, you may remove that term. If a license document contains a further restriction but permits relicensing or conveying under this License, you may add to a covered work material governed by the terms of that license document, provided that the further restriction does not survive such relicensing or conveying.
+所有其他非許可附加條款被視為第 10 節含義內的「進一步限制」。如果您所接收的程式或其任何部分包含聲明它在本許可證下管制及進一步限制條款下管制的通知，您可以移除該條款。如果許可證文件包含進一步限制但允許在本許可證下重新許可或傳送，您可以向涵蓋著作添加受該許可證文件條款管制的材料，前提是進一步限制不會存留在此類重新許可或傳送中。
 
-If you add terms to a covered work in accord with this section, you must place, in the relevant source files, a statement of the additional terms that apply to those files, or a notice indicating where to find the applicable terms.
+如果您根據本節向涵蓋著作添加條款，您必須在相關源檔案中放置適用於那些檔案的附加條款的聲明，或指示在何處找到適用條款的通知。
 
-Additional terms, permissive or non-permissive, may be stated in the form of a separately written license, or stated as exceptions; the above requirements apply either way.
+附加條款（無論是許可還是非許可）可能以單獨書面許可證的形式陳述，或作為例外陳述；以上要求以任一方式適用。
 
-8. Termination.
+8. 終止。
 
-You may not propagate or modify a covered work except as expressly provided under this License. Any attempt otherwise to propagate or modify it is void, and will automatically terminate your rights under this License (including any patent licenses granted under the third paragraph of section 11).
+您不得傳播或修改涵蓋著作，除非本許可證明確提供的。任何其他傳播或修改的嘗試均為無效，並將自動終止您在本許可證下的權利（包括在第 11 節第三段下授予的任何專利許可）。
 
-However, if you cease all violation of this License, then your license from a particular copyright holder is reinstated (a) provisionally, unless and until the copyright holder explicitly and finally terminates your license, and (b) permanently, if the copyright holder fails to notify you of the violation by some reasonable means prior to 60 days after the cessation.
+然而，如果您停止違反本許可證的所有行為，那麼來自特定著作權人的許可將恢復 (a) 暫時地，除非著作權人明確並最終終止您的許可，以及 (b) 永久地，如果著作權人未在停止後合理時間內的 60 天前透過某種合理手段通知您違反。
 
-Moreover, your license from a particular copyright holder is reinstated permanently if the copyright holder notifies you of the violation by some reasonable means, this is the first time you have received notice of violation of this License (for any work) from that copyright holder, and you cure the violation prior to 30 days after your receipt of the notice.
+此外，來自特定著作權人的許可將永久恢復，如果著作權人透過某種合理手段通知您違反，這是您第一次收到來自該著作權人的本許可證違反通知（針對任何著作），並且您在收到通知後 30 天前治愈違反。
 
-Termination of your rights under this section does not terminate the licenses of parties who have received copies or rights from you under this License. If your rights have been terminated and not permanently reinstated, you do not qualify to receive new licenses for the same material under section 10\.
+根據本節終止您的權利不會終止從您在本許可證下已接收副本或權利的方的許可。如果您的權利已終止且未永久恢復，您無資格在第 10 節下接收相同材料的新許可。
 
-9. Acceptance Not Required for Having Copies.
+9. 接收副本不需要接受。
 
-You are not required to accept this License in order to receive or run a copy of the Program. Ancillary propagation of a covered work occurring solely as a consequence of using peer-to-peer transmission to receive a copy likewise does not require acceptance. However, nothing other than this License grants you permission to propagate or modify any covered work. These actions infringe copyright if you do not accept this License. Therefore, by modifying or propagating a covered work, you indicate your acceptance of this License to do so.
+您無需接受本許可證即可接收或執行程式副本。涵蓋著作的附帶傳播僅作為使用點對點傳輸接收副本的結果發生，同樣不需要接受。然而，除了本許可證之外，沒有任何東西授予您傳播或修改任何涵蓋著作的許可。如果您不接受本許可證，這些操作將侵犯著作權。因此，透過修改或傳播涵蓋著作，您表示接受本許可證以執行此操作。
 
-10. Automatic Licensing of Downstream Recipients.
+10. 下游收件人的自動許可。
 
-Each time you convey a covered work, the recipient automatically receives a license from the original licensors, to run, modify and propagate that work, subject to this License. You are not responsible for enforcing compliance by third parties with this License.
+每次您傳送涵蓋著作時，收件人自動從原始許可人那裡接收許可，以執行、修改和傳播該著作，受本許可證約束。您不負責強制第三方遵守本許可證。
 
-An "entity transaction" is a transaction transferring control of an organization, or substantially all assets of one, or subdividing an organization, or merging organizations. If propagation of a covered work results from an entity transaction, each party to that transaction who receives a copy of the work also receives whatever licenses to the work the party's predecessor in interest had or could give under the previous paragraph, plus a right to possession of the Corresponding Source of the work from the predecessor in interest, if the predecessor has it or can get it with reasonable efforts.
+「實體交易」是轉移組織控制、或實質上轉移其所有資產、或細分組織或合併組織的交易。如果涵蓋著作的傳播由實體交易產生，該交易的各方接收該著作副本也接收該方利益前任在先前段中擁有或可以給予的該著作的任何許可，加上從該先前任那裡擁有對應原始碼的佔有權的權利，如果先前任擁有它或可以透過合理努力獲取它。
 
-You may not impose any further restrictions on the exercise of the rights granted or affirmed under this License. For example, you may not impose a license fee, royalty, or other charge for exercise of rights granted under this License, and you may not initiate litigation (including a cross-claim or counterclaim in a lawsuit) alleging that any patent claim is infringed by making, using, selling, offering for sale, or importing the Program or any portion of it.
+您不得對根據本許可證授予或確認的權利行使施加任何進一步限制。例如，您不得對根據本許可證授予的權利行使施加許可費、版稅或其他費用，並且您不得啟動訴訟（包括訴訟中的交叉訴訟或反訴），聲稱任何專利權利透過製作、使用、銷售、提供銷售或進口程式或其任何部分而被侵犯。
 
-11. Patents.
+11. 專利。
 
-A "contributor" is a copyright holder who authorizes use under this License of the Program or a work on which the Program is based. The work thus licensed is called the contributor's "contributor version".
+「貢獻者」是授權根據本許可證使用程式或程式所基於的著作的著作權人。因此許可的著作稱為貢獻者的「貢獻者版本」。
 
-A contributor's "essential patent claims" are all patent claims owned or controlled by the contributor, whether already acquired or hereafter acquired, that would be infringed by some manner, permitted by this License, of making, using, or selling its contributor version, but do not include claims that would be infringed only as a consequence of further modification of the contributor version. For purposes of this definition, "control" includes the right to grant patent sublicenses in a manner consistent with the requirements of this License.
+貢獻者的「基本專利權利」是貢獻者擁有或控制的所有專利權利，無論已獲得或將來獲得，將由本許可證允許的某種方式的製作、使用或銷售其貢獻者版本而被侵犯，但不包括將僅因進一步修改貢獻者版本而被侵犯的權利。為了此定義，「控制」包括以符合本許可證要求的方式授予專利子許可的權利。
 
-Each contributor grants you a non-exclusive, worldwide, royalty-free patent license under the contributor's essential patent claims, to make, use, sell, offer for sale, import and otherwise run, modify and propagate the contents of its contributor version.
+每位貢獻者授予您在貢獻者的基本專利權利下的非獨佔、全球、免版稅專利許可，以製作、使用、銷售、提供銷售、進口以及以其他方式執行、修改和傳播其貢獻者版本的內容。
 
-In the following three paragraphs, a "patent license" is any express agreement or commitment, however denominated, not to enforce a patent (such as an express permission to practice a patent or covenant not to sue for patent infringement). To "grant" such a patent license to a party means to make such an agreement or commitment not to enforce a patent against the party.
+在以下三個段落中，「專利許可」是任何明確的協議或承諾，無論如何命名，不執行專利（例如明確許可實踐專利或不就專利侵權提起訴訟的契約）。向方「授予」此類專利許可意味著做出此類協議或承諾不針對方執行專利。
 
-If you convey a covered work, knowingly relying on a patent license, and the Corresponding Source of the work is not available for anyone to copy, free of charge and under the terms of this License, through a publicly available network server or other readily accessible means, then you must either (1) cause the Corresponding Source to be so available, or (2) arrange to deprive yourself of the benefit of the patent license for this particular work, or (3) arrange, in a manner consistent with the requirements of this License, to extend the patent license to downstream recipients. "Knowingly relying" means you have actual knowledge that, but for the patent license, your conveying the covered work in a country, or your recipient's use of the covered work in a country, would infringe one or more identifiable patents in that country that you have reason to believe are valid.
+如果您傳送涵蓋著作，明知依賴專利許可，並且著作的對應原始碼對任何人都不可用以複製，免費且根據本許可證的條款，透過公開可用的網路伺服器或其他容易可用的手段，那麼您必須 (1) 導致對應原始碼如此可用，或 (2) 安排剝奪自己從此特定著作的專利許可的利益，或 (3) 以符合本許可證要求的方式安排，將專利許可擴展到下游收件人。「明知依賴」意味著您具有實際知識，但對於專利許可，您在某國傳送涵蓋著作或您的收件人在某國使用涵蓋著作，將侵犯您有理由相信有效的該國中的一個或多個可辨認專利。
 
-If, pursuant to or in connection with a single transaction or arrangement, you convey, or propagate by procuring conveyance of, a covered work, and grant a patent license to some of the parties receiving the covered work authorizing them to use, propagate, modify or convey a specific copy of the covered work, then the patent license you grant is automatically extended to all recipients of the covered work and works based on it.
+如果根據或與單個交易或安排有關，您傳送或透過採購傳送的方式傳播涵蓋著作，並向接收涵蓋著作的某些方授予專利許可，授權他們使用、傳播、修改或傳送涵蓋著作的特定副本，那麼您授予的專利許可自動擴展到涵蓋著作的所有收件人和基於它的著作。
 
-A patent license is "discriminatory" if it does not include within the scope of its coverage, prohibits the exercise of, or is conditioned on the non-exercise of one or more of the rights that are specifically granted under this License. You may not convey a covered work if you are a party to an arrangement with a third party that is in the business of distributing software, under which you make payment to the third party based on the extent of your activity of conveying the work, and under which the third party grants, to any of the parties who would receive the covered work from you, a discriminatory patent license (a) in connection with copies of the covered work conveyed by you (or copies made from those copies), or (b) primarily for and in connection with specific products or compilations that contain the covered work, unless you entered into that arrangement, or that patent license was granted, prior to 28 March 2007\.
+如果專利許可不在其涵蓋範圍內包括、禁止行使或以非行使本許可證特別授予的一個或多個權利為條件，則該專利許可是「歧視性的」。如果您是與從事軟體分發業務的第三方的安排的方，該安排下您根據您傳送著作活動的程度向第三方進行付款，以及該第三方授予將接收涵蓋著作的任何方，一份歧視性專利許可 (a) 與您傳送的涵蓋著作副本（或從這些副本製作的副本）有關，或 (b) 主要為和與包含涵蓋著作的特定產品或編譯有關，除非您進入該安排，或該專利許可被授予，在 2007 年 3 月 28 日之前。
 
-Nothing in this License shall be construed as excluding or limiting any implied license or other defenses to infringement that may otherwise be available to you under applicable patent law.
+本許可證中的任何內容不應被解釋為排除或限制根據適用專利法可能對您可用的任何默示許可或其他侵權防禦。
 
-12. No Surrender of Others' Freedom.
+12. 不放棄他人的自由。
 
-If conditions are imposed on you (whether by court order, agreement or otherwise) that contradict the conditions of this License, they do not excuse you from the conditions of this License. If you cannot convey a covered work so as to satisfy simultaneously your obligations under this License and any other pertinent obligations, then as a consequence you may not convey it at all. For example, if you agree to terms that obligate you to collect a royalty for further conveying from those to whom you convey the Program, the only way you could satisfy both those terms and this License would be to refrain entirely from conveying the Program.
+如果對您施加了與本許可證條件相矛盾的條件（無論是法庭命令、協議或其他方式），它們不會免除您遵守本許可證條件的責任。如果您無法傳送涵蓋著作以同時滿足您在本許可證和任何其他相關義務下的義務，那麼因此您根本無法傳送它。例如，如果您同意條款要求您為進一步傳送向那些您傳送程式的人徵收版稅，滿足這兩個條款和本許可證的唯一方式將是完全放棄傳送程式。
 
-13. Use with the GNU Affero General Public License.
+13. 與 GNU Affero General Public License 的使用。
 
-Notwithstanding any other provision of this License, you have permission to link or combine any covered work with a work licensed under version 3 of the GNU Affero General Public License into a single combined work, and to convey the resulting work. The terms of this License will continue to apply to the part which is the covered work, but the special requirements of the GNU Affero General Public License, section 13, concerning interaction through a network will apply to the combination as such.
+儘管本許可證有任何其他規定，您有許可將任何涵蓋著作與在 GNU Affero General Public License 第 3 版下許可的著作連結或組合成單個組合著作，並傳送所產生的著作。本許可證的條款將繼續適用於涵蓋著作的部分，但 GNU Affero General Public License 第 13 節的特殊要求關於透過網路的互動將適用於組合本身。
 
-14. Revised Versions of this License.
+14. 本許可證的修訂版本。
 
-The Free Software Foundation may publish revised and/or new versions of the GNU General Public License from time to time. Such new versions will be similar in spirit to the present version, but may differ in detail to address new problems or concerns.
+自由軟體基金會可能會不時發布 GNU General Public License 的修訂版本和／或新版本。此類新版本將在精神上類似於當前版本，但在細節上可能有所不同以解決新問題或顧慮。
 
-Each version is given a distinguishing version number. If the Program specifies that a certain numbered version of the GNU General Public License "or any later version" applies to it, you have the option of following the terms and conditions either of that numbered version or of any later version published by the Free Software Foundation. If the Program does not specify a version number of the GNU General Public License, you may choose any version ever published by the Free Software Foundation.
+每個版本都有一個區別版本號。如果程式指定 GNU General Public License 的某個編號版本「或任何更新版本」適用於它，您可以選擇遵循該編號版本或自由軟體基金會發布的任何更新版本的條款和條件。如果程式未指定 GNU General Public License 的版本號，您可以選擇自由軟體基金會發布的任何版本。
 
-If the Program specifies that a proxy can decide which future versions of the GNU General Public License can be used, that proxy's public statement of acceptance of a version permanently authorizes you to choose that version for the Program.
+如果程式指定代理可以決定哪些未來版本的 GNU General Public License 可以使用，該代理對版本接受的公開聲明將永久授權您為程式選擇該版本。
 
-Later license versions may give you additional or different permissions. However, no additional obligations are imposed on any author or copyright holder as a result of your choosing to follow a later version.
+更新的許可版本可能為您提供其他或不同的許可。然而，由於您選擇遵循更新版本，不會對任何作者或著作權人施加附加義務。
 
-15. Disclaimer of Warranty.
+15. 保證聲明。
 
-THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+在適用法律允許的範圍內，程式不提供保證。除非另有書面聲明，否則著作權人和／或其他方按「現狀」提供程式，不提供任何類型的保證，無論是明示或默示，包括但不限於適銷性和特定目的適用性的默示保證。關於程式質量和性能的整個風險由您承擔。如果程式被證明有缺陷，您應承擔所有必要服務、維修或更正的成本。
 
-16. Limitation of Liability.
+16. 責任限制。
 
-IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+除非適用法律要求或書面同意，否則著作權人或任何根據上述規定修改和／或傳送程式的其他方對您在因使用或無法使用程式引起的任何損害（包括任何一般、特殊、偶發或後果性損害，包括但不限於數據損失或數據變得不準確或您或第三方遭受的損失或程式無法與任何其他程式一起運作），都不負責，即使此類持有者或其他方已被告知此類損害的可能性。
 
-17. Interpretation of Sections 15 and 16\.
+17. 第 15 和 16 節的解釋。
 
-If the disclaimer of warranty and limitation of liability provided above cannot be given local legal effect according to their terms, reviewing courts shall apply local law that most closely approximates an absolute waiver of all civil liability in connection with the Program, unless a warranty or assumption of liability accompanies a copy of the Program in return for a fee.
+如果上述保證聲明和責任限制根據其條款無法獲得當地法律效力，審查法院應應用最接近與程式有關的所有民事責任絕對放棄的當地法律，除非伴隨程式副本的保證或責任假設作為交換費用。
 
-END OF TERMS AND CONDITIONS
+條款和條件的結束
 
-How to Apply These Terms to Your New Programs
+如何將這些條款應用於您的新程式
 
-If you develop a new program, and you want it to be of the greatest possible use to the public, the best way to achieve this is to make it free software which everyone can redistribute and change under these terms.
+如果您開發了一個新程式，並且希望它對公眾最大程度地有用，最佳方式是將其製作為自由軟體，任何人都可以根據這些條款進行重新分發和更改。
 
-To do so, attach the following notices to the program. It is safest to attach them to the start of each source file to most effectively state the exclusion of warranty; and each file should have at least the "copyright" line and a pointer to where the full notice is found.
+要這樣做，請在程式中附加以下通知。將它們附加到每個源檔案的開始處是最安全的，以最有效地聲明保證排除；每個檔案應至少有「著作權」行和指向完整通知位置的指標。
 
-\<one line to give the program's name and a brief idea of what it does.\>   
-Copyright (C) \<year\>  \<name of author\>
+\<一行給出程式的名稱和簡要說明其功能的一句話\>
+Copyright (C) \<年份\>  \<作者名稱\>
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+本程式是自由軟體：您可以根據自由軟體基金會發布的 GNU General Public License 的條款重新分發它和／或修改它，可以是許可版本 3 或（在您的選擇下）任何更新版本。
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+本程式是在希望有用但不提供任何保證的情況下分發的；甚至不包括適銷性或特定目的適用性的默示保證。有關更多詳細資訊，請參閱 GNU General Public License。
 
-You should have received a copy of the GNU General Public License along with this program. If not, see [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/).
+您應該與此程式一起收到 GNU General Public License 副本。如果未收到，請參閱 [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/)。
 
-Also add information on how to contact you by electronic and paper mail.
+還添加有關如何透過電子和紙張郵件與您聯繫的信息。
 
-If the program does terminal interaction, make it output a short notice like this when it starts in an interactive mode:
+如果程式進行終端互動，使其在以互動模式啟動時輸出簡短通知，如下所示：
 
-\<program\> Copyright (C) \<year\> \<name of author\>  
-This program comes with ABSOLUTELY NO WARRANTY; for details type 'show w'. This is free software, and you are welcome to redistribute it under certain conditions; type 'show c' for details.
+\<程式\> Copyright (C) \<年份\> \<作者名稱\>
+本程式完全不提供保證；詳細信息請輸入「show w」。這是自由軟體，您可以在某些條件下重新分發它；詳細信息請輸入「show c」。
 
-The hypothetical commands 'show w' and 'show c' should show the appropriate parts of the General Public License. Of course, your program's commands might be different; for a GUI interface, you would use an "about box".
+假設命令「show w」和「show c」應顯示 General Public License 的適當部分。當然，您程式的命令可能不同；對於 GUI 介面，您可以使用「about box」。
 
-You should also get your employer (if you work as a programmer) or school, if any, to sign a "copyright disclaimer" for the program, if necessary. For more information on this, and how to apply and follow the GNU GPL, see [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/).
+您還應該讓您的雇主（如果您作為程式設計師工作）或學校（如果有）為程式簽署「著作權聲明」，如有必要。有關此內容以及如何應用和遵循 GNU GPL 的更多信息，請參閱 [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/)。
 
-The GNU General Public License does not permit incorporating your program into proprietary programs. If your program is a subroutine library, you may consider it more useful to permit linking proprietary applications with the library. If this is what you want to do, use the GNU Lesser General Public License instead of this License. But first, please read [https://www.gnu.org/licenses/why-not-lgpl.html](https://www.gnu.org/licenses/why-not-lgpl.html).
+GNU General Public License 不允許將您的程式合併到專有程式中。如果您的程式是子程式庫，您可能會認為允許將專有應用程式與庫連結更有用。如果這就是您想要執行的操作，請使用 GNU Lesser General Public License，而不是本許可證。但首先，請閱讀 [https://www.gnu.org/licenses/why-not-lgpl.html](https://www.gnu.org/licenses/why-not-lgpl.html)。
 
 ---
 
 ## **MIT-CMU License (HPND)**
 
-The following components are licensed under MIT-CMU License (HPND) reproduced below:
+以下組件在下文重現的 MIT-CMU License (HPND) 下獲得許可：
 
-**Pillow 11.3.0**, Copyright © 1997-2011 by Secret Labs AB, Copyright © 1995-2011 by Fredrik Lundh and contributors, Copyright © 2010 by Jeffrey A. Clark and contributors
+**Pillow 11.3.0**，版權所有 © 1997-2011 Secret Labs AB，版權所有 © 1995-2011 Fredrik Lundh 和貢獻者，版權所有 © 2010 Jeffrey A. Clark 和貢獻者
 
-**License Text:**
+**許可證文本：**
 
-By obtaining, using, and/or copying this software and/or its associated documentation, you agree that you have read, understood, and will comply with the following terms and conditions:
+透過獲得、使用和／或複製此軟體和／或其相關文檔，您同意已閱讀、理解並將遵守以下條款和條件：
 
-Permission to use, copy, modify and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appears in all copies, and that both that copyright notice and this permission notice appear in supporting documentation, and that the name of Secret Labs AB or the author not be used in advertising or publicity pertaining to distribution of the software without specific, written prior permission.
+特此授予使用、複製、修改和分發本軟體及其文檔的許可，供任何目的使用，無需付費，前提是上述著作權聲明出現在所有副本中，該著作權聲明和本許可通知都出現在支援文檔中，並且 Secret Labs AB 或作者的名稱未在與軟體分發相關的廣告或宣傳中使用，除非事先獲得具體的書面許可。
 
-SECRET LABS AB AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL SECRET LABS AB OR THE AUTHOR BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+Secret Labs AB 和作者對本軟體放棄所有保證，包括所有默示的商品性和適用性保證。在任何情況下，Secret Labs AB 或作者均不對任何特殊、間接或後果性損害或因使用或性能損失、數據或利潤而導致的任何損害（無論是由於合同行為、疏忽或其他侵權行為引起，與本軟體的使用或性能有關）負責。
 
 ---
 
 ## **SIL Open Font License v1.1**
 
-The following fonts are licensed under SIL Open Font License v1.1 reproduced below:
+以下字體在下文重現的 SIL Open Font License v1.1 下獲得許可：
 
-**Arsenal SC**, Copyright 2012 The Arsenal Project Authors ([andrij.design@gmail.com](mailto:andrij.design@gmail.com))
+**Arsenal SC**，版權所有 2012 The Arsenal Project Authors ([andrij.design@gmail.com](mailto:andrij.design@gmail.com))
 
-**Big Shoulders**, Copyright 2019 The Big Shoulders Project Authors ([https://github.com/xotypeco/big\_shoulders](https://github.com/xotypeco/big_shoulders))
+**Big Shoulders**，版權所有 2019 The Big Shoulders Project Authors ([https://github.com/xotypeco/big\_shoulders](https://github.com/xotypeco/big_shoulders))
 
-**Boldonse**, Copyright 2024 The Boldonse Project Authors ([https://github.com/googlefonts/boldonse](https://github.com/googlefonts/boldonse))
+**Boldonse**，版權所有 2024 The Boldonse Project Authors ([https://github.com/googlefonts/boldonse](https://github.com/googlefonts/boldonse))
 
-**Bricolage Grotesque**, Copyright 2022 The Bricolage Grotesque Project Authors ([https://github.com/ateliertriay/bricolage](https://github.com/ateliertriay/bricolage))
+**Bricolage Grotesque**，版權所有 2022 The Bricolage Grotesque Project Authors ([https://github.com/ateliertriay/bricolage](https://github.com/ateliertriay/bricolage))
 
-**Crimson Pro**, Copyright 2018 The Crimson Pro Project Authors ([https://github.com/Fonthausen/CrimsonPro](https://github.com/Fonthausen/CrimsonPro))
+**Crimson Pro**，版權所有 2018 The Crimson Pro Project Authors ([https://github.com/Fonthausen/CrimsonPro](https://github.com/Fonthausen/CrimsonPro))
 
-**DM Mono**, Copyright 2020 The DM Mono Project Authors ([https://www.github.com/googlefonts/dm-mono](https://www.github.com/googlefonts/dm-mono))
+**DM Mono**，版權所有 2020 The DM Mono Project Authors ([https://www.github.com/googlefonts/dm-mono](https://www.github.com/googlefonts/dm-mono))
 
-**Erica One**, Copyright (c) 2011 by LatinoType Limitada ([luciano@latinotype.com](mailto:luciano@latinotype.com)), with Reserved Font Name "Erica One"
+**Erica One**，版權所有 (c) 2011 by LatinoType Limitada ([luciano@latinotype.com](mailto:luciano@latinotype.com))，保留字體名稱「Erica One」
 
-**Geist Mono**, Copyright 2024 The Geist Project Authors ([https://github.com/vercel/geist-font.git](https://github.com/vercel/geist-font.git))
+**Geist Mono**，版權所有 2024 The Geist Project Authors ([https://github.com/vercel/geist-font.git](https://github.com/vercel/geist-font.git))
 
-**Gloock**, Copyright 2022 The Gloock Project Authors ([https://github.com/duartp/gloock](https://github.com/duartp/gloock))
+**Gloock**，版權所有 2022 The Gloock Project Authors ([https://github.com/duartp/gloock](https://github.com/duartp/gloock))
 
-**IBM Plex Mono**, Copyright © 2017 IBM Corp., with Reserved Font Name "Plex"
+**IBM Plex Mono**，版權所有 © 2017 IBM Corp.，保留字體名稱「Plex」
 
-**Instrument Sans**, Copyright 2022 The Instrument Sans Project Authors ([https://github.com/Instrument/instrument-sans](https://github.com/Instrument/instrument-sans))
+**Instrument Sans**，版權所有 2022 The Instrument Sans Project Authors ([https://github.com/Instrument/instrument-sans](https://github.com/Instrument/instrument-sans))
 
-**Italiana**, Copyright (c) 2011, Santiago Orozco ([hi@typemade.mx](mailto:hi@typemade.mx)), with Reserved Font Name "Italiana"
+**Italiana**，版權所有 (c) 2011，Santiago Orozco ([hi@typemade.mx](mailto:hi@typemade.mx))，保留字體名稱「Italiana」
 
-**JetBrains Mono**, Copyright 2020 The JetBrains Mono Project Authors ([https://github.com/JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono))
+**JetBrains Mono**，版權所有 2020 The JetBrains Mono Project Authors ([https://github.com/JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono))
 
-**Jura**, Copyright 2019 The Jura Project Authors ([https://github.com/ossobuffo/jura](https://github.com/ossobuffo/jura))
+**Jura**，版權所有 2019 The Jura Project Authors ([https://github.com/ossobuffo/jura](https://github.com/ossobuffo/jura))
 
-**Libre Baskerville**, Copyright 2012 The Libre Baskerville Project Authors ([https://github.com/impallari/Libre-Baskerville](https://github.com/impallari/Libre-Baskerville)), with Reserved Font Name "Libre Baskerville"
+**Libre Baskerville**，版權所有 2012 The Libre Baskerville Project Authors ([https://github.com/impallari/Libre-Baskerville](https://github.com/impallari/Libre-Baskerville))，保留字體名稱「Libre Baskerville」
 
-**Lora**, Copyright 2011 The Lora Project Authors ([https://github.com/cyrealtype/Lora-Cyrillic](https://github.com/cyrealtype/Lora-Cyrillic)), with Reserved Font Name "Lora"
+**Lora**，版權所有 2011 The Lora Project Authors ([https://github.com/cyrealtype/Lora-Cyrillic](https://github.com/cyrealtype/Lora-Cyrillic))，保留字體名稱「Lora」
 
-**National Park**, Copyright 2025 The National Park Project Authors ([https://github.com/benhoepner/National-Park](https://github.com/benhoepner/National-Park))
+**National Park**，版權所有 2025 The National Park Project Authors ([https://github.com/benhoepner/National-Park](https://github.com/benhoepner/National-Park))
 
-**Nothing You Could Do**, Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+**Nothing You Could Do**，版權所有 (c) 2010，Kimberly Geswein (kimberlygeswein.com)
 
-**Outfit**, Copyright 2021 The Outfit Project Authors ([https://github.com/Outfitio/Outfit-Fonts](https://github.com/Outfitio/Outfit-Fonts))
+**Outfit**，版權所有 2021 The Outfit Project Authors ([https://github.com/Outfitio/Outfit-Fonts](https://github.com/Outfitio/Outfit-Fonts))
 
-**Pixelify Sans**, Copyright 2021 The Pixelify Sans Project Authors ([https://github.com/eifetx/Pixelify-Sans](https://github.com/eifetx/Pixelify-Sans))
+**Pixelify Sans**，版權所有 2021 The Pixelify Sans Project Authors ([https://github.com/eifetx/Pixelify-Sans](https://github.com/eifetx/Pixelify-Sans))
 
-**Poiret One**, Copyright (c) 2011, Denis Masharov ([denis.masharov@gmail.com](mailto:denis.masharov@gmail.com))
+**Poiret One**，版權所有 (c) 2011，Denis Masharov ([denis.masharov@gmail.com](mailto:denis.masharov@gmail.com))
 
-**Red Hat Mono**, Copyright 2024 The Red Hat Project Authors ([https://github.com/RedHatOfficial/RedHatFont](https://github.com/RedHatOfficial/RedHatFont))
+**Red Hat Mono**，版權所有 2024 The Red Hat Project Authors ([https://github.com/RedHatOfficial/RedHatFont](https://github.com/RedHatOfficial/RedHatFont))
 
-**Silkscreen**, Copyright 2001 The Silkscreen Project Authors ([https://github.com/googlefonts/silkscreen](https://github.com/googlefonts/silkscreen))
+**Silkscreen**，版權所有 2001 The Silkscreen Project Authors ([https://github.com/googlefonts/silkscreen](https://github.com/googlefonts/silkscreen))
 
-**Smooch Sans**, Copyright 2016 The Smooch Sans Project Authors ([https://github.com/googlefonts/smooch-sans](https://github.com/googlefonts/smooch-sans))
+**Smooch Sans**，版權所有 2016 The Smooch Sans Project Authors ([https://github.com/googlefonts/smooch-sans](https://github.com/googlefonts/smooch-sans))
 
-**Tektur**, Copyright 2023 The Tektur Project Authors ([https://www.github.com/hyvyys/Tektur](https://www.github.com/hyvyys/Tektur))
+**Tektur**，版權所有 2023 The Tektur Project Authors ([https://www.github.com/hyvyys/Tektur](https://www.github.com/hyvyys/Tektur))
 
-**Work Sans**, Copyright 2019 The Work Sans Project Authors ([https://github.com/weiweihuanghuang/Work-Sans](https://github.com/weiweihuanghuang/Work-Sans))
+**Work Sans**，版權所有 2019 The Work Sans Project Authors ([https://github.com/weiweihuanghuang/Work-Sans](https://github.com/weiweihuanghuang/Work-Sans))
 
-**Young Serif**, Copyright 2023 The Young Serif Project Authors ([https://github.com/noirblancrouge/YoungSerif](https://github.com/noirblancrouge/YoungSerif))
+**Young Serif**，版權所有 2023 The Young Serif Project Authors ([https://github.com/noirblancrouge/YoungSerif](https://github.com/noirblancrouge/YoungSerif))
 
-**License Text:**
+**許可證文本：**
 
 ---
 
-## **SIL OPEN FONT LICENSE Version 1.1 \- 26 February 2007**
+## **SIL 開放字體許可證 第 1.1 版 \- 2007 年 2 月 26 日**
 
-PREAMBLE
+前言
 
-The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+開放字體許可證 (OFL) 的目標是刺激全球協作字體項目的開發，支持學術和語言社區的字體創作努力，並提供一個自由和開放的框架，讓字體可以與他人共享和改進。
 
-The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+OFL 允許所許可的字體被自由使用、研究、修改和重新分發，只要它們不被自行銷售。字體（包括任何衍生著作）可與任何軟體捆綁、嵌入、重新分發和／或銷售，前提是衍生著作不使用任何保留名稱。然而，字體和衍生著作不能在任何其他類型的許可證下發佈。字體保持在本許可證下的要求不適用於使用字體或其衍生著作建立的任何文檔。
 
-DEFINITIONS
+定義
 
-"Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+「字體軟體」指由版權持有人根據本許可證發佈並清楚標記為此類的檔案集合。這可能包括源檔案、構建指令碼和文檔。
 
-"Reserved Font Name" refers to any names specified as such after the copyright statement(s).
+「保留字體名稱」指在版權聲明後指定為此類的任何名稱。
 
-"Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+「原始版本」指版權持有人分發的字體軟體組件的集合。
 
-"Modified Version" refers to any derivative made by adding to, deleting, or substituting \-- in part or in whole \-- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+「修改版本」指透過添加、刪除或替換原始版本的任何組件（全部或部分）、更改格式或將字體軟體移植到新環境而製作的任何衍生著作。
 
-"Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+「作者」指對字體軟體做出貢獻的任何設計師、工程師、程式設計師、技術作家或其他人。
 
-PERMISSION & CONDITIONS
+許可和條件
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+特此授予任何獲得字體軟體副本的人免費使用、研究、複製、合併、嵌入、修改、重新分發和銷售字體軟體的修改和未修改副本的許可，但須符合以下條件：
 
-1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.  
-     
-2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.  
-     
-3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.  
-     
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.  
-     
-5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+1) 字體軟體的原始版本或修改版本中的任何部分都不可自行銷售。
 
-TERMINATION
+2) 字體軟體的原始版本或修改版本可與任何軟體捆綁、重新分發和／或銷售，前提是每份副本包含上述著作權聲明和本許可證。這些可以包含為獨立文本檔案、人類可讀的標題或文本或二進制檔案中適當的機器可讀元數據欄位，只要這些欄位可由使用者輕鬆檢視。
 
-This license becomes null and void if any of the above conditions are not met.
+3) 字體軟體的修改版本不得使用保留字體名稱，除非相應的版權持有人授予明確的書面許可。此限制僅適用於向使用者呈現的主要字體名稱。
 
-DISCLAIMER
+4) 字體軟體的版權持有人或作者的名稱不得用於宣傳、支持或廣告任何修改版本，除非確認版權持有人和作者的貢獻或獲得其明確的書面許可。
 
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.  
+5) 字體軟體（修改或未修改、全部或部分）必須完全在本許可證下分發，不得在任何其他許可證下分發。字體保持在本許可證下的要求不適用於使用字體軟體建立的任何文檔。
+
+終止
+
+如果不滿足上述任何條件，本許可證將成為無效。
+
+免責聲明
+
+字體軟體按「現狀」提供，不提供任何類型的保證，無論是明示或默示，包括但不限於任何商品性、特定目的適用性和版權、專利、商標或其他權利的不侵犯的保證。在任何情況下，版權持有人都不對任何申索、損害或其他責任（包括任何一般、特殊、間接、偶發或後果性損害，無論是由合同、侵權或其他原因引起，或源於或與字體軟體的使用或無法使用或字體軟體中的其他交易有關）負責。  

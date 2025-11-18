@@ -1,122 +1,122 @@
 ---
 name: mcp-builder
-description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
+description: 建立高品質 MCP (Model Context Protocol) 伺服器的指南，使 LLM 能夠透過精心設計的工具與外部服務互動。在建立 MCP 伺服器以整合外部 API 或服務時使用，可以使用 Python (FastMCP) 或 Node/TypeScript (MCP SDK)。
 license: Complete terms in LICENSE.txt
 ---
 
-# MCP Server Development Guide
+# MCP 伺服器開發指南
 
-## Overview
+## 概述
 
-Create MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.
-
----
-
-# Process
-
-## 🚀 High-Level Workflow
-
-Creating a high-quality MCP server involves four main phases:
-
-### Phase 1: Deep Research and Planning
-
-#### 1.1 Understand Modern MCP Design
-
-**API Coverage vs. Workflow Tools:**
-Balance comprehensive API endpoint coverage with specialized workflow tools. Workflow tools can be more convenient for specific tasks, while comprehensive coverage gives agents flexibility to compose operations. Performance varies by client—some clients benefit from code execution that combines basic tools, while others work better with higher-level workflows. When uncertain, prioritize comprehensive API coverage.
-
-**Tool Naming and Discoverability:**
-Clear, descriptive tool names help agents find the right tools quickly. Use consistent prefixes (e.g., `github_create_issue`, `github_list_repos`) and action-oriented naming.
-
-**Context Management:**
-Agents benefit from concise tool descriptions and the ability to filter/paginate results. Design tools that return focused, relevant data. Some clients support code execution which can help agents filter and process data efficiently.
-
-**Actionable Error Messages:**
-Error messages should guide agents toward solutions with specific suggestions and next steps.
-
-#### 1.2 Study MCP Protocol Documentation
-
-**Navigate the MCP specification:**
-
-Start with the sitemap to find relevant pages: `https://modelcontextprotocol.io/sitemap.xml`
-
-Then fetch specific pages with `.md` suffix for markdown format (e.g., `https://modelcontextprotocol.io/specification/draft.md`).
-
-Key pages to review:
-- Specification overview and architecture
-- Transport mechanisms (streamable HTTP, stdio)
-- Tool, resource, and prompt definitions
-
-#### 1.3 Study Framework Documentation
-
-**Recommended stack:**
-- **Language**: TypeScript (high-quality SDK support and good compatibility in many execution environments e.g. MCPB. Plus AI models are good at generating TypeScript code, benefiting from its broad usage, static typing and good linting tools)
-- **Transport**: Streamable HTTP for remote servers, using stateless JSON (simpler to scale and maintain, as opposed to stateful sessions and streaming responses). stdio for local servers.
-
-**Load framework documentation:**
-
-- **MCP Best Practices**: [📋 View Best Practices](./reference/mcp_best_practices.md) - Core guidelines
-
-**For TypeScript (recommended):**
-- **TypeScript SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`
-- [⚡ TypeScript Guide](./reference/node_mcp_server.md) - TypeScript patterns and examples
-
-**For Python:**
-- **Python SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- [🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
-
-#### 1.4 Plan Your Implementation
-
-**Understand the API:**
-Review the service's API documentation to identify key endpoints, authentication requirements, and data models. Use web search and WebFetch as needed.
-
-**Tool Selection:**
-Prioritize comprehensive API coverage. List endpoints to implement, starting with the most common operations.
+建立 MCP (Model Context Protocol) 伺服器，使 LLM 能夠透過精心設計的工具與外部服務互動。MCP 伺服器的品質取決於它能夠多好地幫助 LLM 完成真實任務。
 
 ---
 
-### Phase 2: Implementation
+# 流程
 
-#### 2.1 Set Up Project Structure
+## 🚀 高階工作流程
 
-See language-specific guides for project setup:
-- [⚡ TypeScript Guide](./reference/node_mcp_server.md) - Project structure, package.json, tsconfig.json
-- [🐍 Python Guide](./reference/python_mcp_server.md) - Module organization, dependencies
+建立高品質的 MCP 伺服器涉及四個主要階段：
 
-#### 2.2 Implement Core Infrastructure
+### 階段 1：深度研究與規劃
 
-Create shared utilities:
-- API client with authentication
-- Error handling helpers
-- Response formatting (JSON/Markdown)
-- Pagination support
+#### 1.1 理解現代 MCP 設計
 
-#### 2.3 Implement Tools
+**API 涵蓋範圍與工作流程工具：**
+在全面的 API 端點涵蓋範圍與專門工作流程工具之間取得平衡。工作流程工具可能對特定任務更便利，而全面涵蓋則給予 agent 更大的靈活性來組合操作。效能因用戶端而異——某些用戶端受益於結合基本工具的代碼執行，而其他用戶端則更適合高階工作流程。若有疑慮，應優先考慮全面的 API 涵蓋範圍。
 
-For each tool:
+**工具命名與可發現性：**
+清楚、具描述性的工具名稱幫助 agent 快速找到正確的工具。使用一致的前綴（例如 `github_create_issue`、`github_list_repos`）與行動導向的命名方式。
 
-**Input Schema:**
-- Use Zod (TypeScript) or Pydantic (Python)
-- Include constraints and clear descriptions
-- Add examples in field descriptions
+**內容管理：**
+Agent 受益於簡潔的工具描述與篩選/分頁結果的能力。設計能回傳集中、相關資料的工具。某些用戶端支援代碼執行，可協助 agent 有效地篩選與處理資料。
 
-**Output Schema:**
-- Define `outputSchema` where possible for structured data
-- Use `structuredContent` in tool responses (TypeScript SDK feature)
-- Helps clients understand and process tool outputs
+**可操作的錯誤訊息：**
+錯誤訊息應指導 agent 朝解決方案邁進，並提供具體建議與後續步驟。
 
-**Tool Description:**
-- Concise summary of functionality
-- Parameter descriptions
-- Return type schema
+#### 1.2 研究 MCP 協議文件
 
-**Implementation:**
-- Async/await for I/O operations
-- Proper error handling with actionable messages
-- Support pagination where applicable
-- Return both text content and structured data when using modern SDKs
+**導覽 MCP 規格：**
 
-**Annotations:**
+首先查看網站地圖以尋找相關頁面：`https://modelcontextprotocol.io/sitemap.xml`
+
+然後使用 `.md` 後綴取得特定頁面以取得 Markdown 格式（例如 `https://modelcontextprotocol.io/specification/draft.md`）。
+
+要審查的關鍵頁面：
+- 規格概述與架構
+- 傳輸機制（可流化 HTTP、stdio）
+- 工具、資源與提示定義
+
+#### 1.3 研究框架文件
+
+**建議堆疊：**
+- **語言**：TypeScript（高品質的 SDK 支援與在許多執行環境中的良好相容性，例如 MCPB。加上 AI 模型善於生成 TypeScript 代碼，得益於其廣泛的使用、靜態類型與優秀的 linting 工具）
+- **傳輸**：遠端伺服器使用可流化 HTTP，採用無狀態 JSON（相比有狀態工作階段與流化回應更易於擴展與維護）。本地伺服器使用 stdio。
+
+**載入框架文件：**
+
+- **MCP 最佳實踐**：[📋 查看最佳實踐](./reference/mcp_best_practices.md) - 核心指南
+
+**針對 TypeScript（推薦）：**
+- **TypeScript SDK**：使用 WebFetch 載入 `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`
+- [⚡ TypeScript 指南](./reference/node_mcp_server.md) - TypeScript 模式與範例
+
+**針對 Python：**
+- **Python SDK**：使用 WebFetch 載入 `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
+- [🐍 Python 指南](./reference/python_mcp_server.md) - Python 模式與範例
+
+#### 1.4 規劃您的實現
+
+**理解 API：**
+檢查服務的 API 文件以識別關鍵端點、身份驗證需求與資料模型。視需要使用網路搜尋與 WebFetch。
+
+**工具選擇：**
+優先考慮全面的 API 涵蓋範圍。列出要實現的端點，從最常見的操作開始。
+
+---
+
+### 階段 2：實現
+
+#### 2.1 建立專案結構
+
+查看語言特定指南以了解專案設置：
+- [⚡ TypeScript 指南](./reference/node_mcp_server.md) - 專案結構、package.json、tsconfig.json
+- [🐍 Python 指南](./reference/python_mcp_server.md) - 模組組織、依賴項
+
+#### 2.2 實現核心基礎設施
+
+建立共享公用程式：
+- 具有身份驗證的 API 用戶端
+- 錯誤處理協助程式
+- 回應格式設定（JSON/Markdown）
+- 分頁支援
+
+#### 2.3 實現工具
+
+針對每個工具：
+
+**輸入結構：**
+- 使用 Zod (TypeScript) 或 Pydantic (Python)
+- 包含限制與清楚的描述
+- 在欄位描述中新增範例
+
+**輸出結構：**
+- 儘可能為結構化資料定義 `outputSchema`
+- 在工具回應中使用 `structuredContent`（TypeScript SDK 功能）
+- 協助用戶端理解與處理工具輸出
+
+**工具描述：**
+- 功能的簡潔摘要
+- 參數描述
+- 回傳類型結構
+
+**實現：**
+- I/O 操作使用 async/await
+- 具有可操作訊息的適當錯誤處理
+- 在適用的情況下支援分頁
+- 使用現代 SDK 時回傳文字內容與結構化資料
+
+**註解：**
 - `readOnlyHint`: true/false
 - `destructiveHint`: true/false
 - `idempotentHint`: true/false
@@ -124,62 +124,62 @@ For each tool:
 
 ---
 
-### Phase 3: Review and Test
+### 階段 3：審查與測試
 
-#### 3.1 Code Quality
+#### 3.1 代碼品質
 
-Review for:
-- No duplicated code (DRY principle)
-- Consistent error handling
-- Full type coverage
-- Clear tool descriptions
+審查以下內容：
+- 無重複代碼（DRY 原則）
+- 一致的錯誤處理
+- 完整的類型涵蓋
+- 清楚的工具描述
 
-#### 3.2 Build and Test
+#### 3.2 建置與測試
 
-**TypeScript:**
-- Run `npm run build` to verify compilation
-- Test with MCP Inspector: `npx @modelcontextprotocol/inspector`
+**TypeScript：**
+- 執行 `npm run build` 以驗證編譯
+- 使用 MCP Inspector 進行測試：`npx @modelcontextprotocol/inspector`
 
-**Python:**
-- Verify syntax: `python -m py_compile your_server.py`
-- Test with MCP Inspector
+**Python：**
+- 驗證語法：`python -m py_compile your_server.py`
+- 使用 MCP Inspector 進行測試
 
-See language-specific guides for detailed testing approaches and quality checklists.
+查看語言特定指南以了解詳細測試方法與品質檢查清單。
 
 ---
 
-### Phase 4: Create Evaluations
+### 階段 4：建立評估
 
-After implementing your MCP server, create comprehensive evaluations to test its effectiveness.
+在實現 MCP 伺服器後，建立全面的評估來測試其效能。
 
-**Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
+**載入 [✅ 評估指南](./reference/evaluation.md) 以取得完整評估指南。**
 
-#### 4.1 Understand Evaluation Purpose
+#### 4.1 理解評估目標
 
-Use evaluations to test whether LLMs can effectively use your MCP server to answer realistic, complex questions.
+使用評估來測試 LLM 是否能夠有效使用您的 MCP 伺服器回答真實、複雜的問題。
 
-#### 4.2 Create 10 Evaluation Questions
+#### 4.2 建立 10 個評估問題
 
-To create effective evaluations, follow the process outlined in the evaluation guide:
+為建立有效評估，遵循評估指南中概述的流程：
 
-1. **Tool Inspection**: List available tools and understand their capabilities
-2. **Content Exploration**: Use READ-ONLY operations to explore available data
-3. **Question Generation**: Create 10 complex, realistic questions
-4. **Answer Verification**: Solve each question yourself to verify answers
+1. **工具檢查**：列出可用工具並理解其功能
+2. **內容探索**：使用唯讀操作探索可用資料
+3. **問題生成**：建立 10 個複雜、逼真的問題
+4. **答案驗證**：自行解決每個問題以驗證答案
 
-#### 4.3 Evaluation Requirements
+#### 4.3 評估要求
 
-Ensure each question is:
-- **Independent**: Not dependent on other questions
-- **Read-only**: Only non-destructive operations required
-- **Complex**: Requiring multiple tool calls and deep exploration
-- **Realistic**: Based on real use cases humans would care about
-- **Verifiable**: Single, clear answer that can be verified by string comparison
-- **Stable**: Answer won't change over time
+確保每個問題：
+- **獨立**：不依賴其他問題
+- **唯讀**：僅需要非破壞性操作
+- **複雜**：需要多個工具呼叫與深入探索
+- **逼真**：基於人們會在乎的真實使用情況
+- **可驗證**：可透過字串比較驗證的單一、清楚答案
+- **穩定**：答案不會隨時間改變
 
-#### 4.4 Output Format
+#### 4.4 輸出格式
 
-Create an XML file with this structure:
+使用此結構建立 XML 檔案：
 
 ```xml
 <evaluation>
@@ -193,44 +193,44 @@ Create an XML file with this structure:
 
 ---
 
-# Reference Files
+# 參考文件
 
-## 📚 Documentation Library
+## 📚 文件庫
 
-Load these resources as needed during development:
+在開發期間根據需要載入這些資源：
 
-### Core MCP Documentation (Load First)
-- **MCP Protocol**: Start with sitemap at `https://modelcontextprotocol.io/sitemap.xml`, then fetch specific pages with `.md` suffix
-- [📋 MCP Best Practices](./reference/mcp_best_practices.md) - Universal MCP guidelines including:
-  - Server and tool naming conventions
-  - Response format guidelines (JSON vs Markdown)
-  - Pagination best practices
-  - Transport selection (streamable HTTP vs stdio)
-  - Security and error handling standards
+### 核心 MCP 文件（優先載入）
+- **MCP 協議**：從 `https://modelcontextprotocol.io/sitemap.xml` 的網站地圖開始，然後用 `.md` 後綴取得特定頁面
+- [📋 MCP 最佳實踐](./reference/mcp_best_practices.md) - 通用 MCP 指南，包含：
+  - 伺服器與工具命名慣例
+  - 回應格式指南（JSON vs Markdown）
+  - 分頁最佳實踐
+  - 傳輸選擇（可流化 HTTP vs stdio）
+  - 安全性與錯誤處理標準
 
-### SDK Documentation (Load During Phase 1/2)
-- **Python SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- **TypeScript SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`
+### SDK 文件（階段 1/2 期間載入）
+- **Python SDK**：從 `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md` 取得
+- **TypeScript SDK**：從 `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md` 取得
 
-### Language-Specific Implementation Guides (Load During Phase 2)
-- [🐍 Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:
-  - Server initialization patterns
-  - Pydantic model examples
-  - Tool registration with `@mcp.tool`
-  - Complete working examples
-  - Quality checklist
+### 語言特定實現指南（階段 2 期間載入）
+- [🐍 Python 實現指南](./reference/python_mcp_server.md) - 完整的 Python/FastMCP 指南，包含：
+  - 伺服器初始化模式
+  - Pydantic 模型範例
+  - 使用 `@mcp.tool` 進行工具註冊
+  - 完整工作範例
+  - 品質檢查清單
 
-- [⚡ TypeScript Implementation Guide](./reference/node_mcp_server.md) - Complete TypeScript guide with:
-  - Project structure
-  - Zod schema patterns
-  - Tool registration with `server.registerTool`
-  - Complete working examples
-  - Quality checklist
+- [⚡ TypeScript 實現指南](./reference/node_mcp_server.md) - 完整 TypeScript 指南，包含：
+  - 專案結構
+  - Zod 結構模式
+  - 使用 `server.registerTool` 進行工具註冊
+  - 完整工作範例
+  - 品質檢查清單
 
-### Evaluation Guide (Load During Phase 4)
-- [✅ Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:
-  - Question creation guidelines
-  - Answer verification strategies
-  - XML format specifications
-  - Example questions and answers
-  - Running an evaluation with the provided scripts
+### 評估指南（階段 4 期間載入）
+- [✅ 評估指南](./reference/evaluation.md) - 完整評估建立指南，包含：
+  - 問題建立指南
+  - 答案驗證策略
+  - XML 格式規格
+  - 範例問題與答案
+  - 使用提供的指令碼執行評估
