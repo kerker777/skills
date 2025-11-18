@@ -1,19 +1,19 @@
-# Modern Minimalist
+# 現代極簡風格
 
-A clean and contemporary theme with a sophisticated grayscale palette for maximum versatility.
+一個簡潔當代的主題，採用精緻的灰度調色板，提供最大的多功能性。
 
-## Color Palette
+## 顏色調色板
 
-- **Charcoal**: `#36454f` - Primary dark color
-- **Slate Gray**: `#708090` - Medium gray for accents
-- **Light Gray**: `#d3d3d3` - Backgrounds and dividers
-- **White**: `#ffffff` - Text and clean backgrounds
+- **炭灰色**：`#36454f` - 主要深色
+- **石板灰**：`#708090` - 用於強調的中灰色
+- **淺灰色**：`#d3d3d3` - 背景與分隔線
+- **白色**：`#ffffff` - 文字與簡潔背景
 
-## Typography
+## 字型排版
 
-- **Headers**: DejaVu Sans Bold
-- **Body Text**: DejaVu Sans
+- **標題**：DejaVu Sans Bold
+- **內文**：DejaVu Sans
 
-## Best Used For
+## 最佳使用場景
 
-Tech presentations, architecture portfolios, design showcases, modern business proposals, data visualization.
+技術簡報、建築作品集、設計展示、現代商務提案、數據可視化。

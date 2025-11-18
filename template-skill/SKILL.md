@@ -1,6 +1,6 @@
 ---
 name: template-skill
-description: Replace with description of the skill and when Claude should use it.
+description: 用說明文字替換，說明該技能的用途及 Claude 應在何時使用它。
 ---
 
-# Insert instructions below
+# 在下方插入說明

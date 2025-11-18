@@ -1,59 +1,59 @@
 ---
 name: theme-factory
-description: Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.
+description: 用於為成品套用佈景主題的工具組。這些成品可以是投影片、文件、報告、HTML 登陸頁面等。有 10 個預設佈景主題搭配色彩/字體，您可以套用到任何已建立的成品，或即時產生新的佈景主題。
 license: Complete terms in LICENSE.txt
 ---
 
 
-# Theme Factory Skill
+# 佈景主題工廠技能
 
-This skill provides a curated collection of professional font and color themes themes, each with carefully selected color palettes and font pairings. Once a theme is chosen, it can be applied to any artifact.
+此技能提供精心策劃的專業字體和色彩佈景主題集合，每個佈景主題都包含經過精心挑選的色彩配置和字體搭配。選定佈景主題後，可套用於任何成品。
 
-## Purpose
+## 用途
 
-To apply consistent, professional styling to presentation slide decks, use this skill. Each theme includes:
-- A cohesive color palette with hex codes
-- Complementary font pairings for headers and body text
-- A distinct visual identity suitable for different contexts and audiences
+使用此技能為簡報投影片組套用一致、專業的樣式。每個佈景主題包括：
+- 含有十六進位色碼的和諧色彩配置
+- 標題和本文的互補字體搭配
+- 適合不同背景和受眾的獨特視覺識別
 
-## Usage Instructions
+## 使用說明
 
-To apply styling to a slide deck or other artifact:
+若要將樣式套用至投影片組或其他成品：
 
-1. **Show the theme showcase**: Display the `theme-showcase.pdf` file to allow users to see all available themes visually. Do not make any modifications to it; simply show the file for viewing.
-2. **Ask for their choice**: Ask which theme to apply to the deck
-3. **Wait for selection**: Get explicit confirmation about the chosen theme
-4. **Apply the theme**: Once a theme has been chosen, apply the selected theme's colors and fonts to the deck/artifact
+1. **顯示佈景主題展示**：展示 `theme-showcase.pdf` 檔案，讓使用者可視覺化查看所有可用的佈景主題。不要進行任何修改，只需顯示檔案供檢視。
+2. **詢問其選擇**：詢問要套用哪個佈景主題至投影片組
+3. **等待選擇**：取得所選佈景主題的明確確認
+4. **套用佈景主題**：選定佈景主題後，將所選佈景主題的色彩和字體套用至投影片組/成品
 
-## Themes Available
+## 可用的佈景主題
 
-The following 10 themes are available, each showcased in `theme-showcase.pdf`:
+下列 10 個佈景主題可供使用，各自在 `theme-showcase.pdf` 中展示：
 
-1. **Ocean Depths** - Professional and calming maritime theme
-2. **Sunset Boulevard** - Warm and vibrant sunset colors
-3. **Forest Canopy** - Natural and grounded earth tones
-4. **Modern Minimalist** - Clean and contemporary grayscale
-5. **Golden Hour** - Rich and warm autumnal palette
-6. **Arctic Frost** - Cool and crisp winter-inspired theme
-7. **Desert Rose** - Soft and sophisticated dusty tones
-8. **Tech Innovation** - Bold and modern tech aesthetic
-9. **Botanical Garden** - Fresh and organic garden colors
-10. **Midnight Galaxy** - Dramatic and cosmic deep tones
+1. **深藍海洋** - 專業且寧靜的海洋主題
+2. **夕陽大道** - 溫暖且充滿活力的日落色彩
+3. **林木冠層** - 自然且扎根的土地色系
+4. **現代極簡主義** - 乾淨且當代的灰階
+5. **黃金時段** - 豐富且溫暖的秋季配色
+6. **北極霜凍** - 涼爽且清新的冬季靈感主題
+7. **沙漠玫瑰** - 柔和且優雅的塵埃色調
+8. **科技創新** - 大膽且現代的科技風格
+9. **植物園** - 清新且有機的園林色彩
+10. **午夜星河** - 戲劇性且宇宙深色調
 
-## Theme Details
+## 佈景主題詳情
 
-Each theme is defined in the `themes/` directory with complete specifications including:
-- Cohesive color palette with hex codes
-- Complementary font pairings for headers and body text
-- Distinct visual identity suitable for different contexts and audiences
+每個佈景主題在 `themes/` 目錄中定義，包含完整的規格說明：
+- 含有十六進位色碼的和諧色彩配置
+- 標題和本文的互補字體搭配
+- 適合不同背景和受眾的獨特視覺識別
 
-## Application Process
+## 套用程序
 
-After a preferred theme is selected:
-1. Read the corresponding theme file from the `themes/` directory
-2. Apply the specified colors and fonts consistently throughout the deck
-3. Ensure proper contrast and readability
-4. Maintain the theme's visual identity across all slides
+選定偏好的佈景主題後：
+1. 從 `themes/` 目錄中讀取對應的佈景主題檔案
+2. 在整個投影片組中一致地套用指定的色彩和字體
+3. 確保適當的對比度和可讀性
+4. 在所有投影片中維持佈景主題的視覺識別
 
-## Create your Own Theme
-To handle cases where none of the existing themes work for an artifact, create a custom theme. Based on provided inputs, generate a new theme similar to the ones above. Give the theme a similar name describing what the font/color combinations represent. Use any basic description provided to choose appropriate colors/fonts. After generating the theme, show it for review and verification. Following that, apply the theme as described above.
+## 建立您自己的佈景主題
+若現有佈景主題都不適合某個成品，請建立自訂佈景主題。根據提供的輸入內容，產生類似上述的新佈景主題。為佈景主題取一個類似的名稱，描述字體/色彩組合所代表的意義。使用任何提供的基本描述來選擇適當的色彩/字體。產生佈景主題後，展示供檢視和驗證。之後，按照上述方式套用佈景主題。

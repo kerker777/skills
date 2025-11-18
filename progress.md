@@ -1,24 +1,14 @@
 # 翻譯進度
 
-## 待翻譯檔案 (15 個)
+## 待翻譯檔案 (5 個)
 
-- [ ] slack-gif-creator/SKILL.md
-- [ ] theme-factory/SKILL.md
-- [ ] template-skill/SKILL.md
-- [ ] theme-factory/themes/botanical-garden.md
-- [ ] theme-factory/themes/arctic-frost.md
-- [ ] theme-factory/themes/ocean-depths.md
-- [ ] theme-factory/themes/modern-minimalist.md
-- [ ] theme-factory/themes/midnight-galaxy.md
-- [ ] theme-factory/themes/golden-hour.md
-- [ ] theme-factory/themes/forest-canopy.md
 - [ ] theme-factory/themes/desert-rose.md
 - [ ] web-artifacts-builder/SKILL.md
 - [ ] theme-factory/themes/tech-innovation.md
 - [ ] theme-factory/themes/sunset-boulevard.md
 - [ ] webapp-testing/SKILL.md
 
-## 已完成 (30 個)
+## 已完成 (40 個)
 
 - [x] README.md
 - [x] agent_skills_spec.md
@@ -50,3 +40,13 @@
 - [x] skill-creator/SKILL.md
 - [x] skill-creator/references/output-patterns.md
 - [x] skill-creator/references/workflows.md
+- [x] slack-gif-creator/SKILL.md
+- [x] theme-factory/SKILL.md
+- [x] template-skill/SKILL.md
+- [x] theme-factory/themes/botanical-garden.md
+- [x] theme-factory/themes/arctic-frost.md
+- [x] theme-factory/themes/ocean-depths.md
+- [x] theme-factory/themes/modern-minimalist.md
+- [x] theme-factory/themes/midnight-galaxy.md
+- [x] theme-factory/themes/golden-hour.md
+- [x] theme-factory/themes/forest-canopy.md

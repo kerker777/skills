@@ -1,19 +1,19 @@
-# Ocean Depths
+# 海洋深處
 
-A professional and calming maritime theme that evokes the serenity of deep ocean waters.
+一款專業且平靜的海洋主題，喚起深海水域的寧靜與沉著。
 
-## Color Palette
+## 顏色調色盤
 
-- **Deep Navy**: `#1a2332` - Primary background color
-- **Teal**: `#2d8b8b` - Accent color for highlights and emphasis
-- **Seafoam**: `#a8dadc` - Secondary accent for lighter elements
-- **Cream**: `#f1faee` - Text and light backgrounds
+- **深海藍**: `#1a2332` - 主要背景顏色
+- **青藍色**: `#2d8b8b` - 用於高亮和強調的重點顏色
+- **海泡綠**: `#a8dadc` - 用於較淡元素的次要強調色
+- **奶油色**: `#f1faee` - 文字和淡色背景
 
-## Typography
+## 字體設置
 
-- **Headers**: DejaVu Sans Bold
-- **Body Text**: DejaVu Sans
+- **標題**: DejaVu Sans Bold
+- **正文**: DejaVu Sans
 
-## Best Used For
+## 最適用於
 
-Corporate presentations, financial reports, professional consulting decks, trust-building content.
+企業簡報、財務報告、專業諮詢簡報、建立信任的內容。

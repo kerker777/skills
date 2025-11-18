@@ -1,19 +1,19 @@
 # Arctic Frost
 
-A cool and crisp winter-inspired theme that conveys clarity, precision, and professionalism.
+一個清爽宜人的冬季靈感主題，展現清晰、精確和專業性。
 
-## Color Palette
+## 配色方案
 
-- **Ice Blue**: `#d4e4f7` - Light backgrounds and highlights
-- **Steel Blue**: `#4a6fa5` - Primary accent color
-- **Silver**: `#c0c0c0` - Metallic accent elements
-- **Crisp White**: `#fafafa` - Clean backgrounds and text
+- **冰藍色**: `#d4e4f7` - 淡色背景與高亮
+- **鋼藍色**: `#4a6fa5` - 主要強調色
+- **銀色**: `#c0c0c0` - 金屬質感強調元素
+- **清爽白色**: `#fafafa` - 清爽背景與文字
 
-## Typography
+## 排版
 
-- **Headers**: DejaVu Sans Bold
-- **Body Text**: DejaVu Sans
+- **標題**: DejaVu Sans Bold
+- **內文**: DejaVu Sans
 
-## Best Used For
+## 最適合用於
 
-Healthcare presentations, technology solutions, winter sports, clean tech, pharmaceutical content.
+醫療簡報、科技解決方案、冬季運動、清潔科技、藥品相關內容。

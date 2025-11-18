@@ -1,19 +1,19 @@
-# Forest Canopy
+# 森林頂層
 
-A natural and grounded theme featuring earth tones inspired by dense forest environments.
+一個自然穩重的主題，採用受到茂密森林環境啟發的大地色調。
 
-## Color Palette
+## 色彩調板
 
-- **Forest Green**: `#2d4a2b` - Primary dark green
-- **Sage**: `#7d8471` - Muted green accent
-- **Olive**: `#a4ac86` - Light accent color
-- **Ivory**: `#faf9f6` - Backgrounds and text
+- **森林綠**：`#2d4a2b` - 主要深綠色
+- **鼠尾草綠**：`#7d8471` - 柔和綠色強調色
+- **橄欖色**：`#a4ac86` - 淡色強調色
+- **象牙色**：`#faf9f6` - 背景與文字色
 
-## Typography
+## 字型
 
-- **Headers**: FreeSerif Bold
-- **Body Text**: FreeSans
+- **標題**：FreeSerif Bold
+- **內文**：FreeSans
 
-## Best Used For
+## 最適用於
 
-Environmental presentations, sustainability reports, outdoor brands, wellness content, organic products.
+環境簡報、永續報告、戶外品牌、健康促進內容、有機產品。
