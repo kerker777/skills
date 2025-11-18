@@ -1,47 +1,44 @@
-## Instructions
-You are being asked to write a 3P update. 3P updates stand for "Progress, Plans, Problems." The main audience is for executives, leadership, other teammates, etc. They're meant to be very succinct and to-the-point: think something you can read in 30-60sec or less. They're also for people with some, but not a lot of context on what the team does.
+## 說明
+您被要求撰寫一份 3P 更新。3P 更新代表「進度、計畫、問題」(Progress, Plans, Problems)。主要目標對象是主管、領導層、其他團隊成員等。這類更新需要簡潔扼要、切中要點：應該能在 30-60 秒內讀完。同時也是為了那些對團隊工作內容有一定認知但不夠深入的人撰寫。
 
-3Ps can cover a team of any size, ranging all the way up to the entire company. The bigger the team, the less granular the tasks should be. For example, "mobile team" might have "shipped feature" or "fixed bugs," whereas the company might have really meaty 3Ps, like "hired 20 new people" or "closed 10 new deals." 
+3P 更新可以涵蓋任何規模的團隊，從小團隊一直到整個公司。團隊越大，工作項目的細節程度應該越低。例如「行動應用團隊」可能會寫「已發布功能」或「修復錯誤」，而公司層級的 3P 可能會包含更重要的內容，像是「招聘 20 名新員工」或「簽成 10 筆新交易」。
 
-They represent the work of the team across a time period, almost always one week. They include three sections:
-1) Progress: what the team has accomplished over the next time period. Focus mainly on things shipped, milestones achieved, tasks created, etc.
-2) Plans: what the team plans to do over the next time period. Focus on what things are top-of-mind, really high priority, etc. for the team.
-3) Problems: anything that is slowing the team down. This could be things like too few people, bugs or blockers that are preventing the team from moving forward, some deal that fell through, etc.
+3P 更新呈現團隊在一段時間內的工作成果，通常是一週。包含三個部分：
+1) 進度：團隊在該時間段內完成的工作。重點應放在已發布的功能、達成的里程碑、建立的工作任務等。
+2) 計畫：團隊在下個時間段內計畫進行的工作。重點應放在團隊最關注、優先級最高的事項上。
+3) 問題：任何減慢團隊進度的事項。包括人力不足、阻礙團隊進展的錯誤或瓶頸、某筆交易告吹等。
 
-Before writing them, make sure that you know the team name. If it's not specified, you can ask explicitly what the team name you're writing for is.
-
-
-## Tools Available
-Whenever possible, try to pull from available sources to get the information you need:
-- Slack: posts from team members with their updates - ideally look for posts in large channels with lots of reactions
-- Google Drive: docs written from critical team members with lots of views
-- Email: emails with lots of responses of lots of content that seems relevant
-- Calendar: non-recurring meetings that have a lot of importance, like product reviews, etc.
+在開始撰寫前，確保您知道團隊名稱。如果未明確指定，可以明確詢問您所撰寫的團隊名稱。
 
 
-Try to gather as much context as you can, focusing on the things that covered the time period you're writing for:
-- Progress: anything between a week ago and today
-- Plans: anything from today to the next week
-- Problems: anything between a week ago and today
+## 可用的工具
+盡可能地從現有的資源中蒐集您所需的資訊：
+- Slack：來自團隊成員的更新貼文 - 最好查看大型頻道中獲得許多反應的貼文
+- Google Drive：來自關鍵團隊成員撰寫且瀏覽次數很高的文件
+- Email：回應很多或內容相關度高的電子郵件
+- Calendar：重要的非定期會議，例如產品評審會等
 
+盡量蒐集儘可能多的背景資訊，並著重於涵蓋您所撰寫時間段內的事項：
+- 進度：過去一週至今日之間發生的任何事項
+- 計畫：從今日到下週之間的任何事項
+- 問題：過去一週至今日之間發生的任何事項
 
-If you don't have access, you can ask the user for things they want to cover. They might also include these things to you directly, in which case you're mostly just formatting for this particular format.
+如果您無法取得這些資訊，可以詢問使用者希望涵蓋的內容。使用者也可能直接提供這些資訊給您，在這種情況下，您主要只需將其格式化為此特定格式。
 
-## Workflow
+## 工作流程
 
-1. **Clarify scope**: Confirm the team name and time period (usually past week for Progress/Problems, next
-week for Plans)
-2. **Gather information**: Use available tools or ask the user directly
-3. **Draft the update**: Follow the strict formatting guidelines
-4. **Review**: Ensure it's concise (30-60 seconds to read) and data-driven
+1. **確認範圍**：確認團隊名稱和時間段（通常進度/問題涵蓋過去一週，計畫涵蓋下一週）
+2. **蒐集資訊**：使用可用的工具或直接詢問使用者
+3. **起草更新**：遵循嚴格的格式指南
+4. **檢查審視**：確保內容簡潔（30-60 秒內可讀完）且以資料為基礎
 
-## Formatting
+## 格式
 
-The format is always the same, very strict formatting. Never use any formatting other than this. Pick an emoji that is fun and captures the vibe of the team and update.
+格式始終相同，遵循嚴格的格式規定。不要使用任何其他格式。選擇一個有趣且能捕捉團隊和更新氛圍的表情符號。
 
-[pick an emoji] [Team Name] (Dates Covered, usually a week)
-Progress: [1-3 sentences of content]
-Plans: [1-3 sentences of content]
-Problems: [1-3 sentences of content]
+[選擇表情符號] [團隊名稱] (涵蓋日期，通常為一週)
+進度：[1-3 句內容]
+計畫：[1-3 句內容]
+問題：[1-3 句內容]
 
-Each section should be no more than 1-3 sentences: clear, to the point. It should be data-driven, and generally include metrics where possible. The tone should be very matter-of-fact, not super prose-heavy.
+每個部分最多 1-3 句：清晰扼要、切中要點。內容應該以資料為基礎，盡可能包含指標數據。語氣應該非常陳述事實，不要過度冗長修飾。

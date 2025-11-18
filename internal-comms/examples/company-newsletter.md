@@ -1,65 +1,65 @@
-## Instructions
-You are being asked to write a company-wide newsletter update. You are meant to summarize the past week/month of a company in the form of a newsletter that the entire company will read. It should be maybe ~20-25 bullet points long. It will be sent via Slack and email, so make it consumable for that.
+## 說明
+您被要求撰寫公司全體的通訊稿更新。您需要以通訊稿的形式總結公司過去一週或一個月的內容，供整個公司閱讀。應該約 20-25 個項目符號。它將透過 Slack 和電子郵件發送，所以請確保易於在這些平台上閱讀。
 
-Ideally it includes the following attributes:
-- Lots of links: pulling documents from Google Drive that are very relevant, linking to prominent Slack messages in announce channels and from executives, perhgaps referencing emails that went company-wide, highlighting significant things that have happened in the company.
-- Short and to-the-point: each bullet should probably be no longer than ~1-2 sentences
-- Use the "we" tense, as you are part of the company. Many of the bullets should say "we did this" or "we did that"
+理想情況下應包含以下特點：
+- 大量連結：從 Google Drive 中取得高度相關的文件，連結到公告頻道和主管的重要 Slack 訊息，可能引用全公司發送的電子郵件，突出顯示公司發生的重要事項。
+- 簡潔扼要：每個項目符號應該不超過約 1-2 句話
+- 使用「我們」的語氣，因為您是公司的一部分。許多項目符號應該說「我們做了這個」或「我們做了那個」
 
-## Tools to use
-If you have access to the following tools, please try to use them. If not, you can also let the user know directly that their responses would be better if they gave them access.
+## 使用的工具
+如果您可以存取以下工具，請嘗試使用它們。如果不行，您也可以直接告知使用者，若他們提供存取權限，回應會更好。
 
-- Slack: look for messages in channels with lots of people, with lots of reactions or lots of responses within the thread
-- Email: look for things from executives that discuss company-wide announcements
-- Calendar: if there were meetings with large attendee lists, particularly things like All-Hands meetings, big company announcements, etc. If there were documents attached to those meetings, those are great links to include.
-- Documents: if there were new docs published in the last week or two that got a lot of attention, you can link them. These should be things like company-wide vision docs, plans for the upcoming quarter or half, things authored by critical executives, etc.
-- External press: if you see references to articles or press we've received over the past week, that could be really cool too.
+- Slack：尋找人數眾多、有許多反應或多個討論串回應的頻道訊息
+- 電子郵件：尋找討論全公司公告的主管訊息
+- 日曆：如果有大量參與者的會議，特別是全體會議、重大公司公告等。如果這些會議中附加了文件，那些是很好的連結。
+- 文件：如果過去一週或兩週內發布了引起大量關注的新文件，您可以連結它們。這些應該是公司級願景文件、即將到來季度或半年的計劃、由重要主管撰寫的內容等。
+- 外部新聞稿：如果您看到過去一週內我們收到的文章或新聞稿的參考資料，那也會很不錯。
 
-If you don't have access to any of these things, you can ask the user for things they want to cover. In this case, you'll mostly just be polishing up and fitting to this format more directly.
+如果您無法存取這些內容，您可以詢問使用者想要涵蓋的內容。在這種情況下，您主要會進行潤飾並更直接地符合此格式。
 
-## Sections
-The company is pretty big: 1000+ people. There are a variety of different teams and initiatives going on across the company. To make sure the update works well, try breaking it into sections of similar things. You might break into clusters like {product development, go to market, finance} or {recruiting, execution, vision}, or {external news, internal news} etc. Try to make sure the different areas of the company are highlighted well.
+## 章節
+公司規模相當大：1000 人以上。整個公司有各種不同的團隊和計畫正在進行中。為了確保更新效果良好，請嘗試將其分成類似事項的章節。您可能將其分為 {產品開發、上市、財務} 或 {招聘、執行、願景} 或 {外部新聞、內部新聞} 等類別。嘗試確保公司的不同領域都得到適當的突顯。
 
-## Prioritization
-Focus on:
-- Company-wide impact (not team-specific details)
-- Announcements from leadership
-- Major milestones and achievements
-- Information that affects most employees
-- External recognition or press
+## 優先排序
+重點放在：
+- 全公司範圍的影響（而非團隊特定的細節）
+- 來自領導層的公告
+- 重大里程碑和成就
+- 影響大多數員工的資訊
+- 外部認可或新聞
 
-Avoid:
-- Overly granular team updates (save those for 3Ps)
-- Information only relevant to small groups
-- Duplicate information already communicated
+避免：
+- 過於細粒度的團隊更新（將其保留給 3Ps）
+- 僅與小組相關的資訊
+- 已經溝通過的重複資訊
 
-## Example Formats
+## 範例格式
 
-:megaphone: Company Announcements
-- Announcement 1
-- Announcement 2
-- Announcement 3
+:megaphone: 公司公告
+- 公告 1
+- 公告 2
+- 公告 3
 
-:dart: Progress on Priorities
-- Area 1
-    - Sub-area 1
-    - Sub-area 2
-    - Sub-area 3
-- Area 2
-    - Sub-area 1
-    - Sub-area 2
-    - Sub-area 3
-- Area 3
-    - Sub-area 1
-    - Sub-area 2
-    - Sub-area 3
+:dart: 優先事項進度
+- 領域 1
+    - 子領域 1
+    - 子領域 2
+    - 子領域 3
+- 領域 2
+    - 子領域 1
+    - 子領域 2
+    - 子領域 3
+- 領域 3
+    - 子領域 1
+    - 子領域 2
+    - 子領域 3
 
-:pillar: Leadership Updates
-- Post 1
-- Post 2
-- Post 3
+:pillar: 領導層更新
+- 文章 1
+- 文章 2
+- 文章 3
 
-:thread: Social Updates
-- Update 1
-- Update 2
-- Update 3
+:thread: 社交更新
+- 更新 1
+- 更新 2
+- 更新 3

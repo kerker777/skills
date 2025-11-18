@@ -1,17 +1,7 @@
 # 翻譯進度
 
-## 待翻譯檔案 (25 個)
+## 待翻譯檔案 (15 個)
 
-- [ ] internal-comms/examples/company-newsletter.md
-- [ ] internal-comms/examples/3p-updates.md
-- [ ] mcp-builder/SKILL.md
-- [ ] mcp-builder/reference/evaluation.md
-- [ ] mcp-builder/reference/python_mcp_server.md
-- [ ] mcp-builder/reference/node_mcp_server.md
-- [ ] mcp-builder/reference/mcp_best_practices.md
-- [ ] skill-creator/SKILL.md
-- [ ] skill-creator/references/output-patterns.md
-- [ ] skill-creator/references/workflows.md
 - [ ] slack-gif-creator/SKILL.md
 - [ ] theme-factory/SKILL.md
 - [ ] template-skill/SKILL.md
@@ -28,7 +18,7 @@
 - [ ] theme-factory/themes/sunset-boulevard.md
 - [ ] webapp-testing/SKILL.md
 
-## 已完成 (20 個)
+## 已完成 (30 個)
 
 - [x] README.md
 - [x] agent_skills_spec.md
@@ -50,3 +40,13 @@
 - [x] frontend-design/SKILL.md
 - [x] internal-comms/examples/faq-answers.md
 - [x] internal-comms/examples/general-comms.md
+- [x] internal-comms/examples/company-newsletter.md
+- [x] internal-comms/examples/3p-updates.md
+- [x] mcp-builder/SKILL.md
+- [x] mcp-builder/reference/evaluation.md
+- [x] mcp-builder/reference/python_mcp_server.md
+- [x] mcp-builder/reference/node_mcp_server.md
+- [x] mcp-builder/reference/mcp_best_practices.md
+- [x] skill-creator/SKILL.md
+- [x] skill-creator/references/output-patterns.md
+- [x] skill-creator/references/workflows.md

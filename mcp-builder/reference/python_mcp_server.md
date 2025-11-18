@@ -1,14 +1,14 @@
-# Python MCP Server Implementation Guide
+# Python MCP 伺服器實現指南
 
-## Overview
+## 概述
 
-This document provides Python-specific best practices and examples for implementing MCP servers using the MCP Python SDK. It covers server setup, tool registration patterns, input validation with Pydantic, error handling, and complete working examples.
+本文檔提供使用 MCP Python SDK 實現 MCP 伺服器的 Python 特定最佳實踐和範例。涵蓋伺服器設置、工具註冊模式、使用 Pydantic 的輸入驗證、錯誤處理以及完整的工作範例。
 
 ---
 
-## Quick Reference
+## 快速參考
 
-### Key Imports
+### 關鍵匯入
 ```python
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel, Field, field_validator, ConfigDict
@@ -17,12 +17,12 @@ from enum import Enum
 import httpx
 ```
 
-### Server Initialization
+### 伺服器初始化
 ```python
 mcp = FastMCP("service_mcp")
 ```
 
-### Tool Registration Pattern
+### 工具註冊模式
 ```python
 @mcp.tool(name="tool_name", annotations={...})
 async def tool_function(params: InputModel) -> str:
@@ -32,57 +32,57 @@ async def tool_function(params: InputModel) -> str:
 
 ---
 
-## MCP Python SDK and FastMCP
+## MCP Python SDK 和 FastMCP
 
-The official MCP Python SDK provides FastMCP, a high-level framework for building MCP servers. It provides:
-- Automatic description and inputSchema generation from function signatures and docstrings
-- Pydantic model integration for input validation
-- Decorator-based tool registration with `@mcp.tool`
+官方 MCP Python SDK 提供 FastMCP，一個用於構建 MCP 伺服器的高級框架。它提供：
+- 從函式簽名和文檔字符串自動生成說明和 inputSchema
+- Pydantic 模型集成以進行輸入驗證
+- 使用 `@mcp.tool` 進行基於裝飾器的工具註冊
 
-**For complete SDK documentation, use WebFetch to load:**
+**如需完整的 SDK 文檔，請使用 WebFetch 載入：**
 `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
 
-## Server Naming Convention
+## 伺服器命名慣例
 
-Python MCP servers must follow this naming pattern:
-- **Format**: `{service}_mcp` (lowercase with underscores)
-- **Examples**: `github_mcp`, `jira_mcp`, `stripe_mcp`
+Python MCP 伺服器必須遵循以下命名模式：
+- **格式**：`{service}_mcp`（小寫，使用底線）
+- **範例**：`github_mcp`、`jira_mcp`、`stripe_mcp`
 
-The name should be:
-- General (not tied to specific features)
-- Descriptive of the service/API being integrated
-- Easy to infer from the task description
-- Without version numbers or dates
+名稱應該是：
+- 通用的（不與特定功能綁定）
+- 描述性的（反映整合的服務/API）
+- 易於從任務說明推斷
+- 不包含版本號或日期
 
-## Tool Implementation
+## 工具實現
 
-### Tool Naming
+### 工具命名
 
-Use snake_case for tool names (e.g., "search_users", "create_project", "get_channel_info") with clear, action-oriented names.
+對工具名稱使用 snake_case（例如「search_users」、「create_project」、「get_channel_info」），並採用清晰且以動作為導向的名稱。
 
-**Avoid Naming Conflicts**: Include the service context to prevent overlaps:
-- Use "slack_send_message" instead of just "send_message"
-- Use "github_create_issue" instead of just "create_issue"
-- Use "asana_list_tasks" instead of just "list_tasks"
+**避免命名衝突**：包含服務上下文以防止重疊：
+- 使用「slack_send_message」而不是「send_message」
+- 使用「github_create_issue」而不是「create_issue」
+- 使用「asana_list_tasks」而不是「list_tasks」
 
-### Tool Structure with FastMCP
+### 使用 FastMCP 的工具結構
 
-Tools are defined using the `@mcp.tool` decorator with Pydantic models for input validation:
+使用 `@mcp.tool` 裝飾器定義工具，並搭配 Pydantic 模型進行輸入驗證：
 
 ```python
 from pydantic import BaseModel, Field, ConfigDict
 from mcp.server.fastmcp import FastMCP
 
-# Initialize the MCP server
+# 初始化 MCP 伺服器
 mcp = FastMCP("example_mcp")
 
-# Define Pydantic model for input validation
+# 定義 Pydantic 模型以進行輸入驗證
 class ServiceToolInput(BaseModel):
-    '''Input model for service tool operation.'''
+    '''服務工具操作的輸入模型。'''
     model_config = ConfigDict(
-        str_strip_whitespace=True,  # Auto-strip whitespace from strings
-        validate_assignment=True,    # Validate on assignment
-        extra='forbid'              # Forbid extra fields
+        str_strip_whitespace=True,  # 自動去除字串中的空白符
+        validate_assignment=True,    # 賦值時進行驗證
+        extra='forbid'              # 禁止額外欄位
     )
 
     param1: str = Field(..., description="First parameter description (e.g., 'user123', 'project-abc')", min_length=1, max_length=100)
@@ -93,38 +93,38 @@ class ServiceToolInput(BaseModel):
     name="service_tool_name",
     annotations={
         "title": "Human-Readable Tool Title",
-        "readOnlyHint": True,     # Tool does not modify environment
-        "destructiveHint": False,  # Tool does not perform destructive operations
-        "idempotentHint": True,    # Repeated calls have no additional effect
-        "openWorldHint": False     # Tool does not interact with external entities
+        "readOnlyHint": True,     # 工具不修改環境
+        "destructiveHint": False,  # 工具不執行破壞性操作
+        "idempotentHint": True,    # 重複呼叫無額外影響
+        "openWorldHint": False     # 工具不與外部實體互動
     }
 )
 async def service_tool_name(params: ServiceToolInput) -> str:
-    '''Tool description automatically becomes the 'description' field.
+    '''工具說明會自動成為「description」欄位。
 
-    This tool performs a specific operation on the service. It validates all inputs
-    using the ServiceToolInput Pydantic model before processing.
+    此工具在服務上執行特定操作。在處理前使用 ServiceToolInput Pydantic
+    模型驗證所有輸入。
 
     Args:
-        params (ServiceToolInput): Validated input parameters containing:
-            - param1 (str): First parameter description
-            - param2 (Optional[int]): Optional parameter with default
-            - tags (Optional[List[str]]): List of tags
+        params (ServiceToolInput): 驗證後的輸入參數，包含：
+            - param1 (str): 第一個參數說明
+            - param2 (Optional[int]): 具有預設值的選用參數
+            - tags (Optional[List[str]]): 標籤清單
 
     Returns:
-        str: JSON-formatted response containing operation results
+        str: 包含操作結果的 JSON 格式回應
     '''
-    # Implementation here
+    # 實現代碼在此
     pass
 ```
 
-## Pydantic v2 Key Features
+## Pydantic v2 主要特性
 
-- Use `model_config` instead of nested `Config` class
-- Use `field_validator` instead of deprecated `validator`
-- Use `model_dump()` instead of deprecated `dict()`
-- Validators require `@classmethod` decorator
-- Type hints are required for validator methods
+- 使用 `model_config` 而非巢狀的 `Config` 類別
+- 使用 `field_validator` 而非已棄用的 `validator`
+- 使用 `model_dump()` 而非已棄用的 `dict()`
+- 驗證器需要 `@classmethod` 裝飾器
+- 驗證器方法需要類型提示
 
 ```python
 from pydantic import BaseModel, Field, field_validator, ConfigDict
@@ -147,15 +147,15 @@ class CreateUserInput(BaseModel):
         return v.lower()
 ```
 
-## Response Format Options
+## 響應格式選項
 
-Support multiple output formats for flexibility:
+支持多種輸出格式以提供靈活性：
 
 ```python
 from enum import Enum
 
 class ResponseFormat(str, Enum):
-    '''Output format for tool responses.'''
+    '''工具回應的輸出格式。'''
     MARKDOWN = "markdown"
     JSON = "json"
 
@@ -167,21 +167,21 @@ class UserSearchInput(BaseModel):
     )
 ```
 
-**Markdown format**:
-- Use headers, lists, and formatting for clarity
-- Convert timestamps to human-readable format (e.g., "2024-01-15 10:30:00 UTC" instead of epoch)
-- Show display names with IDs in parentheses (e.g., "@john.doe (U123456)")
-- Omit verbose metadata (e.g., show only one profile image URL, not all sizes)
-- Group related information logically
+**Markdown 格式**：
+- 使用標題、清單和格式化以獲得清晰度
+- 將時間戳轉換為人類可讀的格式（例如「2024-01-15 10:30:00 UTC」而不是 epoch）
+- 在括號中顯示顯示名稱和 ID（例如「@john.doe (U123456)」）
+- 省略冗長的中繼資料（例如只顯示一個個人檔案圖片 URL，而不是所有大小）
+- 邏輯上分組相關資訊
 
-**JSON format**:
-- Return complete, structured data suitable for programmatic processing
-- Include all available fields and metadata
-- Use consistent field names and types
+**JSON 格式**：
+- 返回適合程式化處理的完整結構化資料
+- 包含所有可用的欄位和中繼資料
+- 使用一致的欄位名稱和型別
 
-## Pagination Implementation
+## 分頁實現
 
-For tools that list resources:
+對於列出資源的工具：
 
 ```python
 class ListInput(BaseModel):
@@ -189,10 +189,10 @@ class ListInput(BaseModel):
     offset: Optional[int] = Field(default=0, description="Number of results to skip for pagination", ge=0)
 
 async def list_items(params: ListInput) -> str:
-    # Make API request with pagination
+    # 使用分頁發出 API 請求
     data = await api_request(limit=params.limit, offset=params.offset)
 
-    # Return pagination info
+    # 返回分頁資訊
     response = {
         "total": data["total"],
         "count": len(data["items"]),
@@ -204,13 +204,13 @@ async def list_items(params: ListInput) -> str:
     return json.dumps(response, indent=2)
 ```
 
-## Error Handling
+## 錯誤處理
 
-Provide clear, actionable error messages:
+提供清晰、可操作的錯誤訊息：
 
 ```python
 def _handle_api_error(e: Exception) -> str:
-    '''Consistent error formatting across all tools.'''
+    '''所有工具之間的一致錯誤格式化。'''
     if isinstance(e, httpx.HTTPStatusError):
         if e.response.status_code == 404:
             return "Error: Resource not found. Please check the ID is correct."
@@ -224,14 +224,14 @@ def _handle_api_error(e: Exception) -> str:
     return f"Error: Unexpected error occurred: {type(e).__name__}"
 ```
 
-## Shared Utilities
+## 共享工具程式
 
-Extract common functionality into reusable functions:
+將常見功能提取為可重用的函式：
 
 ```python
-# Shared API request function
+# 共享 API 請求函式
 async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dict:
-    '''Reusable function for all API calls.'''
+    '''所有 API 呼叫的可重用函式。'''
     async with httpx.AsyncClient() as client:
         response = await client.request(
             method,
@@ -243,27 +243,27 @@ async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dic
         return response.json()
 ```
 
-## Async/Await Best Practices
+## Async/Await 最佳實踐
 
-Always use async/await for network requests and I/O operations:
+始終為網路請求和 I/O 操作使用 async/await：
 
 ```python
-# Good: Async network request
+# 好：非同步網路請求
 async def fetch_data(resource_id: str) -> dict:
     async with httpx.AsyncClient() as client:
         response = await client.get(f"{API_URL}/resource/{resource_id}")
         response.raise_for_status()
         return response.json()
 
-# Bad: Synchronous request
+# 不好：同步請求
 def fetch_data(resource_id: str) -> dict:
-    response = requests.get(f"{API_URL}/resource/{resource_id}")  # Blocks
+    response = requests.get(f"{API_URL}/resource/{resource_id}")  # 阻擋
     return response.json()
 ```
 
-## Type Hints
+## 類型提示
 
-Use type hints throughout:
+全程使用類型提示：
 
 ```python
 from typing import Optional, List, Dict, Any
@@ -273,71 +273,70 @@ async def get_user(user_id: str) -> Dict[str, Any]:
     return {"id": data["id"], "name": data["name"]}
 ```
 
-## Tool Docstrings
+## 工具文檔字符串
 
-Every tool must have comprehensive docstrings with explicit type information:
+每個工具都必須具有帶有明確類型資訊的綜合文檔字符串：
 
 ```python
 async def search_users(params: UserSearchInput) -> str:
     '''
-    Search for users in the Example system by name, email, or team.
+    按名稱、電子郵件或團隊在 Example 系統中搜尋使用者。
 
-    This tool searches across all user profiles in the Example platform,
-    supporting partial matches and various search filters. It does NOT
-    create or modify users, only searches existing ones.
+    此工具在 Example 平臺上搜尋所有使用者個人資料，支援部分匹配和各種
+    搜尋篩選器。它「不會」建立或修改使用者，僅搜尋現有使用者。
 
     Args:
-        params (UserSearchInput): Validated input parameters containing:
-            - query (str): Search string to match against names/emails (e.g., "john", "@example.com", "team:marketing")
-            - limit (Optional[int]): Maximum results to return, between 1-100 (default: 20)
-            - offset (Optional[int]): Number of results to skip for pagination (default: 0)
+        params (UserSearchInput): 驗證後的輸入參數，包含：
+            - query (str): 要與名稱/電子郵件匹配的搜尋字串（例如「john」、「@example.com」、「team:marketing」）
+            - limit (Optional[int]): 返回的最大結果數，介於 1-100 之間（預設值：20）
+            - offset (Optional[int]): 分頁時要跳過的結果數（預設值：0）
 
     Returns:
-        str: JSON-formatted string containing search results with the following schema:
+        str: 包含具有以下結構的搜尋結果的 JSON 格式字串：
 
-        Success response:
+        成功回應：
         {
-            "total": int,           # Total number of matches found
-            "count": int,           # Number of results in this response
-            "offset": int,          # Current pagination offset
+            "total": int,           # 找到的總匹配數
+            "count": int,           # 此回應中的結果數
+            "offset": int,          # 目前的分頁位移
             "users": [
                 {
-                    "id": str,      # User ID (e.g., "U123456789")
-                    "name": str,    # Full name (e.g., "John Doe")
-                    "email": str,   # Email address (e.g., "john@example.com")
-                    "team": str     # Team name (e.g., "Marketing") - optional
+                    "id": str,      # 使用者 ID（例如「U123456789」）
+                    "name": str,    # 全名（例如「John Doe」）
+                    "email": str,   # 電子郵件地址（例如「john@example.com」）
+                    "team": str     # 團隊名稱（例如「Marketing」）- 選用
                 }
             ]
         }
 
-        Error response:
-        "Error: <error message>" or "No users found matching '<query>'"
+        錯誤回應：
+        "Error: <error message>" 或 "No users found matching '<query>'"
 
-    Examples:
-        - Use when: "Find all marketing team members" -> params with query="team:marketing"
-        - Use when: "Search for John's account" -> params with query="john"
-        - Don't use when: You need to create a user (use example_create_user instead)
-        - Don't use when: You have a user ID and need full details (use example_get_user instead)
+    範例：
+        - 使用時機：「尋找所有行銷團隊成員」-> 使用 query="team:marketing" 的參數
+        - 使用時機：「搜尋 John 的帳戶」-> 使用 query="john" 的參數
+        - 不要使用：您需要建立使用者（改用 example_create_user）
+        - 不要使用：您有使用者 ID 且需要完整詳細資料（改用 example_get_user）
 
-    Error Handling:
-        - Input validation errors are handled by Pydantic model
-        - Returns "Error: Rate limit exceeded" if too many requests (429 status)
-        - Returns "Error: Invalid API authentication" if API key is invalid (401 status)
-        - Returns formatted list of results or "No users found matching 'query'"
+    錯誤處理：
+        - 輸入驗證錯誤由 Pydantic 模型處理
+        - 如果請求過多（429 狀態），返回「Error: Rate limit exceeded」
+        - 如果 API 金鑰無效（401 狀態），返回「Error: Invalid API authentication」
+        - 返回格式化的結果清單或「No users found matching 'query'」
     '''
 ```
 
-## Complete Example
+## 完整範例
 
-See below for a complete Python MCP server example:
+以下是完整的 Python MCP 伺服器範例：
 
 ```python
 #!/usr/bin/env python3
 '''
-MCP Server for Example Service.
+Example 服務的 MCP 伺服器。
 
-This server provides tools to interact with Example API, including user search,
-project management, and data export capabilities.
+此伺服器提供與 Example API 互動的工具，包括使用者搜尋、
+專案管理和資料匯出功能。
 '''
 
 from typing import Optional, List, Dict, Any
@@ -346,21 +345,21 @@ import httpx
 from pydantic import BaseModel, Field, field_validator, ConfigDict
 from mcp.server.fastmcp import FastMCP
 
-# Initialize the MCP server
+# 初始化 MCP 伺服器
 mcp = FastMCP("example_mcp")
 
-# Constants
+# 常數
 API_BASE_URL = "https://api.example.com/v1"
 
-# Enums
+# 列舉
 class ResponseFormat(str, Enum):
-    '''Output format for tool responses.'''
+    '''工具回應的輸出格式。'''
     MARKDOWN = "markdown"
     JSON = "json"
 
-# Pydantic Models for Input Validation
+# 用於輸入驗證的 Pydantic 模型
 class UserSearchInput(BaseModel):
-    '''Input model for user search operations.'''
+    '''使用者搜尋操作的輸入模型。'''
     model_config = ConfigDict(
         str_strip_whitespace=True,
         validate_assignment=True
@@ -378,9 +377,9 @@ class UserSearchInput(BaseModel):
             raise ValueError("Query cannot be empty or whitespace only")
         return v.strip()
 
-# Shared utility functions
+# 共享工具程式函式
 async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dict:
-    '''Reusable function for all API calls.'''
+    '''所有 API 呼叫的可重用函式。'''
     async with httpx.AsyncClient() as client:
         response = await client.request(
             method,
@@ -392,7 +391,7 @@ async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dic
         return response.json()
 
 def _handle_api_error(e: Exception) -> str:
-    '''Consistent error formatting across all tools.'''
+    '''所有工具之間的一致錯誤格式化。'''
     if isinstance(e, httpx.HTTPStatusError):
         if e.response.status_code == 404:
             return "Error: Resource not found. Please check the ID is correct."
@@ -405,7 +404,7 @@ def _handle_api_error(e: Exception) -> str:
         return "Error: Request timed out. Please try again."
     return f"Error: Unexpected error occurred: {type(e).__name__}"
 
-# Tool definitions
+# 工具定義
 @mcp.tool(
     name="example_search_users",
     annotations={
@@ -417,12 +416,12 @@ def _handle_api_error(e: Exception) -> str:
     }
 )
 async def example_search_users(params: UserSearchInput) -> str:
-    '''Search for users in the Example system by name, email, or team.
+    '''按名稱、電子郵件或團隊在 Example 系統中搜尋使用者。
 
-    [Full docstring as shown above]
+    [完整文檔字符串如上所示]
     '''
     try:
-        # Make API request using validated parameters
+        # 使用驗證參數發出 API 請求
         data = await _make_api_request(
             "users/search",
             params={
@@ -438,7 +437,7 @@ async def example_search_users(params: UserSearchInput) -> str:
         if not users:
             return f"No users found matching '{params.query}'"
 
-        # Format response based on requested format
+        # 根據要求的格式格式化回應
         if params.response_format == ResponseFormat.MARKDOWN:
             lines = [f"# User Search Results: '{params.query}'", ""]
             lines.append(f"Found {total} users (showing {len(users)})")
@@ -454,7 +453,7 @@ async def example_search_users(params: UserSearchInput) -> str:
             return "\n".join(lines)
 
         else:
-            # Machine-readable JSON format
+            # 機器可讀的 JSON 格式
             import json
             response = {
                 "total": total,
@@ -473,11 +472,11 @@ if __name__ == "__main__":
 
 ---
 
-## Advanced FastMCP Features
+## 進階 FastMCP 功能
 
-### Context Parameter Injection
+### Context 參數注入
 
-FastMCP can automatically inject a `Context` parameter into tools for advanced capabilities like logging, progress reporting, resource reading, and user interaction:
+FastMCP 可以自動向工具注入 `Context` 參數，以實現日誌記錄、進度報告、資源讀取和使用者互動等進階功能：
 
 ```python
 from mcp.server.fastmcp import FastMCP, Context
@@ -486,55 +485,55 @@ mcp = FastMCP("example_mcp")
 
 @mcp.tool()
 async def advanced_search(query: str, ctx: Context) -> str:
-    '''Advanced tool with context access for logging and progress.'''
+    '''具有上下文存取以進行日誌記錄和進度報告的進階工具。'''
 
-    # Report progress for long operations
+    # 報告長時間操作的進度
     await ctx.report_progress(0.25, "Starting search...")
 
-    # Log information for debugging
+    # 記錄用於偵錯的資訊
     await ctx.log_info("Processing query", {"query": query, "timestamp": datetime.now()})
 
-    # Perform search
+    # 執行搜尋
     results = await search_api(query)
     await ctx.report_progress(0.75, "Formatting results...")
 
-    # Access server configuration
+    # 存取伺服器組態
     server_name = ctx.fastmcp.name
 
     return format_results(results)
 
 @mcp.tool()
 async def interactive_tool(resource_id: str, ctx: Context) -> str:
-    '''Tool that can request additional input from users.'''
+    '''可以從使用者要求額外輸入的工具。'''
 
-    # Request sensitive information when needed
+    # 在需要時要求敏感資訊
     api_key = await ctx.elicit(
         prompt="Please provide your API key:",
         input_type="password"
     )
 
-    # Use the provided key
+    # 使用提供的金鑰
     return await api_call(resource_id, api_key)
 ```
 
-**Context capabilities:**
-- `ctx.report_progress(progress, message)` - Report progress for long operations
-- `ctx.log_info(message, data)` / `ctx.log_error()` / `ctx.log_debug()` - Logging
-- `ctx.elicit(prompt, input_type)` - Request input from users
-- `ctx.fastmcp.name` - Access server configuration
-- `ctx.read_resource(uri)` - Read MCP resources
+**Context 功能：**
+- `ctx.report_progress(progress, message)` - 報告長時間操作的進度
+- `ctx.log_info(message, data)` / `ctx.log_error()` / `ctx.log_debug()` - 日誌記錄
+- `ctx.elicit(prompt, input_type)` - 從使用者要求輸入
+- `ctx.fastmcp.name` - 存取伺服器組態
+- `ctx.read_resource(uri)` - 讀取 MCP 資源
 
-### Resource Registration
+### 資源註冊
 
-Expose data as resources for efficient, template-based access:
+將資料公開為資源以進行有效率的、基於樣板的存取：
 
 ```python
 @mcp.resource("file://documents/{name}")
 async def get_document(name: str) -> str:
-    '''Expose documents as MCP resources.
+    '''將文檔公開為 MCP 資源。
 
-    Resources are useful for static or semi-static data that doesn't
-    require complex parameters. They use URI templates for flexible access.
+    資源對於不需要複雜參數的靜態或半靜態資料很有用。
+    它們使用 URI 樣板以進行靈活的存取。
     '''
     document_path = f"./docs/{name}"
     with open(document_path, "r") as f:
@@ -542,25 +541,25 @@ async def get_document(name: str) -> str:
 
 @mcp.resource("config://settings/{key}")
 async def get_setting(key: str, ctx: Context) -> str:
-    '''Expose configuration as resources with context.'''
+    '''使用上下文將組態公開為資源。'''
     settings = await load_settings()
     return json.dumps(settings.get(key, {}))
 ```
 
-**When to use Resources vs Tools:**
-- **Resources**: For data access with simple parameters (URI templates)
-- **Tools**: For complex operations with validation and business logic
+**何時使用資源與工具：**
+- **資源**：用於帶有簡單參數的資料存取（URI 樣板）
+- **工具**：用於具有驗證和業務邏輯的複雜操作
 
-### Structured Output Types
+### 結構化輸出類型
 
-FastMCP supports multiple return types beyond strings:
+FastMCP 支援超越字串的多種返回類型：
 
 ```python
 from typing import TypedDict
 from dataclasses import dataclass
 from pydantic import BaseModel
 
-# TypedDict for structured returns
+# 用於結構化返回的 TypedDict
 class UserData(TypedDict):
     id: str
     name: str
@@ -568,10 +567,10 @@ class UserData(TypedDict):
 
 @mcp.tool()
 async def get_user_typed(user_id: str) -> UserData:
-    '''Returns structured data - FastMCP handles serialization.'''
+    '''返回結構化資料 - FastMCP 會處理序列化。'''
     return {"id": user_id, "name": "John Doe", "email": "john@example.com"}
 
-# Pydantic models for complex validation
+# 用於複雜驗證的 Pydantic 模型
 class DetailedUser(BaseModel):
     id: str
     name: str
@@ -581,139 +580,139 @@ class DetailedUser(BaseModel):
 
 @mcp.tool()
 async def get_user_detailed(user_id: str) -> DetailedUser:
-    '''Returns Pydantic model - automatically generates schema.'''
+    '''返回 Pydantic 模型 - 自動生成結構。'''
     user = await fetch_user(user_id)
     return DetailedUser(**user)
 ```
 
-### Lifespan Management
+### 生命週期管理
 
-Initialize resources that persist across requests:
+初始化在整個要求中保持的資源：
 
 ```python
 from contextlib import asynccontextmanager
 
 @asynccontextmanager
 async def app_lifespan():
-    '''Manage resources that live for the server's lifetime.'''
-    # Initialize connections, load config, etc.
+    '''管理伺服器生命週期中存在的資源。'''
+    # 初始化連線、載入組態等。
     db = await connect_to_database()
     config = load_configuration()
 
-    # Make available to all tools
+    # 提供給所有工具
     yield {"db": db, "config": config}
 
-    # Cleanup on shutdown
+    # 在關閉時清理
     await db.close()
 
 mcp = FastMCP("example_mcp", lifespan=app_lifespan)
 
 @mcp.tool()
 async def query_data(query: str, ctx: Context) -> str:
-    '''Access lifespan resources through context.'''
+    '''透過上下文存取生命週期資源。'''
     db = ctx.request_context.lifespan_state["db"]
     results = await db.query(query)
     return format_results(results)
 ```
 
-### Transport Options
+### 傳輸選項
 
-FastMCP supports two main transport mechanisms:
+FastMCP 支援兩種主要的傳輸機制：
 
 ```python
-# stdio transport (for local tools) - default
+# stdio 傳輸（適用於本地工具）- 預設
 if __name__ == "__main__":
     mcp.run()
 
-# Streamable HTTP transport (for remote servers)
+# 可流式 HTTP 傳輸（適用於遠端伺服器）
 if __name__ == "__main__":
     mcp.run(transport="streamable_http", port=8000)
 ```
 
-**Transport selection:**
-- **stdio**: Command-line tools, local integrations, subprocess execution
-- **Streamable HTTP**: Web services, remote access, multiple clients
+**傳輸選擇：**
+- **stdio**：命令列工具、本地整合、子流程執行
+- **可流式 HTTP**：Web 服務、遠端存取、多個用戶端
 
 ---
 
-## Code Best Practices
+## 代碼最佳實踐
 
-### Code Composability and Reusability
+### 代碼組合性和可重用性
 
-Your implementation MUST prioritize composability and code reuse:
+您的實現「必須」優先考慮組合性和代碼重用：
 
-1. **Extract Common Functionality**:
-   - Create reusable helper functions for operations used across multiple tools
-   - Build shared API clients for HTTP requests instead of duplicating code
-   - Centralize error handling logic in utility functions
-   - Extract business logic into dedicated functions that can be composed
-   - Extract shared markdown or JSON field selection & formatting functionality
+1. **提取常見功能**：
+   - 為在多個工具中使用的操作創建可重用的輔助函式
+   - 構建共享的 API 用戶端以進行 HTTP 要求，而不是複製代碼
+   - 在工具程式函式中集中化錯誤處理邏輯
+   - 將業務邏輯提取到可以組合的專用函式中
+   - 提取共享的 markdown 或 JSON 欄位選擇和格式化功能
 
-2. **Avoid Duplication**:
-   - NEVER copy-paste similar code between tools
-   - If you find yourself writing similar logic twice, extract it into a function
-   - Common operations like pagination, filtering, field selection, and formatting should be shared
-   - Authentication/authorization logic should be centralized
+2. **避免重複**：
+   - 「絕不」在工具之間複製貼上相似的代碼
+   - 如果您發現自己寫了兩次相似的邏輯，請將其提取到函式中
+   - 常見操作（如分頁、篩選、欄位選擇和格式化）應該被共享
+   - 身份驗證/授權邏輯應該集中化
 
-### Python-Specific Best Practices
+### Python 特定的最佳實踐
 
-1. **Use Type Hints**: Always include type annotations for function parameters and return values
-2. **Pydantic Models**: Define clear Pydantic models for all input validation
-3. **Avoid Manual Validation**: Let Pydantic handle input validation with constraints
-4. **Proper Imports**: Group imports (standard library, third-party, local)
-5. **Error Handling**: Use specific exception types (httpx.HTTPStatusError, not generic Exception)
-6. **Async Context Managers**: Use `async with` for resources that need cleanup
-7. **Constants**: Define module-level constants in UPPER_CASE
+1. **使用類型提示**：始終為函式參數和返回值包含類型註解
+2. **Pydantic 模型**：為所有輸入驗證定義清晰的 Pydantic 模型
+3. **避免手動驗證**：讓 Pydantic 使用約束條件處理輸入驗證
+4. **正確的匯入**：分組匯入（標準庫、第三方、本地）
+5. **錯誤處理**：使用特定的例外型別（httpx.HTTPStatusError，而不是通用 Exception）
+6. **Async 上下文管理器**：對需要清理的資源使用 `async with`
+7. **常數**：在模組級別定義常數，使用大寫
 
-## Quality Checklist
+## 品質檢查清單
 
-Before finalizing your Python MCP server implementation, ensure:
+在完成您的 Python MCP 伺服器實現前，請確保：
 
-### Strategic Design
-- [ ] Tools enable complete workflows, not just API endpoint wrappers
-- [ ] Tool names reflect natural task subdivisions
-- [ ] Response formats optimize for agent context efficiency
-- [ ] Human-readable identifiers used where appropriate
-- [ ] Error messages guide agents toward correct usage
+### 策略設計
+- [ ] 工具啟用完整的工作流程，而不僅僅是 API 端點包裝器
+- [ ] 工具名稱反映自然的任務細分
+- [ ] 響應格式針對代理上下文效率進行最佳化
+- [ ] 適當地使用人類可讀的識別碼
+- [ ] 錯誤訊息引導代理使用正確的方式
 
-### Implementation Quality
-- [ ] FOCUSED IMPLEMENTATION: Most important and valuable tools implemented
-- [ ] All tools have descriptive names and documentation
-- [ ] Return types are consistent across similar operations
-- [ ] Error handling is implemented for all external calls
-- [ ] Server name follows format: `{service}_mcp`
-- [ ] All network operations use async/await
-- [ ] Common functionality is extracted into reusable functions
-- [ ] Error messages are clear, actionable, and educational
-- [ ] Outputs are properly validated and formatted
+### 實現品質
+- [ ] 專注實現：實現最重要且最有價值的工具
+- [ ] 所有工具都有描述性的名稱和文件
+- [ ] 類似操作的返回型別一致
+- [ ] 為所有外部呼叫實現了錯誤處理
+- [ ] 伺服器名稱遵循格式：`{service}_mcp`
+- [ ] 所有網路操作都使用 async/await
+- [ ] 常見功能被提取成可重用的函式
+- [ ] 錯誤訊息清晰、可操作且有教育意義
+- [ ] 輸出經過適當驗證和格式化
 
-### Tool Configuration
-- [ ] All tools implement 'name' and 'annotations' in the decorator
-- [ ] Annotations correctly set (readOnlyHint, destructiveHint, idempotentHint, openWorldHint)
-- [ ] All tools use Pydantic BaseModel for input validation with Field() definitions
-- [ ] All Pydantic Fields have explicit types and descriptions with constraints
-- [ ] All tools have comprehensive docstrings with explicit input/output types
-- [ ] Docstrings include complete schema structure for dict/JSON returns
-- [ ] Pydantic models handle input validation (no manual validation needed)
+### 工具組態
+- [ ] 所有工具都在裝飾器中實現「name」和「annotations」
+- [ ] 註解正確設定（readOnlyHint、destructiveHint、idempotentHint、openWorldHint）
+- [ ] 所有工具使用 Pydantic BaseModel 進行輸入驗證，並使用 Field() 定義
+- [ ] 所有 Pydantic 欄位都有明確的型別、說明和約束條件
+- [ ] 所有工具都有包含明確輸入/輸出型別的綜合文檔字符串
+- [ ] 文檔字符串包含字典/JSON 返回的完整結構
+- [ ] Pydantic 模型處理輸入驗證（不需要手動驗證）
 
-### Advanced Features (where applicable)
-- [ ] Context injection used for logging, progress, or elicitation
-- [ ] Resources registered for appropriate data endpoints
-- [ ] Lifespan management implemented for persistent connections
-- [ ] Structured output types used (TypedDict, Pydantic models)
-- [ ] Appropriate transport configured (stdio or streamable HTTP)
+### 進階功能（如適用）
+- [ ] Context 注入用於日誌記錄、進度報告或引導
+- [ ] 為適當的資料端點註冊的資源
+- [ ] 為持久連線實現了生命週期管理
+- [ ] 使用了結構化輸出型別（TypedDict、Pydantic 模型）
+- [ ] 組態了適當的傳輸（stdio 或可流式 HTTP）
 
-### Code Quality
-- [ ] File includes proper imports including Pydantic imports
-- [ ] Pagination is properly implemented where applicable
-- [ ] Filtering options are provided for potentially large result sets
-- [ ] All async functions are properly defined with `async def`
-- [ ] HTTP client usage follows async patterns with proper context managers
-- [ ] Type hints are used throughout the code
-- [ ] Constants are defined at module level in UPPER_CASE
+### 代碼品質
+- [ ] 檔案包含適當的匯入，包括 Pydantic 匯入
+- [ ] 分頁在適用的地方得到適當實現
+- [ ] 為潛在的大型結果集提供了篩選選項
+- [ ] 所有非同步函式都使用 `async def` 正確定義
+- [ ] HTTP 用戶端使用遵循非同步模式與適當的上下文管理器
+- [ ] 型別提示在整個代碼中使用
+- [ ] 常數在模組級別定義，使用大寫
 
-### Testing
-- [ ] Server runs successfully: `python your_server.py --help`
-- [ ] All imports resolve correctly
-- [ ] Sample tool calls work as expected
-- [ ] Error scenarios handled gracefully
+### 測試
+- [ ] 伺服器成功運行：`python your_server.py --help`
+- [ ] 所有匯入都正確解析
+- [ ] 樣本工具呼叫如預期工作
+- [ ] 錯誤情景的優雅處理
